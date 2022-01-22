@@ -1,0 +1,3 @@
+@media print{
+    .cf7-ds-no-print{display:none !important;visibility:hidden;height:0px;}
+}

@@ -1,0 +1,512 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cf7-datasource\n"
+"POT-Creation-Date: 2022-01-21 23:32+0100\n"
+"PO-Revision-Date: 2022-01-21 23:32+0100\n"
+"Last-Translator: CodePeople\n"
+"Language-Team: CodePeople\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0.1\n"
+"X-Poedit-KeywordsList: __;gettext;gettext_noop;_e;esc_attr_e;esc_attr_;"
+"esc_attr__\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: ..\n"
+
+#: ../add-ons/base/cf7-addons.parent.php:91
+msgid "- Select field -"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:161
+msgid "Settings"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:162
+msgid "Delete"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:171
+msgid "Empty list"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:178
+#: ../admin/cf7-datasource-editor.php:90
+msgid "Id"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:179
+msgid "Form title"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:180
+msgid "Actions"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:189
+msgid "Add Integration"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:204
+msgid "Are you sure to delete the integration?"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon.php:104
+msgid "Additional details"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon.php:119
+msgid "Enable Control"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon.php:124
+msgid "Disable Control"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/copy-to-clipboard.php:13
+msgid ""
+"Adds the copy to clipboard behavior to text fields and textareas.<br>After "
+"enabling Copy to Clipboard, assign the <b><i>clipboard</i></b> class name to "
+"the text and textarea fields where to apply the control.<br>Ex. [text my-"
+"field class:<b>clipboard</b>]"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/copy-to-clipboard.php:28
+msgid "copied"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:13
+msgid "Interactive table to display the record-set records."
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:92
+msgid "Data Table"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:99
+#, php-format
+msgid ""
+"Generate a data-table with record-set records. For more details, see %s."
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:101
+msgid "Data table"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:143
+msgid "Recordset field"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:151
+msgid "Data table columns"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:154
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:155
+msgid "column title|record attribute"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:158
+msgid ""
+"One pair <b>column title|record attribute</b> per line.<br>Use <b>| symbol</"
+"b> as separartor between column title and record attribute."
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:161
+msgid "Auto width columns"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:163
+msgid "Multipage table"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:165
+msgid ""
+"When pagination is enabled, display option to change the number of records "
+"per page"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:167
+msgid "Enable ordering of columns"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:169
+msgid "Show horizontal scrolling in too wide tables"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:171
+msgid "Table height, numbers only (optional)"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:174
+msgid "Include search box control in the table"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:177
+msgid "URL to a JSON language file (optional)"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:179
+msgid "Language files"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:187
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:91
+msgid "Class attribute"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:199
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:103
+#: ../admin/cf7-datasource-editor.php:137
+#: ../admin/cf7-datasource-editor.php:226
+msgid "Insert Tag"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:13
+msgid ""
+"It enables a form print button. Button control to print only the form area."
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:41
+msgid "Print"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:61
+msgid "print form button"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:69
+#, php-format
+msgid "Generate a form-tag for a print form button. For more details, see %s."
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:71
+msgid "Print form button"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:81
+msgid "Label"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:86
+msgid "Id attribute"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/select2-drop-down-menu.php:13
+msgid ""
+"Allows you to convert drop-down menus into advanced controls with search "
+"boxes."
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/select2-drop-down-menu.php:68
+msgid "drop-down menu"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/select2-drop-down-menu.php:82
+msgid "DropDown menu with search box"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/select2-drop-down-menu.php:82
+msgid "For more details, see"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:35
+msgid ""
+"<p>The <b>recordset</b> and <b>recordset field link</b> controls allow "
+"filling the form fields with data store in external data sources (user "
+"information, post data, taxonomies, database, CSV file, JSON). Learn their "
+"use with <b><a href=\"https://cf7-datasource.dwbooster.com/examples\" target="
+"\"_blank\">Practical Examples</a></b>."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:48
+msgid "recordset"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:54
+msgid "recordset field link"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:67
+msgid ""
+"Generate a form-tag for a Recordset Field to read data from data-sources, "
+"like users data, posts information, taxonomies and databases<b><i>(CSV "
+"files, and JSON files are supported by the Professional version of the "
+"plugin)</i></b>"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:70 ../admin/cf7-datasource-editor.php:162
+msgid "Do you have a question?"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:78
+msgid ""
+"Upgrade to the <a href=\"https://cf7-datasource.dwbooster.com/download\" "
+"target=\"_blank\"><b>Professional version of the plugin</b></a> to get "
+"access to advanced data sources. <a href=\"https://cf7-datasource.dwbooster."
+"com/download\" target=\"_blank\"><b>CLICK HERE</b></a>."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:81
+msgid ""
+"To try the premium data sources, visit the links: <a href=\"https://demos."
+"dwbooster.com/cf7-datasource/wp-login.php\" target=\"_blank\">WordPress "
+"area</a>, and <a href=\"https://demos.dwbooster.com/cf7-datasource/\" target="
+"\"_blank\">public website</a>"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:92
+msgid "Field id"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:96 ../admin/cf7-datasource-editor.php:98
+msgid "Data source"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:102
+msgid "Professional version"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:103
+msgid "Load CSV file"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:104
+msgid "Load JSON file"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:114
+msgid "Debugging "
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:116
+msgid "Debugging"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:118
+msgid ""
+"If the checkbox is ticked the plugin registers the errors in the error_logs "
+"file"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:159
+msgid ""
+"Generate a form-tag to link a Recordset field with another field in the form "
+"to populate it with data read from a data source, like the users data, posts "
+"information, taxonomies, databases, CSV files, and JSON files"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:169
+#: ../admin/cf7-datasource-editor.php:171
+msgid "Id of recordset field"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:174
+msgid "Enter the id of a recordset field in the form"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:178
+#: ../admin/cf7-datasource-editor.php:180
+msgid "Field name"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:183
+msgid "Enter the name of the field to populate"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:187
+#: ../admin/cf7-datasource-editor.php:189
+msgid "Attribute for value"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:190
+msgid "Ex. post_title for post title, or user_email for the email of the user"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:194
+#: ../admin/cf7-datasource-editor.php:196
+msgid "Attribute for text"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:197
+msgid ""
+"Use it with drop-down menu fields, checkbox and radio buttons. Ex. post_title"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:201
+#: ../admin/cf7-datasource-editor.php:203
+#: ../datasources/cf7-datasource-basic.php:110
+#: ../datasources/cf7-datasource-basic.php:112
+#: ../datasources/cf7-datasource-basic.php:136
+#: ../datasources/cf7-datasource-basic.php:138
+#: ../datasources/cf7-datasource-basic.php:169
+#: ../datasources/cf7-datasource-basic.php:171
+msgid "Condition for filtering"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:204
+msgid ""
+"Condition for filtering the record to use to populate the field from the "
+"recordset field. Ex. record['user_email']=='{field.user-email}'"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:212
+#: ../datasources/cf7-datasource-basic.php:120
+#: ../datasources/cf7-datasource-basic.php:146
+#: ../datasources/cf7-datasource-basic.php:179
+#: ../datasources/cf7-datasource-basic.php:246
+msgid "Data surce HELP"
+msgstr ""
+
+#: ../cf7-datasource.php:251 ../cf7-datasource.php:252
+#: ../cf7-datasource.php:264
+msgid "Extensions"
+msgstr ""
+
+#: ../cf7-datasource.php:280
+msgid "<< Returns to the add-ons list"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:58
+msgid "Users information"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:59
+msgid "Posts data (posts, pages, products, custom post types)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:60
+msgid "Taxonomies (categories, posts tags, custom taxonomies)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:61
+msgid "Read data from database"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:94
+msgid "User data separated by comma"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:96
+msgid "User data"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:104
+msgid "Get data of logged user"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:106
+msgid "For logged user"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:119
+#: ../datasources/cf7-datasource-basic.php:145
+#: ../datasources/cf7-datasource-basic.php:178
+#: ../datasources/cf7-datasource-basic.php:245
+msgid "Test data source"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:126
+msgid "Post data separated by comma"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:128
+msgid "Post data"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:152
+#: ../datasources/cf7-datasource-basic.php:154
+msgid "Taxonomy name"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:162
+msgid "Terms data separated by comma"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:164
+msgid "Terms data"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:185
+msgid "Database connection"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:187
+msgid "Current website database"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:188
+msgid "Connection components"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:189
+#: ../datasources/cf7-datasource-basic.php:200
+#: ../datasources/cf7-datasource-basic.php:202
+msgid "DNS"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:190
+msgid "Get demos +"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:196
+msgid ""
+"To read data from the current website database, leave the connection data "
+"blank"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:206
+#: ../datasources/cf7-datasource-basic.php:208
+msgid "Engine"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:212
+#: ../datasources/cf7-datasource-basic.php:214
+msgid "Hostname"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:218
+#: ../datasources/cf7-datasource-basic.php:220
+msgid "Database name"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:224
+#: ../datasources/cf7-datasource-basic.php:226
+msgid "Database username"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:230
+#: ../datasources/cf7-datasource-basic.php:232
+msgid "Database password"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:236
+#: ../datasources/cf7-datasource-basic.php:238
+msgid "Query"
+msgstr ""
+
+#: ../includes/cf7-datasource-addons.inc.php:44
+msgid "Free add-ons"
+msgstr ""
+
+#: ../includes/cf7-datasource-addons.inc.php:45
+msgid "Commercial add-ons"
+msgstr ""
+
+#: ../includes/cf7-datasource-addons.inc.php:60
+msgid "Only available with the Professional version of the plugin"
+msgstr ""
+
+#: ../includes/cf7-datasource-addons.inc.php:68
+msgid "Let's go!"
+msgstr ""
+
+#: ../includes/cf7-datasource-addons.inc.php:69
+msgid "Upgrade"
+msgstr ""
+
+#: ../includes/cf7-datasource-addons.inc.php:71
+msgid "View details"
+msgstr ""

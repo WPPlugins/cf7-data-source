@@ -1,0 +1,18 @@
+.cf7-datasource-link input[type="text"],
+.cf7-datasource-link select,
+.cf7-datasource-recordset input[type="text"],
+.cf7-datasource-recordset select{width:100%;max-width:100%; box-sizing: border-box;}
+.cf7-datasource-user,
+.cf7-datasource-post,
+.cf7-datasource-taxonomy,
+.cf7-datasource-database,
+.cf7-datasource-csv,
+.cf7-datasource-json{display:none;}
+
+.cf7-recordset-test-frame{z-index:999999;position:fixed;top:0; left:0; right:0; bottom:0;background:rgba(0, 0, 0, .5);}
+.cf-recordset-test-variables-container{background:white;padding:0;position:fixed;width:100%;max-width:600px;top:50%;left:50%;transform: translate(-50%,-50%);}
+.cf-recordset-test-variables-container h3{font-size:14px;margin:0 0 10px 0;padding:10px;border-bottom:1px solid rgba(0,0,0,.1)}
+.cf-recordset-test-variables-container table{padding:10px;}
+.cf-recordset-test-variables-container table th{text-align:left;}
+.cf-recordset-test-variables-container table input{width:100%;}
+.cf-recordset-test-variables-container table button{margin:5px 0 0 5px !important;}
