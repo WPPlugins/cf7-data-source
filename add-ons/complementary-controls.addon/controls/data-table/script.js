@@ -35,7 +35,7 @@ document.addEventListener('cf7-recordset', function (evt) {
 
             if(e.data('language')) settings['language'] = {'url': e.data('language')};
 
-            e.html('<table></table>');
+            e.html('<table style="width:100%;"></table>');
             e.find('table').DataTable(settings);
         } catch(err) {
             e.html('');
