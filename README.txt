@@ -4,7 +4,7 @@ Donate link: http://cf7-datasource.dwbooster.com
 Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form, contact form seven, contact form storage, wpcf7, database, data source
 Requires at least: 3.0.5
 Tested up to: 5.9
-Stable tag: 1.0.29
+Stable tag: 1.0.30
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,8 @@ A form can include several "recordset" fields, and it is possible to link multip
 How to create the simplest contact form from our practical examples.
 
 [youtube https://www.youtube.com/watch?v=DisVNGHiMe0]
+
+The plugin includes other complementary controls in the controls bar in addition to the "recordset" and "recordset field link". The "Print Form" button for printing the form area, "Data Table" control for inserting an advanced table with the recordset records, "copy to clipboard" functionality for copying the values of the fields into the clipboard, and the "Search box in dropdown menu" functionality to make easy the selection in long dropdown menus.
 
 = Features: =
 
@@ -170,6 +172,10 @@ A: The plugin encodes some characters because they are not supported by the shor
 12. Complementary Controls
 
 == Changelog ==
+
+= 1.0.30 =
+
+* Improves the plugin behavior.
 
 = 1.0.29 =
 
