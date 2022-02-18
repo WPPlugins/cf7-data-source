@@ -395,7 +395,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 								$dns = $settings['engine'].':dbname='.$settings[ 'database' ];
 							break;
 							default:
-								$dns = $settings['engine'].':hostname='.$settings[ 'hostname' ].';dbname='.$settings[ 'database' ];
+								$dns = $settings['engine'].':charset=utf8mb4;hostname='.$settings[ 'hostname' ].';dbname='.$settings[ 'database' ];
 							break;
 						}
 					}
@@ -412,7 +412,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 						{
 							foreach( $row as $_key => $_val )
 							{
-								if(!function_exists('mb_check_encoding') || true !== mb_check_encoding( $_val, 'UTF-8' ))
+                                if(function_exists('mb_check_encoding') && true !== mb_check_encoding( $_val, 'UTF-8' ))
 									$row[ $_key ] = utf8_encode($_val);
 							}
 							$results[] = (object)$row;
