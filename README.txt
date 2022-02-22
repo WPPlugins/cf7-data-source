@@ -4,7 +4,7 @@ Donate link: http://cf7-datasource.dwbooster.com
 Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form, contact form seven, contact form storage, wpcf7, database, data source
 Requires at least: 3.0.5
 Tested up to: 5.9
-Stable tag: 1.0.31
+Stable tag: 1.0.32
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,19 @@ Get the information of the registered user and populate the form fields for his 
 
 		[submit "Submit"]
 
+Filling a plain text in the form with the first name and last name of the logged user:
+
+		<label> Hello <span id="first-name"></span> <span id="last-name"></span></label>
+
+		<label> Enter your address [textarea address] </label>
+
+		[cf7-recordset id="cf7-recordset-434" type="user" attributes="first_name, last_name" logged="1"]
+
+		[cf7-link-field recordset="cf7-recordset-434" field="first-name" value="first_name"]
+
+		[cf7-link-field recordset="cf7-recordset-434" field="last-name" value="last_name"]
+
+		[submit "Submit"]
 
 Populates the list of WooCommerce products and get the price of the selected one:
 
@@ -172,6 +185,12 @@ A: The plugin encodes some characters because they are not supported by the shor
 12. Complementary Controls
 
 == Changelog ==
+
+= 1.0.32 =
+
+* Allows embedding the records information directly into plain texts.
+* Fixes a minor issue when the records do not include the attributes entered to fill the values of the fields.
+* Improves the select2 control.
 
 = 1.0.31 =
 

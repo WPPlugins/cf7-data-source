@@ -1,3 +1,5 @@
+input.clipboard,
+textarea.clipboard{min-height:35px;}
 .cf7-ds-clipboard{
     display: block;
     box-sizing: border-box;

@@ -116,10 +116,11 @@
 
 			switch(type)
 			{
-				case 'simple': populate_simple(field, records); break;
-				case 'checkbox': populate_checkbox(field, records); break;
-				case 'radio': populate_radio(field, records); break;
-				case 'list': populate_list(field, records); break;
+				case 'plain'    : populate_plain(field, records); break;
+				case 'simple'   : populate_simple(field, records); break;
+				case 'checkbox' : populate_checkbox(field, records); break;
+				case 'radio'    : populate_radio(field, records); break;
+				case 'list'     : populate_list(field, records); break;
 			}
 
 			field = get_field(field_name);
@@ -156,15 +157,17 @@
 		var field = $('[name="'+field_name+'"]');
 		if(field.length == 0) field = $('[name="'+field_name+'[]"]'); // Checkbox and radio buttons.
 		if(field.length == 0) field = $('.'+field_name); // Theh field's container.
+		if(field.length == 0) field = $('[id="'+field_name+'"]');
 		return (field.length) ? field : false;
 	}
 
 	function get_type(field)
 	{
 		var tagName = field[0].tagName.toUpperCase(),
-			type = 'simple';
+			type = 'plain';
 		if(tagName == 'INPUT' || tagName == 'SPAN')
 		{
+			if(tagName == 'INPUT') type = 'simple';
 			var t = field.attr('type');
             if(typeof t != 'undefined')
             {
@@ -205,12 +208,22 @@
 		return undefined;
 	}
 
+	function populate_plain(field, data)
+	{
+		var value = '';
+		if(data.length && 'value' in data[0])
+		{
+			value = data[0].value || '';
+		}
+		field.html(value);
+	}
+
 	function populate_simple(field, data)
 	{
 		var value = '';
 		if(data.length && 'value' in data[0])
 		{
-			value = data[0].value;
+			value = data[0].value || '';
 		}
 		field.val(value);
 	}
@@ -221,7 +234,7 @@
 			name = field.attr('name') || $.trim(field.attr('class').replace(/wpcf7\-form\-control\-wrap/i, '')),
 			parent = (field.is('span') || field.hasClass('wpcf7-form-control-wrap')) ? field.find('.wpcf7-radio') : field.closest('.wpcf7-radio'),
             label  = field.parent('label').length,
-			radio = '', value, text, position, checked,
+			radio = '', value, position, checked,
 			h = data.length;
 
 		if(h)
@@ -230,13 +243,12 @@
 			{
 				position  = (i == 0) ? 'first' : '';
                 position += (i == h-1) ? (position.length ? ' ' : '')+'last' : '';
-				value = (new  String(data[i]['value'])).replace(/\"/g, '\\"');
-				text = data[i]['text'];
-				checked = (data[i]['value'] == checked_value) ? 'CHECKED' : '';
+				value = (new  String(data[i]['value'] || '')).replace(/\"/g, '\\"');
+				checked = (value == checked_value) ? 'CHECKED' : '';
 				radio += '<span class="wpcf7-list-item '+position+'">'+
                     (label ? '<label>' : '')+
 					'<input type="radio" name="'+name+'" value="'+value+'" '+checked+'>'+
-					'<span class="wpcf7-list-item-label">'+text+'</span>'+
+					'<span class="wpcf7-list-item-label">'+(data[i]['text'] || '')+'</span>'+
                     (label ? '</label>' : '')+
                     '</span>';
 			}
@@ -251,7 +263,7 @@
 			name   = field.attr('name') || $.trim(field.attr('class').replace(/wpcf7\-form\-control\-wrap/i, '')),
 			parent = (field.is('span') || field.hasClass('wpcf7-form-control-wrap')) ? field.find('.wpcf7-checkbox') : field.closest('.wpcf7-checkbox'),
             label  = field.parent('label').length,
-			checkbox = '', value, text, position, checked,
+			checkbox = '', value, position, checked,
 			h = data.length;
 
 		if(h)
@@ -260,13 +272,12 @@
 			{
 				position  = (i == 0) ? 'first' : '';
                 position += (i == h-1) ? (position.length ? ' ' : '')+'last' : '';
-				value = (new  String(data[i]['value'])).replace(/\"/g, '\\"');
-				text = data[i]['text'];
-				checked = (checked_values.indexOf(data[i]['value']) != -1) ? 'CHECKED' : '';
+				value = (new  String(data[i]['value'] || '')).replace(/\"/g, '\\"');
+				checked = (checked_values.indexOf(value) != -1) ? 'CHECKED' : '';
 				checkbox += '<span class="wpcf7-list-item '+position+'">'+
                     (label ? '<label>' : '')+
 					'<input type="checkbox" name="'+name+'" value="'+value+'" '+checked+'>'+
-					'<span class="wpcf7-list-item-label">'+text+'</span>'+
+					'<span class="wpcf7-list-item-label">'+(data[i]['text'] || '')+'</span>'+
                     (label ? '</label>' : '')+
                     '</span>';
 			}
@@ -280,9 +291,9 @@
 		var selected_values = get_value(field), options = '', selected, value;
 		for(var i in data)
 		{
-			value = (new  String(data[i]['value'])).replace(/\"/g, '\\"');
-			selected = (selected_values.indexOf(data[i]['value']) != -1) ? 'SELECTED' : '';
-			options += '<option value="'+value+'" '+selected+'>'+data[i]['text']+'</option>';
+			value = (new String(data[i]['value'] || '')).replace(/\"/g, '\\"');
+			selected = (selected_values.indexOf(value) != -1) ? 'SELECTED' : '';
+			options += '<option value="'+value+'" '+selected+'>'+(data[i]['text'] || '')  +'</option>';
 		}
 		field.html(options);
 	}
