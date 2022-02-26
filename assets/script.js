@@ -116,11 +116,11 @@
 
 			switch(type)
 			{
-				case 'plain'    : populate_plain(field, records); break;
-				case 'simple'   : populate_simple(field, records); break;
-				case 'checkbox' : populate_checkbox(field, records); break;
-				case 'radio'    : populate_radio(field, records); break;
-				case 'list'     : populate_list(field, records); break;
+				case 'plain'    : populate_plain(field, records, settings); break;
+				case 'simple'   : populate_simple(field, records, settings); break;
+				case 'checkbox' : populate_checkbox(field, records, settings); break;
+				case 'radio'    : populate_radio(field, records, settings); break;
+				case 'list'     : populate_list(field, records, settings); break;
 			}
 
 			field = get_field(field_name);
@@ -208,7 +208,7 @@
 		return undefined;
 	}
 
-	function populate_plain(field, data)
+	function populate_plain(field, data, settings)
 	{
 		var value = '';
 		if(data.length && 'value' in data[0])
@@ -218,7 +218,7 @@
 		field.html(value);
 	}
 
-	function populate_simple(field, data)
+	function populate_simple(field, data, settings)
 	{
 		var value = '';
 		if(data.length && 'value' in data[0])
@@ -228,9 +228,9 @@
 		field.val(value);
 	}
 
-	function populate_radio(field, data)
+	function populate_radio(field, data, settings)
 	{
-		var checked_value = get_value(field),
+		var checked_value = (field.attr('cf7-ds-filled') == undefined && settings['default'] !== '') ? settings['default'] : get_value(field),
 			name = field.attr('name') || $.trim(field.attr('class').replace(/wpcf7\-form\-control\-wrap/i, '')),
 			parent = (field.is('span') || field.hasClass('wpcf7-form-control-wrap')) ? field.find('.wpcf7-radio') : field.closest('.wpcf7-radio'),
             label  = field.parent('label').length,
@@ -255,11 +255,12 @@
 		}
 		else radio += '<span class="wpcf7-list-item first"><input type="radio" name="'+name+'" disabled></span>';
 		parent.html(radio);
+        parent.add(parent.find('input')).attr('cf7-ds-filled', 1);
 	}
 
-	function populate_checkbox(field, data)
+	function populate_checkbox(field, data, settings)
 	{
-		var checked_values = get_value(field),
+		var checked_values = (field.attr('cf7-ds-filled') == undefined && settings['default'] !== '') ? settings['default'] : get_value(field),
 			name   = field.attr('name') || $.trim(field.attr('class').replace(/wpcf7\-form\-control\-wrap/i, '')),
 			parent = (field.is('span') || field.hasClass('wpcf7-form-control-wrap')) ? field.find('.wpcf7-checkbox') : field.closest('.wpcf7-checkbox'),
             label  = field.parent('label').length,
@@ -284,18 +285,21 @@
 		}
 		else checkbox += '<span class="wpcf7-list-item first"><input type="checkbox" name="'+name+'" disabled></span>';
 		parent.html(checkbox);
+        parent.add(parent.find('input')).attr('cf7-ds-filled', 1)
 	}
 
-	function populate_list(field, data)
+	function populate_list(field, data, settings)
 	{
-		var selected_values = get_value(field), options = '', selected, value;
+		var selected_values = (field.attr('cf7-ds-filled') == undefined && settings['default'] !== '') ? settings['default'] : get_value(field),
+        options = '', selected, value;
+
 		for(var i in data)
 		{
 			value = (new String(data[i]['value'] || '')).replace(/\"/g, '\\"');
 			selected = (selected_values.indexOf(value) != -1) ? 'SELECTED' : '';
 			options += '<option value="'+value+'" '+selected+'>'+(data[i]['text'] || '')  +'</option>';
 		}
-		field.html(options);
+		field.attr('cf7-ds-filled', 1).html(options);
 	}
 
 	function fields_to_recordset(recordset, settings)

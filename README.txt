@@ -4,7 +4,7 @@ Donate link: http://cf7-datasource.dwbooster.com
 Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form, contact form seven, contact form storage, wpcf7, database, data source
 Requires at least: 3.0.5
 Tested up to: 5.9
-Stable tag: 1.0.32
+Stable tag: 1.0.33
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -185,6 +185,10 @@ A: The plugin encodes some characters because they are not supported by the shor
 12. Complementary Controls
 
 == Changelog ==
+
+= 1.0.33 =
+
+* Implements support for the get attribute in the WCF7 tags.
 
 = 1.0.32 =
 

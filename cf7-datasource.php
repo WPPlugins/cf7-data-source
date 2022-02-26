@@ -3,7 +3,7 @@
 Plugin Name: Data Source for Contact Form 7
 Plugin URI: https://cf7-datasource.dwbooster.com/
 Description: Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
-Version: 1.0.32
+Version: 1.0.33
 Author: CodePeople.net
 Author URI: https://cf7-datasource.dwbooster.com/about-us
 License: GPL
@@ -26,7 +26,7 @@ if(!class_exists('CF7_DATASOURCE'))
 		// Properties
 		static public $plugin = 'cf7-datasource';
 		static private $plugin_id = 639;
-		static public $version = '1.0.32';
+		static public $version = '1.0.33';
 		static private $obj;
 
 		private $debug = true;
@@ -34,6 +34,7 @@ if(!class_exists('CF7_DATASOURCE'))
 		private $cf7; 	 // CF7 id
 		private $prefix; // Prefix for fields
 		private $ds_manager;
+        private $form_tags;
 
 		// Class methods
 		public static function install($networkwide)
@@ -224,7 +225,7 @@ if(!class_exists('CF7_DATASOURCE'))
 
 		public function cf7_link($attrs, $content='')
 		{
-			$attrs = $this->prefill_link($attrs);
+            $attrs = $this->prefill_link($attrs);
 			$this->debug = isset($attrs['debug']) ? @intval($attrs['debug']) : 0;
 
 			$attrs['recordset'] = trim($attrs['recordset']);
@@ -232,6 +233,8 @@ if(!class_exists('CF7_DATASOURCE'))
 
 			if(!empty($attrs['recordset']) && !empty($attrs['field']))
 			{
+                $attrs['default'] = $this->get_default($attrs['field']);
+
 				// encode script output code
 				$this->js_link($attrs);
 			}
@@ -298,6 +301,25 @@ if(!class_exists('CF7_DATASOURCE'))
 		{
 			return implode(' ', $this->errors);
 		} // End error_message
+
+        private function get_default($name)
+        {
+            if(empty($this->form_tags))
+            {
+                $wcf7 = WPCF7_ContactForm::get_current();
+                if(!empty($wcf7)) $this->form_tags = $wcf7->scan_form_tags();
+            }
+
+            foreach($this->form_tags as $tag_obj)
+            {
+                if($tag_obj->name == $name && method_exists($tag_obj, 'get_default_option'))
+                {
+                    return $tag_obj->get_default_option(null, ['multiple'=>true]);
+                }
+            }
+
+            return '';
+        } // End get_default
 
         private function user_can()
         {
