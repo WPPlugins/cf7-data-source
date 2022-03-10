@@ -96,7 +96,7 @@ if(!class_exists('CF7_DATASOURCE_BASE'))
 			return $str;
 		} // End replace_vars
 
-		protected function replace_constants($str)
+		public function replace_constants($str)
 		{
 			foreach($this->constants as $name => $value)
 			{

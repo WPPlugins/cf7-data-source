@@ -71,8 +71,21 @@
 }
 
 .cf7-large,
-.cf7-addon-settings-table{width:100%;max-width:760px;}
+.cf7-addon-settings-table{width:100%;max-width:760px;margin:0;}
 .cf7-addon-settings-table th{text-align:left;width:25%;min-width:200px;}
 .cf7-addon-settings-table td{width:75%;}
 .cf7-addon-settings-table input[type="text"],
+.cf7-addon-settings-table textarea,
 .cf7-addon-settings-table select{width:100%;max-width:100%;}
+
+.cf7-addon-settings-table-pair tr td,
+.cf7-addon-settings-table-pair tr th{width: calc( 50% - 35px );}
+.cf7-addon-settings-table-pair tr td:last-child,
+.cf7-addon-settings-table-pair tr th:last-child{width: 70px;text-align:right;}
+
+.cf7-addon-settings-table-three tr td,
+.cf7-addon-settings-table-three tr th{width: calc( 33% - 23px );}
+.cf7-addon-settings-table-three tr td:last-child,
+.cf7-addon-settings-table-three tr th:last-child{width: 70px;text-align:right;}
+
+.cf7-addon-hide{display:none;}
