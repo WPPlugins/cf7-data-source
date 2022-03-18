@@ -205,6 +205,13 @@ if(!class_exists('CF7_DATASOURCE_EDITOR'))
 								</td>
 							</tr>
 							<tr>
+								<th scope="row"><?php echo esc_html( __( 'Limit', 'cf7-datasource' ) ); ?></th>
+								<td>
+									<input aria-label="<?php esc_attr_e('Limit', 'cf7-datasource'); ?>" type="text" name="cf7-limit" />
+									<br><i><?php _e('Number of records. According to the linked field, the default value can be one record or any record.', 'cf7-datasource'); ?></i>
+								</td>
+							</tr>
+							<tr>
 								<th scope="row"></th>
 								<td>
                                     <div style="width:50%;float:left;"></div>

@@ -4,7 +4,7 @@ Donate link: http://cf7-datasource.dwbooster.com
 Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form, contact form seven, contact form storage, wpcf7, database, data source
 Requires at least: 3.0.5
 Tested up to: 5.9
-Stable tag: 1.0.34
+Stable tag: 1.0.35
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,49 +67,67 @@ The link dialog includes the attributes to define the relationship between the r
 
 Get the information of the registered user and populate the form fields for his name and email:
 
-		<label> Your name [text* your-name] </label>
+    <label> Your name [text* your-name] </label>
 
-		<label> Your email [email* your-email] </label>
+    <label> Your email [email* your-email] </label>
 
-		<label> Subject [text* your-subject] </label>
+    <label> Subject [text* your-subject] </label>
 
-		<label> Your message (optional) [textarea your-message] </label>
+    <label> Your message (optional) [textarea your-message] </label>
 
-		[cf7-recordset id="cf7-recordset-434" type="user" attributes="first_name, user_email" logged="1"]
+    [cf7-recordset id="cf7-recordset-434" type="user" attributes="first_name, user_email" logged="1"]
 
-		[cf7-link-field recordset="cf7-recordset-434" field="your-name" value="first_name"]
+    [cf7-link-field recordset="cf7-recordset-434" field="your-name" value="first_name"]
 
-		[cf7-link-field recordset="cf7-recordset-434" field="your-email" value="user_email"]
+    [cf7-link-field recordset="cf7-recordset-434" field="your-email" value="user_email"]
 
-		[submit "Submit"]
+    [submit "Submit"]
 
 Filling a plain text in the form with the first name and last name of the logged user:
 
-		<label> Hello <span id="first-name"></span> <span id="last-name"></span></label>
+    <label> Hello <span id="first-name"></span> <span id="last-name"></span></label>
 
-		<label> Enter your address [textarea address] </label>
+    <label> Enter your address [textarea address] </label>
 
-		[cf7-recordset id="cf7-recordset-434" type="user" attributes="first_name, last_name" logged="1"]
+    [cf7-recordset id="cf7-recordset-434" type="user" attributes="first_name, last_name" logged="1"]
 
-		[cf7-link-field recordset="cf7-recordset-434" field="first-name" value="first_name"]
+    [cf7-link-field recordset="cf7-recordset-434" field="first-name" value="first_name"]
 
-		[cf7-link-field recordset="cf7-recordset-434" field="last-name" value="last_name"]
+    [cf7-link-field recordset="cf7-recordset-434" field="last-name" value="last_name"]
 
-		[submit "Submit"]
+    [submit "Submit"]
 
 Populates the list of WooCommerce products and get the price of the selected one:
 
-		<label>Products List [select menu-719]</label>
+    <label>Products List [select menu-719]</label>
 
-		<label>Product Price [number number-534]</label>
+    <label>Product Price [number number-534]</label>
 
-		[cf7-recordset id="cf7-recordset-619" type="database" engine="mysql" query="SELECT ID,post_title,meta_value as price FROM {wpdb.posts} posts, {wpdb.postmeta} meta WHERE posts.post_type='product' AND posts.ID=meta.post_id AND meta.meta_key='_regular_price'"]
+    [cf7-recordset id="cf7-recordset-619" type="database" engine="mysql" query="SELECT ID,post_title,meta_value as price FROM {wpdb.posts} posts, {wpdb.postmeta} meta WHERE posts.post_type='product' AND posts.ID=meta.post_id AND meta.meta_key='_regular_price'"]
 
-		[cf7-link-field recordset="cf7-recordset-619" field="menu-719" value="ID" text="post_title"]
+    [cf7-link-field recordset="cf7-recordset-619" field="menu-719" value="ID" text="post_title"]
 
-		[cf7-link-field recordset="cf7-recordset-619" field="number-534" value="price" condition="record['ID']=={field.menu-719}"]
+    [cf7-link-field recordset="cf7-recordset-619" field="number-534" value="price" condition="record['ID']=={field.menu-719}"]
 
-		[submit "Submit"]
+    [submit "Submit"]
+
+Using templates to create complex data structures. Displaying the title and excerpt of every published post:
+
+    <div id="posts-list"></div>
+    <template id="summary">
+    <p style="font-style:bold">{attribute.post_title}</p>
+    <p>{attribute.post_excerpt}</p>
+    </template>
+
+    [cf7-recordset id="cf7-posts" type="post" attributes="post_title,post_excerpt" condition="post_status='publish' AND post_type='post'"]
+
+    [cf7-link-field recordset="cf7-posts" field="posts-list" value="{template.summary}"]
+
+The form includes a template tag to design a complex data structure. To access the records attributes from the template, use {attribute.attribute-name} format. Ex. {attribute.post_title}
+
+You can use the templates for the fields' values or texts. The format for referring to templates is {template.template-id}. You should replace "template-id" with the id of the template tag. Ex. {template.summary}
+
+    [cf7-link-field recordset="cf7-posts" field="posts-list" value="{template.summary}"]
 
 = Using Javascript to Access the Recordset Data =
 
@@ -185,6 +203,11 @@ A: The plugin encodes some characters because they are not supported by the shor
 12. Complementary Controls
 
 == Changelog ==
+
+= 1.0.35 =
+
+* Includes the 'limit' attribute in the 'recordset field link' control to determine the number of records used to populate the form field.
+* Supports templates to fill fields with complex data structures.
 
 = 1.0.34 =
 

@@ -245,6 +245,7 @@
 			cf7_field_name = $.trim($('[name="cf7-field-name"]', p).val()),
 			cf7_attribute_value = $.trim($('[name="cf7-attribute-value"]', p).val()),
 			cf7_attribute_text = $.trim($('[name="cf7-attribute-text"]', p).val()),
+			cf7_limit = $.trim($('[name="cf7-limit"]', p).val()),
 			cf7_condition = $.trim($('[name="cf7-condition"]', p).val());
 
 		shortcode += ' recordset="'+esc(cf7_recordset_id)+'"';
@@ -253,6 +254,11 @@
 
 		if(cf7_attribute_text != '') shortcode += ' text="'+esc(cf7_attribute_text)+'"';
 		if(cf7_condition != '') shortcode += ' condition="'+esc(cf7_condition)+'"';
+		if(
+            cf7_limit != '' &&
+            !isNaN(parseInt(cf7_limit)) &&
+            parseInt(cf7_limit)
+        ) shortcode += ' limit="'+parseInt(cf7_limit)+'"';
 
 		shortcode += ']';
 		$('[name="cf7-link-field"]').val(shortcode);
@@ -268,7 +274,7 @@
 	$(document).on('change keyup', '[name="cf7-field-name"]', function(){
 		var cf7_field_name = $.trim(this.value),
 			without_text_types = ['text','email','tel','url','textarea','number','range','date'],
-			to_show_hide = $('[name="cf7-attribute-text"]').closest('tr');
+			to_show_hide = $('[name="cf7-attribute-text"],[name="cf7-limit"]').closest('tr');
 
 		to_show_hide.show();
 		if(cf7_field_name in form_fields && without_text_types.indexOf(form_fields[cf7_field_name]) != -1)

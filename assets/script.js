@@ -6,8 +6,43 @@
 
 	function log(err)
 	{
-		if('console' in window) console.log(err);
+		if('console' in window && err != '') console.log(err);
 	}
+
+    function is_template(v)
+    {
+        return /^\{\s*template\.[^\}]+\}\s*$/i.test(v);
+    }
+
+    function template_replacement(t, record)
+    {
+        // template id
+        var _match = /^\{\s*template\.([^\}]+)\}\s*$/i.exec(t),
+            _tpl,
+            _html,
+            _valid = false;
+
+        if(_match == null) throw 'Invalid template identifier: '+t;
+        _tpl = document.getElementById(_match[1]);
+        if(_tpl == null) throw 'Non-existing template: '+_match[1];
+        _html = _tpl.innerHTML;
+
+        while(_match = /\{attribute.([^\}]+)\}/.exec(_html))
+        {
+            if(typeof record[_match[1]] != 'undefine')
+            {
+                _valid = true;
+                _html = _html.replace(_match[0], record[_match[1]]);
+            }
+            else
+            {
+                _html = _html.replace(_match[0], '');
+            }
+        }
+
+        if(_valid) return _html;
+        throw ''; // There are no attributes in the record that satisfy the structure of the template.
+    }
 
     function populate_recordset(recordset)
 	{
@@ -91,7 +126,11 @@
 				record,
 				t 	= ('text' in settings) ? $.trim( settings.text  ) : '',
 				v 	= ('value' in settings) ? $.trim( settings.value  ) : '',
-				c 	= ('condition' in settings) ? $.trim( settings.condition  ) : '';
+				c 	= ('condition' in settings) ? $.trim( settings.condition  ) : '',
+                l   = ('limit' in settings &&
+                        !isNaN(settings.limit) &&
+                        parseInt(settings.limit)
+                      ) ? parseInt(settings.limit) : Number.MAX_SAFE_INTEGER;
 
 			if( c != '' ) c = replace_variables(c);
 
@@ -99,11 +138,34 @@
 			{
 				record = data[i];
 				try{
-					if( c == '' || eval(c))
+					if((c == '' || eval(c)) && i < l)
 					{
-						var item = {};
-						if(t != '' && typeof record[t] != 'undefined' ) item['text' ] = record[t];
-						if(v != '' && typeof record[v] != 'undefined' ) item['value'] = record[v];
+						var item = {}, from_tmp;
+						if(t != '')
+                        {
+                            if(is_template(t))
+                            {
+                                try
+                                {
+                                    from_tmp = template_replacement(t, record, settings);
+                                    item['text'] = from_tmp;
+                                }catch(tmp_err){log(tmp_err);}
+                            }
+                            else if(typeof record[t] != 'undefined') item['text'] = record[t];
+                        }
+						if(v != '')
+                        {
+                            if(is_template(v))
+                            {
+                                try
+                                {
+                                    from_tmp = template_replacement(v, record, settings);
+                                    item['value'] = from_tmp;
+                                }catch(tmp_err){log(tmp_err);}
+                            }
+                            else if(typeof record[v] != 'undefined') item['value'] = record[v];
+                        }
+
 						if(!$.isEmptyObject(item))
                         {
                             key = JSON.stringify(item);
@@ -111,7 +173,7 @@
                             in_array[key] = 1;
                         }
 					}
-				}catch(err){}
+				}catch(err){log(err);}
 			}
 
 			switch(type)
@@ -211,10 +273,13 @@
 	function populate_plain(field, data, settings)
 	{
 		var value = '';
-		if(data.length && 'value' in data[0])
-		{
-			value = data[0].value || '';
-		}
+        for(var i in data)
+        {
+            if(data.length && 'value' in data[i])
+            {
+                value += ''+(data[i].value || '');
+            }
+        }
 		field.html(value);
 	}
 
@@ -381,4 +446,18 @@
 		}
 		else log('Register Link: recordset and field are required');
 	};
+
+    window['cf7_datasource_get_recordset_data'] = function(id){
+        return (id in recordsets) ? recordsets[id]['data'] : null;
+    }
+
+    window['cf7_datasource_set_recordset_data'] = function(id, data){
+        if(id in recordsets)
+        {
+            recordsets[id]['data'] = data;
+            $(document).trigger('cf7-recordset', [id, recordsets[id]['data']]);
+            return true;
+        }
+        return false;
+    }
 })(jQuery)

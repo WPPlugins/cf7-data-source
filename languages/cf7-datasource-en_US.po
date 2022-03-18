@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cf7-datasource\n"
-"POT-Creation-Date: 2022-01-21 23:32+0100\n"
-"PO-Revision-Date: 2022-01-21 23:32+0100\n"
+"POT-Creation-Date: 2022-03-18 01:34+0100\n"
+"PO-Revision-Date: 2022-03-18 01:34+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: CodePeople\n"
 "Language: en_US\n"
@@ -160,7 +160,7 @@ msgstr ""
 #: ../add-ons/complementary-controls.addon/controls/data-table.php:199
 #: ../add-ons/complementary-controls.addon/controls/print-form-button.php:103
 #: ../admin/cf7-datasource-editor.php:137
-#: ../admin/cf7-datasource-editor.php:226
+#: ../admin/cf7-datasource-editor.php:233
 msgid "Insert Tag"
 msgstr ""
 
@@ -352,7 +352,18 @@ msgid ""
 "recordset field. Ex. record['user_email']=='{field.user-email}'"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:212
+#: ../admin/cf7-datasource-editor.php:208
+#: ../admin/cf7-datasource-editor.php:210
+msgid "Limit"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:211
+msgid ""
+"Number of records. According to the linked field, the default value can be "
+"one record or any record."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:219
 #: ../datasources/cf7-datasource-basic.php:120
 #: ../datasources/cf7-datasource-basic.php:146
 #: ../datasources/cf7-datasource-basic.php:179
@@ -360,12 +371,12 @@ msgstr ""
 msgid "Data surce HELP"
 msgstr ""
 
-#: ../cf7-datasource.php:251 ../cf7-datasource.php:252
-#: ../cf7-datasource.php:264
+#: ../cf7-datasource.php:264 ../cf7-datasource.php:265
+#: ../cf7-datasource.php:277
 msgid "Extensions"
 msgstr ""
 
-#: ../cf7-datasource.php:280
+#: ../cf7-datasource.php:293
 msgid "<< Returns to the add-ons list"
 msgstr ""
 

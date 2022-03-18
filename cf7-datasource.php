@@ -3,7 +3,7 @@
 Plugin Name: Data Source for Contact Form 7
 Plugin URI: https://cf7-datasource.dwbooster.com/
 Description: Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
-Version: 1.0.34
+Version: 1.0.35
 Author: CodePeople.net
 Author URI: https://cf7-datasource.dwbooster.com/about-us
 License: GPL
@@ -26,7 +26,7 @@ if(!class_exists('CF7_DATASOURCE'))
 		// Properties
 		static public $plugin = 'cf7-datasource';
 		static private $plugin_id = 639;
-		static public $version = '1.0.34';
+		static public $version = '1.0.35';
 		static private $obj;
 
 		private $debug = true;
@@ -78,6 +78,7 @@ if(!class_exists('CF7_DATASOURCE'))
 		/********************** INSTANCE METHODS AND PROPERTIES **********************/
 		public function __construct()
 		{
+            // add_filter( 'wpcf7_autop_or_not', '__return_false' );
 			$banner = dirname(__FILE__).'/banner.php';
 			if(file_exists($banner)) require_once $banner;
 
@@ -205,7 +206,8 @@ if(!class_exists('CF7_DATASOURCE'))
 
 		public function cf7_recordset($attrs, $content='')
 		{
-			$attrs = $this->prefill_recordset($attrs);
+            $this->css();
+            $attrs = $this->prefill_recordset($attrs);
 			$this->debug = isset($attrs['debug']) ? @intval($attrs['debug']) : 0;
 			$attrs['id'] = trim($attrs['id']);
 			if(!empty($attrs['id']))
@@ -225,6 +227,7 @@ if(!class_exists('CF7_DATASOURCE'))
 
 		public function cf7_link($attrs, $content='')
 		{
+            $this->css();
             $attrs = $this->prefill_link($attrs);
 			$this->debug = isset($attrs['debug']) ? @intval($attrs['debug']) : 0;
 
@@ -348,7 +351,8 @@ if(!class_exists('CF7_DATASOURCE'))
 					'field'		=> '', // Namem of the field to populate
 					'value' 	=> '', // Column name for values
 					'text'		=> '', // Column name for texts
-					'condition' => ''  // Condition for filtering the rows
+					'condition' => '', // Condition for filtering the rows
+                    'limit'     => ''  // Number of records
 				),
 				$settings
 			);
@@ -365,6 +369,11 @@ if(!class_exists('CF7_DATASOURCE'))
 			wp_enqueue_script('jquery');
 			wp_enqueue_script('cf7_datasource_script', plugins_url('/assets/script.js', __FILE__), array('jquery'), self::$version);
 		} // End js
+
+		private function css()
+		{
+			wp_enqueue_style('cf7_datasource_style', plugins_url('/assets/style.css', __FILE__), [], self::$version);
+		} // End css
 
 		private function js_recordset($attrs)
 		{
