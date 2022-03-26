@@ -28,6 +28,11 @@ if(!class_exists('CF7_DATASOURCE_MANAGER'))
 			}
 		} // End __construct
 
+        public function get_current_post_id()
+        {
+            return $this->caller->get_current_post_id();
+        } // End get_current_post
+
 		public function default_datasource_attributes()
 		{
 			$attributes = array();

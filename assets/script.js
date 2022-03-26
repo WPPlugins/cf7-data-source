@@ -47,7 +47,7 @@
     function populate_recordset(recordset)
 	{
 		var settings = recordsets[recordset]['settings'],
-			data = {'cf7_recordset':recordset, 'cf7' : settings.cf7},
+			data = {'cf7_recordset':recordset, 'cf7' : settings.cf7, 'cf7_ds_post' : recordsets[recordset]['post']},
 			v, f;
 
 		if('connection' in recordsets[recordset]) recordsets[recordset].connection.abort();
@@ -401,8 +401,12 @@
 
 	function field_to_field(field, fields_list, recordset)
 	{
+        var _linked = {};
 		for(var i in fields_list)
 		{
+            if(fields_list[i] in _linked) continue;
+            _linked[fields_list[i]] = 1;
+
 			$(document).on(
 				'change',
 				'[name="'+fields_list[i]+'"],[name="'+fields_list[i]+'[]"]',
@@ -423,13 +427,13 @@
 		else obj = d.html(obj).text();
 		return obj;
 	}
-	window['cf7_datasource_register_recordset'] = function(id, settings){
+	window['cf7_datasource_register_recordset'] = function(id, settings, post){
 		settings = unescape_settings(settings);
-		recordsets[id] = {settings:settings};
+		recordsets[id] = {settings:settings, 'post': post};
 		fields_to_recordset(id, settings);
 	};
 
-	window['cf7_datasource_register_link'] = function(settings){
+	window['cf7_datasource_register_link'] = function(settings, post){
 		settings = unescape_settings(settings);
 		if(
 			'recordset' in settings &&
@@ -441,6 +445,7 @@
 
 			if(!(rs in links)) links[rs] = {};
 			links[rs][f] = settings;
+            links[rs]['post'] = post;
 			recordset_to_field(rs, f);
 			field_to_field(f, settings['fields'], rs);
 		}

@@ -3,7 +3,7 @@
 Plugin Name: Data Source for Contact Form 7
 Plugin URI: https://cf7-datasource.dwbooster.com/
 Description: Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
-Version: 1.0.35
+Version: 1.0.36
 Author: CodePeople.net
 Author URI: https://cf7-datasource.dwbooster.com/about-us
 License: GPL
@@ -26,7 +26,7 @@ if(!class_exists('CF7_DATASOURCE'))
 		// Properties
 		static public $plugin = 'cf7-datasource';
 		static private $plugin_id = 639;
-		static public $version = '1.0.35';
+		static public $version = '1.0.36';
 		static private $obj;
 
 		private $debug = true;
@@ -136,6 +136,15 @@ if(!class_exists('CF7_DATASOURCE'))
 		} // End __construct
 
 		/*************************** PUBLIC METHODS  ***************************/
+
+        public function get_current_post_id()
+        {
+            return  !empty($_REQUEST['cf7_ds_post']) && is_numeric($_REQUEST['cf7_ds_post'])
+                    ? intval($_REQUEST['cf7_ds_post'])
+                    : 0;
+
+        } // End get_current_post
+
         static public function sanitize_html($value)
         {
             $allowed_tags = wp_kses_allowed_html( 'post' );
@@ -391,7 +400,7 @@ if(!class_exists('CF7_DATASOURCE'))
 			$js_settings = $this->extract_vars($str);
 			$js_settings['cf7']	= $this->cf7;
 
-			wp_add_inline_script('cf7_datasource_script', 'cf7_datasource_register_recordset("'.esc_js($attrs['id']).'", '.json_encode($js_settings).')', 'after');
+			wp_add_inline_script('cf7_datasource_script', 'cf7_datasource_register_recordset("'.esc_js($attrs['id']).'", '.json_encode($js_settings).', '.(get_the_ID()*1).')', 'after');
 		} // End js_recordset
 
 		private function js_link($attrs)
@@ -401,7 +410,7 @@ if(!class_exists('CF7_DATASOURCE'))
 			$str = $attrs['condition'];
 			$js_settings = $this->extract_vars($str);
 			$attrs = array_merge($attrs, $js_settings);
-			wp_add_inline_script('cf7_datasource_script', 'cf7_datasource_register_link('.json_encode($attrs).')', 'after');
+			wp_add_inline_script('cf7_datasource_script', 'cf7_datasource_register_link('.json_encode($attrs).', '.(get_the_ID()*1).')', 'after');
 		} // End js_link
 
 		private function extract_vars($str)

@@ -45,6 +45,21 @@ if(!class_exists('CF7_DATASOURCE_BASE'))
 				'user.first_name' 	=> ($current_user->has_prop('first_name')) ? $current_user->first_name: '',
 				'user.last_name' 	=> ($current_user->has_prop('last_name')) ? $current_user->last_name: ''
 			);
+
+            $post_id = $this->manager->get_current_post_id();
+            if(!empty($post_id))
+            {
+                // CURRENT POST PROPERTIES
+                $row = $wpdb->get_row($wpdb->prepare('SELECT * FROM '.$wpdb->posts.' WHERE ID=%d', $post_id), ARRAY_A);
+                if(!empty($row))
+                {
+                    foreach($row as $key => $value)
+                    {
+                        $key = strtolower($key);
+                        $this->constants['post.'.$key] = $value;
+                    }
+                }
+            }
 		} // End __construct
 
 		protected function default_attributes()
