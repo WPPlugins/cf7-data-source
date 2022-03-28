@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cf7-datasource\n"
-"POT-Creation-Date: 2022-03-18 01:34+0100\n"
-"PO-Revision-Date: 2022-03-18 01:34+0100\n"
+"POT-Creation-Date: 2022-03-28 15:57+0200\n"
+"PO-Revision-Date: 2022-03-28 15:57+0200\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: CodePeople\n"
 "Language: en_US\n"
@@ -339,10 +339,10 @@ msgstr ""
 #: ../admin/cf7-datasource-editor.php:203
 #: ../datasources/cf7-datasource-basic.php:110
 #: ../datasources/cf7-datasource-basic.php:112
-#: ../datasources/cf7-datasource-basic.php:136
-#: ../datasources/cf7-datasource-basic.php:138
-#: ../datasources/cf7-datasource-basic.php:169
+#: ../datasources/cf7-datasource-basic.php:137
+#: ../datasources/cf7-datasource-basic.php:139
 #: ../datasources/cf7-datasource-basic.php:171
+#: ../datasources/cf7-datasource-basic.php:173
 msgid "Condition for filtering"
 msgstr ""
 
@@ -364,19 +364,19 @@ msgid ""
 msgstr ""
 
 #: ../admin/cf7-datasource-editor.php:219
-#: ../datasources/cf7-datasource-basic.php:120
-#: ../datasources/cf7-datasource-basic.php:146
-#: ../datasources/cf7-datasource-basic.php:179
-#: ../datasources/cf7-datasource-basic.php:246
+#: ../datasources/cf7-datasource-basic.php:121
+#: ../datasources/cf7-datasource-basic.php:148
+#: ../datasources/cf7-datasource-basic.php:182
+#: ../datasources/cf7-datasource-basic.php:250
 msgid "Data surce HELP"
 msgstr ""
 
-#: ../cf7-datasource.php:264 ../cf7-datasource.php:265
-#: ../cf7-datasource.php:277
+#: ../cf7-datasource.php:273 ../cf7-datasource.php:274
+#: ../cf7-datasource.php:286
 msgid "Extensions"
 msgstr ""
 
-#: ../cf7-datasource.php:293
+#: ../cf7-datasource.php:302
 msgid "<< Returns to the add-ons list"
 msgstr ""
 
@@ -413,88 +413,95 @@ msgid "For logged user"
 msgstr ""
 
 #: ../datasources/cf7-datasource-basic.php:119
-#: ../datasources/cf7-datasource-basic.php:145
-#: ../datasources/cf7-datasource-basic.php:178
-#: ../datasources/cf7-datasource-basic.php:245
+#: ../datasources/cf7-datasource-basic.php:146
+#: ../datasources/cf7-datasource-basic.php:180
+#: ../datasources/cf7-datasource-basic.php:248
+msgid "Constants"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:120
+#: ../datasources/cf7-datasource-basic.php:147
+#: ../datasources/cf7-datasource-basic.php:181
+#: ../datasources/cf7-datasource-basic.php:249
 msgid "Test data source"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:126
+#: ../datasources/cf7-datasource-basic.php:127
 msgid "Post data separated by comma"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:128
+#: ../datasources/cf7-datasource-basic.php:129
 msgid "Post data"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:152
 #: ../datasources/cf7-datasource-basic.php:154
+#: ../datasources/cf7-datasource-basic.php:156
 msgid "Taxonomy name"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:162
+#: ../datasources/cf7-datasource-basic.php:164
 msgid "Terms data separated by comma"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:164
+#: ../datasources/cf7-datasource-basic.php:166
 msgid "Terms data"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:185
+#: ../datasources/cf7-datasource-basic.php:188
 msgid "Database connection"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:187
+#: ../datasources/cf7-datasource-basic.php:190
 msgid "Current website database"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:188
+#: ../datasources/cf7-datasource-basic.php:191
 msgid "Connection components"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:189
-#: ../datasources/cf7-datasource-basic.php:200
-#: ../datasources/cf7-datasource-basic.php:202
+#: ../datasources/cf7-datasource-basic.php:192
+#: ../datasources/cf7-datasource-basic.php:203
+#: ../datasources/cf7-datasource-basic.php:205
 msgid "DNS"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:190
+#: ../datasources/cf7-datasource-basic.php:193
 msgid "Get demos +"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:196
+#: ../datasources/cf7-datasource-basic.php:199
 msgid ""
 "To read data from the current website database, leave the connection data "
 "blank"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:206
-#: ../datasources/cf7-datasource-basic.php:208
+#: ../datasources/cf7-datasource-basic.php:209
+#: ../datasources/cf7-datasource-basic.php:211
 msgid "Engine"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:212
-#: ../datasources/cf7-datasource-basic.php:214
+#: ../datasources/cf7-datasource-basic.php:215
+#: ../datasources/cf7-datasource-basic.php:217
 msgid "Hostname"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:218
-#: ../datasources/cf7-datasource-basic.php:220
+#: ../datasources/cf7-datasource-basic.php:221
+#: ../datasources/cf7-datasource-basic.php:223
 msgid "Database name"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:224
-#: ../datasources/cf7-datasource-basic.php:226
+#: ../datasources/cf7-datasource-basic.php:227
+#: ../datasources/cf7-datasource-basic.php:229
 msgid "Database username"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:230
-#: ../datasources/cf7-datasource-basic.php:232
+#: ../datasources/cf7-datasource-basic.php:233
+#: ../datasources/cf7-datasource-basic.php:235
 msgid "Database password"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:236
-#: ../datasources/cf7-datasource-basic.php:238
+#: ../datasources/cf7-datasource-basic.php:239
+#: ../datasources/cf7-datasource-basic.php:241
 msgid "Query"
 msgstr ""
 

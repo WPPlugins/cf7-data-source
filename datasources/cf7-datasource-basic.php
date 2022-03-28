@@ -116,6 +116,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 					<tr class="cf7-datasource-user">
 						<th scope="row"></th>
 						<td style="text-align:right;">
+                            <a href="https://cf7-datasource.dwbooster.com/documentation/#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
                             <button class="button-primary cf7-recordset-test">'.__('Test data source', 'cf7-datasource').'</button>
                             <a href="https://cf7-datasource.dwbooster.com/documentation#user-information" target="_blank" class="button-secondary">'.__('Data surce HELP', 'cf7-datasource').'</a>
 						</td>
@@ -142,6 +143,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 					<tr class="cf7-datasource-post">
 						<th scope="row"></th>
 						<td style="text-align:right;">
+                            <a href="https://cf7-datasource.dwbooster.com/documentation/#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
                             <button class="button-primary cf7-recordset-test">'.__('Test data source', 'cf7-datasource').'</button>
                             <a href="https://cf7-datasource.dwbooster.com/documentation#post-data" target="_blank" class="button-secondary">'.__('Data surce HELP', 'cf7-datasource').'</a>
 						</td>
@@ -175,6 +177,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 					<tr class="cf7-datasource-taxonomy">
 						<th scope="row"></th>
 						<td style="text-align:right;">
+                            <a href="https://cf7-datasource.dwbooster.com/documentation/#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
                             <button class="button-primary cf7-recordset-test">'.__('Test data source', 'cf7-datasource').'</button>
                             <a href="https://cf7-datasource.dwbooster.com/documentation#taxonomy" target="_blank" class="button-secondary">'.__('Data surce HELP', 'cf7-datasource').'</a>
 						</td>
@@ -242,6 +245,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 					<tr class="cf7-datasource-database">
 						<th scope="row"></th>
 						<td style="text-align:right;">
+                            <a href="https://cf7-datasource.dwbooster.com/documentation/#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
                             <button class="button-primary cf7-recordset-test">'.__('Test data source', 'cf7-datasource').'</button>
                             <a href="https://cf7-datasource.dwbooster.com/documentation#database" target="_blank" class="button-secondary">'.__('Data surce HELP', 'cf7-datasource').'</a>
 						</td>
