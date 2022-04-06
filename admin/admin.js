@@ -156,6 +156,7 @@
 			// Post
 			cf7_post_attributes = $.trim($('[name="cf7-post-attributes"]', p).val()),
 			cf7_post_condition = $.trim($('[name="cf7-post-condition"]', p).val()),
+            cf7_post_current = $('[name="cf7-post-current"]:checked', p).length,
 
 			// Taxonomy
 			cf7_taxonomy_name = $.trim($('[name="cf7-taxonomy-name"]', p).val()),
@@ -195,7 +196,14 @@
 
 			case 'post':
 				if(cf7_post_attributes != '') shortcode += ' attributes="'+esc(cf7_post_attributes)+'"';
-				if(cf7_post_condition != '') shortcode += ' condition="'+esc(cf7_post_condition)+'"';
+				if(cf7_post_condition != '')
+                {
+                    shortcode += ' condition="('+esc(cf7_post_condition);
+                    if(cf7_post_current) shortcode += ') AND ID={post.id}';
+                    else  shortcode += ')';
+                    shortcode += '"';
+                }
+                else if(cf7_post_current) shortcode += ' condition="ID={post.id}"';
 			break;
 
 			case 'taxonomy':

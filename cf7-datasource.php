@@ -3,7 +3,7 @@
 Plugin Name: Data Source for Contact Form 7
 Plugin URI: https://cf7-datasource.dwbooster.com/
 Description: Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
-Version: 1.0.37
+Version: 1.0.38
 Author: CodePeople.net
 Author URI: https://cf7-datasource.dwbooster.com/about-us
 License: GPL
@@ -26,7 +26,7 @@ if(!class_exists('CF7_DATASOURCE'))
 		// Properties
 		static public $plugin = 'cf7-datasource';
 		static private $plugin_id = 639;
-		static public $version = '1.0.37';
+		static public $version = '1.0.38';
 		static private $obj;
 
 		private $debug = true;
@@ -35,6 +35,7 @@ if(!class_exists('CF7_DATASOURCE'))
 		private $prefix; // Prefix for fields
 		private $ds_manager;
         private $form_tags;
+        private $test_shortcode = false;
 
 		// Class methods
 		public static function install($networkwide)
@@ -194,6 +195,7 @@ if(!class_exists('CF7_DATASOURCE'))
 
         public function test_recordset($recordset, $cf7)
         {
+            $this->test_shortcode = true;
             if(empty($recordset))
             {
                 print '{data:[]}';
@@ -215,17 +217,19 @@ if(!class_exists('CF7_DATASOURCE'))
 
 		public function cf7_recordset($attrs, $content='')
 		{
-            $this->css();
+            if(!$this->test_shortcode) $this->css();
+
             $attrs = $this->prefill_recordset($attrs);
 			$this->debug = isset($attrs['debug']) ? @intval($attrs['debug']) : 0;
 			$attrs['id'] = trim($attrs['id']);
+
 			if(!empty($attrs['id']))
 			{
 				delete_transient($this->prefix.$attrs['id']);
 				if(set_transient($this->prefix.$attrs['id'], $attrs, 24*60*60))
 				{
 					// encode script output code
-					$this->js_recordset($attrs);
+					if(!$this->test_shortcode) $this->js_recordset($attrs);
 				}
 				else $this->error_log('The data source field '.$attrs['id'].' could not be registered');
 			}
@@ -397,10 +401,11 @@ if(!class_exists('CF7_DATASOURCE'))
 					isset($attrs['variable']) ? $attrs['variable'] : ''
 				)
 			);
+
 			$js_settings = $this->extract_vars($str);
 			$js_settings['cf7']	= $this->cf7;
 
-			wp_add_inline_script('cf7_datasource_script', 'cf7_datasource_register_recordset("'.esc_js($attrs['id']).'", '.json_encode($js_settings).', '.(get_the_ID()*1).')', 'after');
+            wp_add_inline_script('cf7_datasource_script', 'cf7_datasource_register_recordset("'.esc_js($attrs['id']).'", '.json_encode($js_settings).', '.(get_the_ID()*1).')', 'after');
 		} // End js_recordset
 
 		private function js_link($attrs)

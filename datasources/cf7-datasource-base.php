@@ -60,6 +60,15 @@ if(!class_exists('CF7_DATASOURCE_BASE'))
                     }
                 }
             }
+            else
+            {
+                $columns = $wpdb->get_results('SHOW COLUMNS FROM '.$wpdb->posts, ARRAY_A);
+                foreach($columns as $column)
+                {
+                    $key = strtolower($column['Field']);
+                    $this->constants['post.'.$key] = null;
+                }
+            }
 		} // End __construct
 
 		protected function default_attributes()
@@ -116,7 +125,7 @@ if(!class_exists('CF7_DATASOURCE_BASE'))
 			foreach($this->constants as $name => $value)
 			{
 				$name = preg_quote("{{$name}}");
-				$str = preg_replace('/'.$name.'/i', $value, $str);
+				$str = preg_replace('/'.$name.'/i', is_null($value) ? 'null' : $value, $str);
 			}
 			return $str;
 		} // End replace_constants

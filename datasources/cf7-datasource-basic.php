@@ -16,6 +16,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 
 				'attributes' => 'ID', // Attributes to get separated by comma, like post_title, post_author
 				'condition'  => '', // Condition for filtering like post_status='publish' AND post_author=1
+                'current_post' => false, // Page or post where the form is inserted
 
 				/* TAXONOMY */
 
@@ -116,7 +117,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 					<tr class="cf7-datasource-user">
 						<th scope="row"></th>
 						<td style="text-align:right;">
-                            <a href="https://cf7-datasource.dwbooster.com/documentation/#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
+                            <a href="https://cf7-datasource.dwbooster.com/documentation#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
                             <button class="button-primary cf7-recordset-test">'.__('Test data source', 'cf7-datasource').'</button>
                             <a href="https://cf7-datasource.dwbooster.com/documentation#user-information" target="_blank" class="button-secondary">'.__('Data surce HELP', 'cf7-datasource').'</a>
 						</td>
@@ -138,12 +139,18 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 						<td>
 							<input aria-label="'.esc_attr__('Condition for filtering', 'cf7-datasource').'" type="text" name="cf7-post-condition" />
 							<br><i>Ex. post_status=\'publish\' AND post_author=1</i>
+                            <br><a href="https://cf7-datasource.dwbooster.com/documentation#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
+						</td>
+					</tr>
+					<tr class="cf7-datasource-post">
+						<th scope="row"></th>
+						<td>
+							<label><input aria-label="'.esc_attr__('Current post', 'cf7-datasource').'" type="checkbox" name="cf7-post-current" />&nbsp;'.__('Current post/page (where the form is inserted)', 'cf7-datasource').'</label>
 						</td>
 					</tr>
 					<tr class="cf7-datasource-post">
 						<th scope="row"></th>
 						<td style="text-align:right;">
-                            <a href="https://cf7-datasource.dwbooster.com/documentation/#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
                             <button class="button-primary cf7-recordset-test">'.__('Test data source', 'cf7-datasource').'</button>
                             <a href="https://cf7-datasource.dwbooster.com/documentation#post-data" target="_blank" class="button-secondary">'.__('Data surce HELP', 'cf7-datasource').'</a>
 						</td>
@@ -177,7 +184,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 					<tr class="cf7-datasource-taxonomy">
 						<th scope="row"></th>
 						<td style="text-align:right;">
-                            <a href="https://cf7-datasource.dwbooster.com/documentation/#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
+                            <a href="https://cf7-datasource.dwbooster.com/documentation#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
                             <button class="button-primary cf7-recordset-test">'.__('Test data source', 'cf7-datasource').'</button>
                             <a href="https://cf7-datasource.dwbooster.com/documentation#taxonomy" target="_blank" class="button-secondary">'.__('Data surce HELP', 'cf7-datasource').'</a>
 						</td>
@@ -245,7 +252,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 					<tr class="cf7-datasource-database">
 						<th scope="row"></th>
 						<td style="text-align:right;">
-                            <a href="https://cf7-datasource.dwbooster.com/documentation/#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
+                            <a href="https://cf7-datasource.dwbooster.com/documentation#constants" target="_blank" style="float:left;">'.__('Constants', 'cf7-datasource').'</a>
                             <button class="button-primary cf7-recordset-test">'.__('Test data source', 'cf7-datasource').'</button>
                             <a href="https://cf7-datasource.dwbooster.com/documentation#database" target="_blank" class="button-secondary">'.__('Data surce HELP', 'cf7-datasource').'</a>
 						</td>

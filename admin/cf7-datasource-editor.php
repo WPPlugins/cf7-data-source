@@ -113,7 +113,7 @@ if(!class_exists('CF7_DATASOURCE_EDITOR'))
 							<tr class="cf7-datasource">
 								<th scope="row"><?php echo esc_html( __( 'Debugging ', 'cf7-datasource' ) ); ?></th>
 								<td>
-									<input aria-label="<?php esc_attr_e('Debugging', 'cf7-datasource'); ?>" type="checkbox" name="cf7-debugging" />
+									<label><input aria-label="<?php esc_attr_e('Debugging', 'cf7-datasource'); ?>" type="checkbox" name="cf7-debugging" />
 									<i><?php
 										_e('If the checkbox is ticked the plugin registers the errors in the error_logs file', 'cf7-datasource');
 
@@ -122,7 +122,7 @@ if(!class_exists('CF7_DATASOURCE_EDITOR'))
 											!empty($error_logs_path) &&
 											current_user_can('manage_options')
 										) print '<br />'.$error_logs_path;
-									?></i>
+									?></i></label>
 								</td>
 							</tr>
 						</tbody>
