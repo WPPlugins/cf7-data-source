@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cf7-datasource\n"
-"POT-Creation-Date: 2022-04-07 00:38+0200\n"
-"PO-Revision-Date: 2022-04-07 00:38+0200\n"
+"POT-Creation-Date: 2022-04-25 03:15+0200\n"
+"PO-Revision-Date: 2022-04-25 03:15+0200\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: CodePeople\n"
 "Language: en_US\n"
@@ -159,8 +159,8 @@ msgstr ""
 
 #: ../add-ons/complementary-controls.addon/controls/data-table.php:199
 #: ../add-ons/complementary-controls.addon/controls/print-form-button.php:103
-#: ../admin/cf7-datasource-editor.php:137
-#: ../admin/cf7-datasource-editor.php:233
+#: ../admin/cf7-datasource-editor.php:138
+#: ../admin/cf7-datasource-editor.php:234
 msgid "Insert Tag"
 msgstr ""
 
@@ -216,9 +216,9 @@ msgstr ""
 msgid ""
 "<p>The <b>recordset</b> and <b>recordset field link</b> controls allow "
 "filling the form fields with data store in external data sources (user "
-"information, post data, taxonomies, database, CSV file, JSON). Learn their "
-"use with <b><a href=\"https://cf7-datasource.dwbooster.com/examples\" target="
-"\"_blank\">Practical Examples</a></b>."
+"information, post data, taxonomies, Advanced Custom Fields (ACF), database, "
+"CSV file, JSON). Learn their use with <b><a href=\"https://cf7-datasource."
+"dwbooster.com/examples\" target=\"_blank\">Practical Examples</a></b>."
 msgstr ""
 
 #: ../admin/cf7-datasource-editor.php:48
@@ -232,12 +232,12 @@ msgstr ""
 #: ../admin/cf7-datasource-editor.php:67
 msgid ""
 "Generate a form-tag for a Recordset Field to read data from data-sources, "
-"like users data, posts information, taxonomies and databases<b><i>(CSV "
-"files, and JSON files are supported by the Professional version of the "
-"plugin)</i></b>"
+"like users data, posts information, taxonomies and databases<b><i>(Advanced "
+"Custom Fields (ACF), CSV files, and JSON files are supported by the "
+"Professional version of the plugin)</i></b>"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:70 ../admin/cf7-datasource-editor.php:162
+#: ../admin/cf7-datasource-editor.php:70 ../admin/cf7-datasource-editor.php:163
 msgid "Do you have a question?"
 msgstr ""
 
@@ -270,73 +270,77 @@ msgid "Professional version"
 msgstr ""
 
 #: ../admin/cf7-datasource-editor.php:103
-msgid "Load CSV file"
+msgid "Advanced Custom Fields (ACF)"
 msgstr ""
 
 #: ../admin/cf7-datasource-editor.php:104
+msgid "Load CSV file"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:105
 msgid "Load JSON file"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:114
+#: ../admin/cf7-datasource-editor.php:115
 msgid "Debugging "
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:116
+#: ../admin/cf7-datasource-editor.php:117
 msgid "Debugging"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:118
+#: ../admin/cf7-datasource-editor.php:119
 msgid ""
 "If the checkbox is ticked the plugin registers the errors in the error_logs "
 "file"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:159
+#: ../admin/cf7-datasource-editor.php:160
 msgid ""
 "Generate a form-tag to link a Recordset field with another field in the form "
 "to populate it with data read from a data source, like the users data, posts "
 "information, taxonomies, databases, CSV files, and JSON files"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:169
-#: ../admin/cf7-datasource-editor.php:171
+#: ../admin/cf7-datasource-editor.php:170
+#: ../admin/cf7-datasource-editor.php:172
 msgid "Id of recordset field"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:174
+#: ../admin/cf7-datasource-editor.php:175
 msgid "Enter the id of a recordset field in the form"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:178
-#: ../admin/cf7-datasource-editor.php:180
+#: ../admin/cf7-datasource-editor.php:179
+#: ../admin/cf7-datasource-editor.php:181
 msgid "Field name"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:183
+#: ../admin/cf7-datasource-editor.php:184
 msgid "Enter the name of the field to populate"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:187
-#: ../admin/cf7-datasource-editor.php:189
+#: ../admin/cf7-datasource-editor.php:188
+#: ../admin/cf7-datasource-editor.php:190
 msgid "Attribute for value"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:190
+#: ../admin/cf7-datasource-editor.php:191
 msgid "Ex. post_title for post title, or user_email for the email of the user"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:194
-#: ../admin/cf7-datasource-editor.php:196
+#: ../admin/cf7-datasource-editor.php:195
+#: ../admin/cf7-datasource-editor.php:197
 msgid "Attribute for text"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:197
+#: ../admin/cf7-datasource-editor.php:198
 msgid ""
 "Use it with drop-down menu fields, checkbox and radio buttons. Ex. post_title"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:201
-#: ../admin/cf7-datasource-editor.php:203
+#: ../admin/cf7-datasource-editor.php:202
+#: ../admin/cf7-datasource-editor.php:204
 #: ../datasources/cf7-datasource-basic.php:111
 #: ../datasources/cf7-datasource-basic.php:113
 #: ../datasources/cf7-datasource-basic.php:138
@@ -346,24 +350,24 @@ msgstr ""
 msgid "Condition for filtering"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:204
+#: ../admin/cf7-datasource-editor.php:205
 msgid ""
 "Condition for filtering the record to use to populate the field from the "
 "recordset field. Ex. record['user_email']=='{field.user-email}'"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:208
-#: ../admin/cf7-datasource-editor.php:210
+#: ../admin/cf7-datasource-editor.php:209
+#: ../admin/cf7-datasource-editor.php:211
 msgid "Limit"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:211
+#: ../admin/cf7-datasource-editor.php:212
 msgid ""
 "Number of records. According to the linked field, the default value can be "
 "one record or any record."
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:219
+#: ../admin/cf7-datasource-editor.php:220
 #: ../datasources/cf7-datasource-basic.php:122
 #: ../datasources/cf7-datasource-basic.php:155
 #: ../datasources/cf7-datasource-basic.php:189

@@ -20,7 +20,8 @@
         var _match = /^\{\s*template\.([^\}]+)\}\s*$/i.exec(t),
             _tpl,
             _html,
-            _valid = false;
+            _valid = false,
+            tmp;
 
         if(_match == null) throw 'Invalid template identifier: '+t;
         _tpl = document.getElementById(_match[1]);
@@ -29,10 +30,15 @@
 
         while(_match = /\{attribute.([^\}]+)\}/.exec(_html))
         {
-            if(typeof record[_match[1]] != 'undefine')
+            try
+            {
+                tmp = record[_match[1]] || eval(_match[1]);
+            }catch(err){}
+
+            if(tmp)
             {
                 _valid = true;
-                _html = _html.replace(_match[0], record[_match[1]]);
+                _html = _html.replace(_match[0], tmp);
             }
             else
             {
@@ -130,7 +136,8 @@
                 l   = ('limit' in settings &&
                         !isNaN(settings.limit) &&
                         parseInt(settings.limit)
-                      ) ? parseInt(settings.limit) : Number.MAX_SAFE_INTEGER;
+                      ) ? parseInt(settings.limit) : Number.MAX_SAFE_INTEGER,
+                tmp;
 
 			if( c != '' ) c = replace_variables(c);
 
@@ -151,7 +158,14 @@
                                     item['text'] = from_tmp;
                                 }catch(tmp_err){log(tmp_err);}
                             }
-                            else if(typeof record[t] != 'undefined') item['text'] = record[t];
+                            else
+                            {
+                                try
+                                {
+                                    tmp = record[t] || eval(t);
+                                    if(tmp) item['text'] = tmp;
+                                }catch(err){}
+                            }
                         }
 						if(v != '')
                         {
@@ -163,7 +177,14 @@
                                     item['value'] = from_tmp;
                                 }catch(tmp_err){log(tmp_err);}
                             }
-                            else if(typeof record[v] != 'undefined') item['value'] = record[v];
+                            else
+                            {
+                                try
+                                {
+                                    tmp = record[v] || eval(v);
+                                    if(tmp) item['value'] = tmp;
+                                }catch(err){}
+                            }
                         }
 
 						if(!$.isEmptyObject(item))

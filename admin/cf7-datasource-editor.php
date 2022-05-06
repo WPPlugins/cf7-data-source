@@ -32,7 +32,7 @@ if(!class_exists('CF7_DATASOURCE_EDITOR'))
 			{
 				echo '
 					<div class="notice notice-info is-dismissible">'.
-						__('<p>The <b>recordset</b> and <b>recordset field link</b> controls allow filling the form fields with data store in external data sources (user information, post data, taxonomies, database, CSV file, JSON). Learn their use with <b><a href="https://cf7-datasource.dwbooster.com/examples" target="_blank">Practical Examples</a></b>.', 'cf7-datasource').'</p>
+						__('<p>The <b>recordset</b> and <b>recordset field link</b> controls allow filling the form fields with data store in external data sources (user information, post data, taxonomies, Advanced Custom Fields (ACF), database, CSV file, JSON). Learn their use with <b><a href="https://cf7-datasource.dwbooster.com/examples" target="_blank">Practical Examples</a></b>.', 'cf7-datasource').'</p>
 					</div>
 				';
 			}
@@ -64,7 +64,7 @@ if(!class_exists('CF7_DATASOURCE_EDITOR'))
 		?>
 			<div class="control-box cf7-datasource-recordset">
 				<fieldset>
-					<legend><?php _e('Generate a form-tag for a Recordset Field to read data from data-sources, like users data, posts information, taxonomies and databases<b><i>(CSV files, and JSON files are supported by the Professional version of the plugin)</i></b>', 'cf7-datasource');
+					<legend><?php _e('Generate a form-tag for a Recordset Field to read data from data-sources, like users data, posts information, taxonomies and databases<b><i>(Advanced Custom Fields (ACF), CSV files, and JSON files are supported by the Professional version of the plugin)</i></b>', 'cf7-datasource');
 					?>
 					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://wordpress.org/support/plugin/cf7-data-source/" target="_blank" style="font-weight:bold;">
 					<?php _e('Do you have a question?', 'cf7-datasource'); ?>
@@ -100,6 +100,7 @@ if(!class_exists('CF7_DATASOURCE_EDITOR'))
 											print $this->ds_manager->admin_ds_options();
 										?>
                                         <optgroup label="<?php esc_attr_e('Professional version', 'cf7-datasource'); ?>">
+                                            <option disabled>* <?php print esc_html(__('Advanced Custom Fields (ACF)', 'cf7-datasource'));?></option>
                                             <option disabled>* <?php print esc_html(__('Load CSV file', 'cf7-datasource'));?></option>
                                             <option disabled>* <?php print esc_html(__('Load JSON file', 'cf7-datasource'));?></option>
                                         </optgroup>

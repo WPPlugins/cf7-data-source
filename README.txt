@@ -3,16 +3,16 @@ Contributors: codepeople
 Donate link: http://cf7-datasource.dwbooster.com
 Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form, contact form seven, contact form storage, wpcf7, database, data source
 Requires at least: 3.0.5
-Tested up to: 5.9
-Stable tag: 1.0.38
+Tested up to: 6.0
+Stable tag: 1.0.39
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
+Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, Advanced Custom Fields (ACF), and JSON objects.
 
 == Description ==
 
-Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
+Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, Advanced Custom Fields (ACF), and JSON objects.
 
 Data Source for Contact Form 7 includes two new controls in the controls bar of Contact Form 7, recordset and recordset field link. The "recordset" control reads the information from the external data source (a database, a CSV file, or any other data source supported), and the "recordset field link" control for linking the recordsets and form fields to populate them with the recordset data.
 
@@ -40,6 +40,7 @@ The plugin includes other complementary controls in the controls bar in addition
 = Features in Premium version: =
 
 * All features of the free version of the plugin.
+* Includes the ["Advanced Custom Fields (ACF)"](https://cf7-datasource.dwbooster.com/documentation#acf) data source to fill the form filds with data stored in the Advanced Custom Fields in post, users, comments, taxonomies, widgets, and options.
 * Includes the ["CSV"](https://cf7-datasource.dwbooster.com/documentation#csv) data source to populate the form's fields with the data store into a CSV file.
 * Includes the ["JSON"](https://cf7-datasource.dwbooster.com/documentation#json) data source to populate the form's fields with the data store into a JSON file. There are hundreds of services whose outputs are JSON objects.
 * [PDF Generator add-on](https://cf7-datasource.dwbooster.com/pdf-generator-addon). It generates PDF files with the information collected by the form and attaches them to the notification emails.
@@ -197,12 +198,17 @@ A: The plugin encodes some characters because they are not supported by the shor
 6. Posts Data Source
 7. Taxonomies Data Source
 8. Database Data Source
-9. CSV Data Source
-10. JSON Data Source
-11. Extensions
-12. Complementary Controls
+9. Advanced Custom Fields (ACF) Data Source
+10. CSV Data Source
+11. JSON Data Source
+12. Extensions
+13. Complementary Controls
 
 == Changelog ==
+
+= 1.0.39 =
+
+* Allows accessing complex data structures for the texts and values in the field-link tags.
 
 = 1.0.38 =
 
