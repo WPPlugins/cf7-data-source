@@ -171,7 +171,7 @@
 			cf7_database_database = $.trim($('[name="cf7-database-database"]', p).val()),
 			cf7_database_username = $.trim($('[name="cf7-database-username"]', p).val()),
 			cf7_database_password = $.trim($('[name="cf7-database-password"]', p).val()),
-			cf7_database_query = $.trim($('[name="cf7-database-query"]', p).val()),
+			cf7_database_query = $.trim($('[name="cf7-database-query"]', p).val().replace(/[\r\n]/g, ' ')),
 
 			// CSV
 			cf7_csv_url = $.trim($('[name="cf7-csv-url"]', p).val()),

@@ -245,7 +245,7 @@ if(!class_exists('CF7_DATASOURCE_BASIC'))
 					<tr class="cf7-datasource-database">
 						<th scope="row">'.esc_html( __('Query', 'cf7-datasource' ) ).'</th>
 						<td>
-							<input aria-label="'.esc_attr__('Query', 'cf7-datasource').'" type="text" name="cf7-database-query" />
+							<textarea rows="3" aria-label="'.esc_attr__('Query', 'cf7-datasource').'" type="text" name="cf7-database-query"></textarea>
 							<br><i>Ex. SELECT ID,post_title FROM {wpdb.posts} WHERE post_status=\'publish\'</i>
 						</td>
 					</tr>

@@ -1,7 +1,9 @@
 .cf7-datasource-link input[type="text"],
 .cf7-datasource-link select,
 .cf7-datasource-recordset input[type="text"],
+.cf7-datasource-recordset textarea,
 .cf7-datasource-recordset select{width:100%;max-width:100%; box-sizing: border-box;}
+.cf7-datasource-recordset textarea{resize:vertical;}
 .cf7-datasource-user,
 .cf7-datasource-post,
 .cf7-datasource-taxonomy,
