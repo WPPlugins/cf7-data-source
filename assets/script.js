@@ -9,6 +9,18 @@
 		if('console' in window && err != '') console.log(err);
 	}
 
+    function delay(callback, ms)
+    {
+        var timer = 0;
+        return function() {
+            var context = this, args = arguments;
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                callback.apply(context, args);
+            }, ms || 0);
+        };
+    }
+
     function is_template(v)
     {
         return /^\{\s*template\.[^\}]+\}\s*$/i.test(v);
@@ -431,13 +443,21 @@
 			$(document).on(
 				'change',
 				'[name="'+fields_list[i]+'"],[name="'+fields_list[i]+'[]"]',
-				(
-					function(recordset, field){
+				(function(recordset, field){
 						return function(evt){
 							populate_field(recordset, field);
 						};
-					}
-				)(recordset, field));
+                })(recordset, field)
+            ).on(
+                'keyup',
+                '[name="'+fields_list[i]+'"],[name="'+fields_list[i]+'[]"]',
+                delay(
+                    (function(recordset, field){
+                        return function(evt){
+                            populate_field(recordset, field);
+                        };
+                    })(recordset, field),500)
+            );
 		}
 	}
 
