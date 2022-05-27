@@ -22,17 +22,31 @@ class CF7_CTRL_DATA_TABLE extends CF7_COMPLEMENTARY_CTRL
 
     public function wpcf7_init()
     {
-        wpcf7_add_form_tag('datatable', array($this, 'wpcf7_datatable_tag_handler'));
-
+        wpcf7_add_form_tag(
+            'datatable',
+            array($this, 'wpcf7_datatable_tag_handler'),
+            array(
+			'name-attr' => true,
+            )
+        );
     } // End wpcf7_init
 
     public function wpcf7_datatable_tag_handler($tag)
     {
         $atts = array();
-
         $class = wpcf7_form_controls_class( $tag->type );
 
-        $recordset = $tag->get_option('recordset', 'id', true);
+        // For backward compatibility
+        if(preg_match('/recordset\:([^\s\]]*)/i', $tag->name, $matches))
+        {
+            $recordset = $matches[1];
+            $tag->name = '';
+        }
+        else
+        {
+            $recordset = $tag->get_option('recordset', 'id', true);
+        }
+
         if($recordset && ($recordset = sanitize_key($recordset)) != '')
             $atts['data-recordset'] = $recordset;
 
@@ -69,7 +83,7 @@ class CF7_CTRL_DATA_TABLE extends CF7_COMPLEMENTARY_CTRL
         $language = $tag->get_option('language', '', true);
         if(!empty($language)) $atts['data-language'] = $language;
 
-        $html = '<div ';
+        $html = '<div '.(!empty($tag->name) ? 'id="'.esc_attr($tag->name).'"' : '' );
         foreach($atts as $attr_name => $attr_value)
         {
             $html .= ' '.$attr_name.'="'.esc_attr(is_array($attr_value) ? json_encode($attr_value) : $attr_value).'"';
@@ -82,6 +96,7 @@ class CF7_CTRL_DATA_TABLE extends CF7_COMPLEMENTARY_CTRL
         wp_enqueue_style('cf7-ds-datatable-vendor-css', plugins_url('/data-table/vendor/datatables.min.css', __FILE__), [], CF7_DATASOURCE::$version);
 
         wp_enqueue_script('cf7-ds-datatable-js', plugins_url('/data-table/script.js', __FILE__), ['cf7-ds-datatable-vendor-js'], CF7_DATASOURCE::$version, true);
+        wp_enqueue_style('cf7-ds-datatable-css', plugins_url('/data-table/styles.css', __FILE__), [], CF7_DATASOURCE::$version);
 
         return $html;
     } // End wpcf7_datatable_tag_handler
@@ -140,9 +155,14 @@ class CF7_CTRL_DATA_TABLE extends CF7_COMPLEMENTARY_CTRL
                 <table class="form-table">
                     <tbody>
                         <tr>
+                            <th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-name' ); ?>"><?php echo esc_html( __( 'Id', 'contact-form-7' ) ); ?></label></th>
+                            <td><input type="text" name="name" class="tg-name oneline" id="<?php echo esc_attr( $args['content'] . '-name' ); ?>" /></td>
+                        </tr>
+
+                        <tr>
                             <th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-recordset' ); ?>"><?php echo esc_html( __( 'Recordset field', 'cf7-datasource' ) ); ?></label></th>
                             <td>
-                            <input type="text" name="recordset" class="option" id="<?php echo esc_attr( $args['content'] . '-recordset' ); ?>" list="<?php echo esc_attr( $args['content'] . '-recordset-fields' ); ?>" />
+                            <input type="text" name="recordset" class="oneline option" id="<?php echo esc_attr( $args['content'] . '-recordset' ); ?>" list="<?php echo esc_attr( $args['content'] . '-recordset-fields' ); ?>" />
                             <datalist id="<?php echo esc_attr( $args['content'] . '-recordset-fields' ); ?>"></datalist>
                             </td>
                         </tr>
