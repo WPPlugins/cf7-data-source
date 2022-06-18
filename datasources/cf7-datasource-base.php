@@ -46,7 +46,7 @@ if(!class_exists('CF7_DATASOURCE_BASE'))
 				'user.last_name' 	=> ($current_user->has_prop('last_name')) ? $current_user->last_name: ''
 			);
 
-            $post_id = $this->manager->get_current_post_id();
+            if(method_exists($this->manager, 'get_current_post_id')) $post_id = $this->manager->get_current_post_id();
             if(!empty($post_id))
             {
                 // CURRENT POST PROPERTIES
