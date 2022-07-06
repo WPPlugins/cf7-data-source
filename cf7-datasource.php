@@ -3,7 +3,7 @@
 Plugin Name: Data Source for Contact Form 7
 Plugin URI: https://cf7-datasource.dwbooster.com/
 Description: Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
-Version: 1.0.45
+Version: 1.0.46
 Author: CodePeople.net
 Author URI: https://cf7-datasource.dwbooster.com/about-us
 License: GPL
@@ -25,7 +25,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		// Properties
 		public static $plugin     = 'cf7-datasource';
 		private static $plugin_id = 639;
-		public static $version    = '1.0.45';
+		public static $version    = '1.0.46';
 		private static $obj;
 
 		private $debug = true;

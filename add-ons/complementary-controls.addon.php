@@ -122,7 +122,7 @@ if ( ! class_exists( 'CF7_ADDONS_COMPLEMENTARY_CONTROLS' ) ) {
                         <div class="cf7-complementary-control-details">
                             <div class="cf7-complementary-control-description">
                                 <h2>' . esc_html( $control_obj->get_title() ) . '</h2>
-                                <p>' . esc_html( $control_obj->get_description() ) . '</p>
+                                <p>' . wp_kses_post( $control_obj->get_description() ) . '</p>
                             </div>
                             <div class="cf7-complementary-control-img-wrap">' . ( ! empty( $image_url ) ? '<img src="' . esc_attr( $image_url ) . '">' : '' ) . '</div>
                             <div style="border-top:1px solid #dcdcde;padding-top:10px; text-align:right;margin-left:-20px;margin-right:-20px;">
