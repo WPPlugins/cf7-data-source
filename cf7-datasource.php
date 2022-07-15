@@ -3,7 +3,7 @@
 Plugin Name: Data Source for Contact Form 7
 Plugin URI: https://cf7-datasource.dwbooster.com/
 Description: Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
-Version: 1.0.46
+Version: 1.0.47
 Author: CodePeople.net
 Author URI: https://cf7-datasource.dwbooster.com/about-us
 License: GPL
@@ -25,7 +25,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		// Properties
 		public static $plugin     = 'cf7-datasource';
 		private static $plugin_id = 639;
-		public static $version    = '1.0.46';
+		public static $version    = '1.0.47';
 		private static $obj;
 
 		private $debug = true;
@@ -401,7 +401,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 			$js_settings        = $this->extract_vars( $str );
 			$js_settings['cf7'] = $this->cf7;
 
-			wp_add_inline_script( 'cf7_datasource_script', 'cf7_datasource_register_recordset("' . esc_js( $attrs['id'] ) . '", ' . json_encode( $js_settings ) . ', ' . ( get_the_ID() * 1 ) . ')', 'after' );
+			wp_add_inline_script( 'cf7_datasource_script', 'if(typeof cf7_datasource_recordsets == "undefined") cf7_datasource_recordsets=[]; cf7_datasource_recordsets.push({"id":"' . esc_js( $attrs['id'] ) . '", "settings":' . json_encode( $js_settings ) . ', "post":' . ( get_the_ID() * 1 ) . '});', 'before' );
 		} // End js_recordset
 
 		private function js_link( $attrs ) {
@@ -410,7 +410,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 			$str         = $attrs['condition'];
 			$js_settings = $this->extract_vars( $str );
 			$attrs       = array_merge( $attrs, $js_settings );
-			wp_add_inline_script( 'cf7_datasource_script', 'cf7_datasource_register_link(' . json_encode( $attrs ) . ', ' . ( get_the_ID() * 1 ) . ')', 'after' );
+			wp_add_inline_script( 'cf7_datasource_script', 'if(typeof cf7_datasource_links == "undefined") cf7_datasource_links=[]; cf7_datasource_links.push({"settings":' . json_encode( $attrs ) . ', "post":' . ( get_the_ID() * 1 ) . '});', 'before' );
 		} // End js_link
 
 		private function extract_vars( $str ) {

@@ -2,7 +2,8 @@
 (function($){
 	var recordsets = {},
 		links = {},
-		url = document.location.href;
+		url = document.location.href,
+		current_form = null;
 
 	function log(err)
 	{
@@ -249,10 +250,11 @@
 
 	function get_field(field_name)
 	{
-		var field = $('[name="'+field_name+'"]');
-		if(field.length == 0) field = $('[name="'+field_name+'[]"]'); // Checkbox and radio buttons.
-		if(field.length == 0) field = $('.'+field_name); // Theh field's container.
-		if(field.length == 0) field = $('[id="'+field_name+'"]');
+		var _p = ( current_form != null ) ? current_form : document,
+			field = $('[name="'+field_name+'"]', _p);
+		if(field.length == 0) field = $('[name="'+field_name+'[]"]', _p); // Checkbox and radio buttons.
+		if(field.length == 0) field = $('.'+field_name, _p); // Theh field's container.
+		if(field.length == 0) field = $('[id="'+field_name+'"]', _p);
 		return (field.length) ? field : false;
 	}
 
@@ -412,7 +414,14 @@
 					(
 						function(recordset)
 						{
-							return function(){populate_recordset(recordset);};
+							return function(){
+								try {
+									current_form = this.form;
+								} catch (err) {
+									current_form = null;
+								}
+								populate_recordset(recordset);
+							};
 						})(recordset)
 				);
 			}
@@ -445,6 +454,11 @@
 				'[name="'+fields_list[i]+'"],[name="'+fields_list[i]+'[]"]',
 				(function(recordset, field){
 						return function(evt){
+							try {
+								current_form = this.form;
+							} catch (err) {
+								current_form = null;
+							}
 							populate_field(recordset, field);
 						};
                 })(recordset, field)
@@ -454,7 +468,12 @@
                 delay(
                     (function(recordset, field){
                         return function(evt){
-                            populate_field(recordset, field);
+							try {
+								current_form = this.form;
+							} catch (err) {
+								current_form = null;
+							}
+							populate_field(recordset, field);
                         };
                     })(recordset, field),500)
             );
@@ -468,6 +487,29 @@
 		else obj = d.html(obj).text();
 		return obj;
 	}
+
+	function process_recordsets_and_links()
+	{
+		var e;
+		if(typeof cf7_datasource_recordsets != 'undefined')
+			while(cf7_datasource_recordsets.length)
+			{
+				e = cf7_datasource_recordsets.shift();
+				try{
+					cf7_datasource_register_recordset(e['id'], e['settings'], e['post']);
+				} catch (err) {console.log(err); }
+			}
+
+		if(typeof cf7_datasource_links != 'undefined')
+			while(cf7_datasource_links.length)
+			{
+				e = cf7_datasource_links.shift();
+				try{
+					cf7_datasource_register_link(e['settings'], e['post']);
+				} catch (err) {console.log(err); }
+			}
+	}
+
 	window['cf7_datasource_register_recordset'] = function(id, settings, post){
 		settings = unescape_settings(settings);
 		recordsets[id] = {settings:settings, 'post': post};
@@ -495,7 +537,7 @@
 
     window['cf7_datasource_get_recordset_data'] = function(id){
         return (id in recordsets) ? recordsets[id]['data'] : null;
-    }
+    };
 
     window['cf7_datasource_set_recordset_data'] = function(id, data){
         if(id in recordsets)
@@ -505,5 +547,9 @@
             return true;
         }
         return false;
-    }
+    };
+
+	// Main
+	process_recordsets_and_links();
+	$(window).on('load', function(){process_recordsets_and_links();});
 })(jQuery)
