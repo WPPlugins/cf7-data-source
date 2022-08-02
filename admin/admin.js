@@ -251,6 +251,7 @@
 			p = '.cf7-datasource-link',
 			cf7_recordset_id = $.trim($('[name="cf7-recordset-id"]', p).val()),
 			cf7_field_name = $.trim($('[name="cf7-field-name"]', p).val()),
+			cf7_keep_options = $('[name="cf7-field-keep-options"]', p).is(':checked') ? 1 : 0,
 			cf7_attribute_value = $.trim($('[name="cf7-attribute-value"]', p).val()),
 			cf7_attribute_text = $.trim($('[name="cf7-attribute-text"]', p).val()),
 			cf7_limit = $.trim($('[name="cf7-limit"]', p).val()),
@@ -267,6 +268,8 @@
             !isNaN(parseInt(cf7_limit)) &&
             parseInt(cf7_limit)
         ) shortcode += ' limit="'+parseInt(cf7_limit)+'"';
+
+		if(cf7_keep_options) shortcode += ' keep-options';
 
 		shortcode += ']';
 		$('[name="cf7-link-field"]').val(shortcode);

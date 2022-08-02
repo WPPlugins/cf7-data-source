@@ -180,6 +180,7 @@ if ( ! class_exists( 'CF7_DATASOURCE_EDITOR' ) ) {
 									<datalist id="cf7-field-name">
 									</datalist>
 									<br><i><?php esc_html_e( 'Enter the name of the field to populate', 'cf7-datasource' ); ?></i>
+									<br><label><input type="checkbox" aria-label="<?php esc_attr_e( 'For drop-down menus, checkboxes, and radio buttons keep existing options', 'cf7-datasource' ); ?>" name="cf7-field-keep-options"> <?php esc_html_e( 'For drop-down menus, checkboxes, and radio buttons keep existing options', 'cf7-datasource' ); ?></label>
 								</td>
 							</tr>
 							<tr>

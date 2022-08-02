@@ -3,7 +3,7 @@
 Plugin Name: Data Source for Contact Form 7
 Plugin URI: https://cf7-datasource.dwbooster.com/
 Description: Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
-Version: 1.0.47
+Version: 1.0.48
 Author: CodePeople.net
 Author URI: https://cf7-datasource.dwbooster.com/about-us
 License: GPL
@@ -25,7 +25,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		// Properties
 		public static $plugin     = 'cf7-datasource';
 		private static $plugin_id = 639;
-		public static $version    = '1.0.47';
+		public static $version    = '1.0.48';
 		private static $obj;
 
 		private $debug = true;
@@ -253,7 +253,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		} // End cf7_recordset
 
 		public function cf7_link( $attrs, $content = '' ) {
-			 $this->css();
+			$this->css();
 			$attrs       = $this->prefill_link( $attrs );
 			$this->debug = isset( $attrs['debug'] ) ? @intval( $attrs['debug'] ) : 0;
 
@@ -358,6 +358,16 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		} // End prefill_recordset
 
 		private function prefill_link( $settings ) {
+
+			// Processes the attributes with numeric indexes
+			foreach ( $settings as $key => $value ) {
+				if ( is_numeric( $key ) ) {
+					if ( $value == 'keep-options' ) {
+						$settings['keep-options'] = 1;
+					}
+				}
+			}
+
 			return shortcode_atts(
 				array(
 					'recordset' => '', // Recordset field name
@@ -366,6 +376,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 					'text'      => '', // Column name for texts
 					'condition' => '', // Condition for filtering the rows
 					'limit'     => '',  // Number of records
+					'keep-options' => 0, // Keep options in radio buttons, checkboxes and drop-down menu
 				),
 				$settings
 			);

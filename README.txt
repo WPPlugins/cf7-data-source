@@ -4,7 +4,7 @@ Donate link: http://cf7-datasource.dwbooster.com
 Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form, contact form seven, contact form storage, wpcf7, database, data source
 Requires at least: 3.0.5
 Tested up to: 6.0
-Stable tag: 1.0.47
+Stable tag: 1.0.48
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -205,6 +205,10 @@ A: The plugin encodes some characters because they are not supported by the shor
 13. Complementary Controls
 
 == Changelog ==
+
+= 1.0.48 =
+
+* Includes the "keep existing options" attribute in the "Recordset Field Link" control to keep the default options in radio buttons, checkboxes, and drop-down menu fields.
 
 = 1.0.47 =
 

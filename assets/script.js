@@ -136,6 +136,7 @@
 		if(field)
 		{
 			var settings = links[recordset][field_name],
+				options  = ( 'options' in links[recordset][field_name] ) ? links[recordset][field_name]['options'] : false,
 				data 	 = recordsets[recordset]['data'],
 				type 	 = get_type(field);
 
@@ -151,6 +152,10 @@
                         parseInt(settings.limit)
                       ) ? parseInt(settings.limit) : Number.MAX_SAFE_INTEGER,
                 tmp;
+
+			if( options ) {
+				records = records.concat( options );
+			}
 
 			if( c != '' ) c = replace_variables(c);
 
@@ -296,6 +301,29 @@
 				var values = [];
 				field.find(':selected').each(function(){values.push(this.value);});
 				return values;
+		}
+	}
+
+	function get_options(field_name)
+	{
+		var field = get_field(field_name);
+		if ( field ) {
+			var type = get_type(field), options = [];
+			switch(type)
+			{
+				case 'radio':
+				case 'checkbox':
+					field.each( function() {
+						options.push( { 'text' : this.value, 'value' : this.value } );
+					} );
+					break;
+				case 'list':
+					field.find( 'option' ).each( function() {
+						options.push( { 'text' : $( this ).text(), 'value' : $( this ).val() } );
+					} );
+					break;
+			}
+			return options.length ? options : false;
 		}
 	}
 
@@ -524,11 +552,16 @@
 		)
 		{
 			var rs = settings['recordset'],
-				f  = settings['field'];
+				f  = settings['field'],
+				k  = ( 'keep-options' in settings && settings['keep-options'] * 1 ) ? 1 : 0;
 
 			if(!(rs in links)) links[rs] = {};
 			links[rs][f] = settings;
             links[rs]['post'] = post;
+			if ( k ) {
+				links[rs][f]['options'] = get_options( f );
+			}
+
 			recordset_to_field(rs, f);
 			field_to_field(f, settings['fields'], rs);
 		}
