@@ -41,7 +41,7 @@ if ( ! class_exists( 'CF7_ADDONS_COMPLEMENTARY_CONTROLS' ) ) {
 				! empty( $settings ) &&
 				! empty( $settings['enabled'] ) &&
 				isset( $settings['user_exists'] ) &&
-				$settings['user_exists'] == 'stop' &&
+				'stop' == $settings['user_exists'] &&
 				! empty( $settings['field']['user_email'] )
 			) {
 				add_filter(

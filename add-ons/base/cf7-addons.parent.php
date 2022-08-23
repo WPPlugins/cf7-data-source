@@ -14,7 +14,7 @@ if ( ! class_exists( 'CF7_ADDONS_PARENT' ) ) {
 			add_action(
 				'delete_post',
 				function( $post_id, $post_obj ) {
-					if ( $post_obj->post_type == 'wpcf7_contact_form' ) {
+					if ( 'wpcf7_contact_form' == $post_obj->post_type ) {
 						$this->delete_settings( $post_id );
 					}
 				},
@@ -52,7 +52,7 @@ if ( ! class_exists( 'CF7_ADDONS_PARENT' ) ) {
 		} // End get_image_url
 
 		public function get_settings( $cf7_id = '' ) {
-			if ( $cf7_id === '' ) {
+			if ( '' === $cf7_id ) {
 				return get_option( $this->get_slug(), array() );
 			}
 			return get_option( $this->get_slug() . '-' . $cf7_id, array() );
@@ -92,14 +92,14 @@ if ( ! class_exists( 'CF7_ADDONS_PARENT' ) ) {
 		} // End form_exists
 
 		public function set_settings( $settings, $cf7_id = '' ) {
-			if ( $cf7_id === '' ) {
+			if ( '' === $cf7_id ) {
 				update_option( $this->get_slug(), $settings );
 			}
 			update_option( $this->get_slug() . '-' . $cf7_id, $settings );
 		} // End set_settings
 
 		public function delete_settings( $cf7_id = '' ) {
-			if ( $cf7_id === '' ) {
+			if ( '' === $cf7_id ) {
 				delete_option( $this->get_slug() );
 			}
 			delete_option( $this->get_slug() . '-' . $cf7_id );
@@ -186,7 +186,7 @@ if ( ! class_exists( 'CF7_ADDONS_PARENT' ) ) {
 		} // End settings_interface_first_page
 
 		protected function select_from_list( $list, $value ) {
-			return preg_replace( '/<option\s+value="' . preg_quote( $value ) . '"/i', '<option value="' . $value . '" SELECTED', $list, 1 );
+			return preg_replace( '/<option\s+value="' . preg_quote( $value ) . '"/i', '<option value="' . esc_attr( $value ) . '" SELECTED', $list, 1 );
 		} // End select_from_list
 
 		protected function preprocess_values( $v ) {

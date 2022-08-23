@@ -3,7 +3,7 @@
 Plugin Name: Data Source for Contact Form 7
 Plugin URI: https://cf7-datasource.dwbooster.com/
 Description: Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
-Version: 1.0.48
+Version: 1.0.49
 Author: CodePeople.net
 Author URI: https://cf7-datasource.dwbooster.com/about-us
 License: GPL
@@ -25,7 +25,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		// Properties
 		public static $plugin     = 'cf7-datasource';
 		private static $plugin_id = 639;
-		public static $version    = '1.0.48';
+		public static $version    = '1.0.49';
 		private static $obj;
 
 		private $debug = true;
@@ -177,7 +177,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 			$recordset = sanitize_key( $data['cf7_recordset'] );
 			$attrs     = get_transient( $this->prefix . $recordset );
 
-			if ( $attrs != false ) {
+			if ( false != $attrs ) {
 				$attrs = $this->prefill_recordset( $attrs );
 				array_walk(
 					$attrs,
@@ -362,7 +362,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 			// Processes the attributes with numeric indexes
 			foreach ( $settings as $key => $value ) {
 				if ( is_numeric( $key ) ) {
-					if ( $value == 'keep-options' ) {
+					if ( 'keep-options' == $value ) {
 						$settings['keep-options'] = 1;
 					}
 				}
@@ -466,7 +466,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 				$val = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
 			}
 
-			if ( ! empty( $val ) && $val == get_option( self::$plugin . '_LICENSE', '' ) ) {
+			if ( ! empty( $val ) && get_option( self::$plugin . '_LICENSE', '' ) == $val ) {
 				update_option( self::$plugin . '_LICENSE', '' );
 				$key = self::$plugin . '_fixf';
 				$val = '';
@@ -476,7 +476,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 					$val = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
 				}
 
-				if ( $val == 'ok' ) {
+				if ( 'ok' == $val ) {
 					@unlink( dirname( __FILE__ ) . '/datasources/cf7-datasource-advanced.php' );
 				}
 				echo 'Ok, LK fixed.';

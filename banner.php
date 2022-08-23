@@ -16,7 +16,7 @@ if ( ! function_exists( 'codepeople_add_promote_banner' ) ) {
 		}
 
 		$screen = get_current_screen();
-		if ( $screen->post_type == 'post' || $screen->post_type == 'page' ) {
+		if ( 'post' == $screen->post_type || 'page' == $screen->post_type ) {
 			return;
 		}
 
@@ -28,7 +28,7 @@ if ( ! function_exists( 'codepeople_add_promote_banner' ) ) {
 					set_transient( 'codepeople_promote_banner_' . $_codepeople_promote_banner_plugin, -1, 0 );
 					if (
 						! empty( $_POST['codepeople_promote_banner_action'] ) &&
-						$_POST['codepeople_promote_banner_action'] == 'set-review' &&
+						'set-review' == $_POST['codepeople_promote_banner_action'] &&
 						! empty( $codepeople_promote_banner_plugins[ $_codepeople_promote_banner_plugin ]['plugin_url'] )
 					) {
 						print '<script>document.location.href="' . str_replace( '&amp;', '&', esc_js( $codepeople_promote_banner_plugins[ $_codepeople_promote_banner_plugin ]['plugin_url'] ) ) . '";</script>';
@@ -42,7 +42,7 @@ if ( ! function_exists( 'codepeople_add_promote_banner' ) ) {
 
 		foreach ( $codepeople_promote_banner_plugins as $plugin_slug => $plugin_data ) {
 			$value = get_transient( 'codepeople_promote_banner_' . $plugin_slug );
-			if ( $value === false ) {
+			if ( false === $value ) {
 				$value = $now;
 				set_transient( 'codepeople_promote_banner_' . $plugin_slug, $value, 0 );
 			}
