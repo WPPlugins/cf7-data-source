@@ -103,4 +103,3 @@ if ( ! function_exists( 'codepeople_add_promote_banner' ) ) {
 	}
 	add_action( 'admin_bar_menu', 'codepeople_add_promote_banner' );
 } // End codepeople_promote_banner block
-?>
