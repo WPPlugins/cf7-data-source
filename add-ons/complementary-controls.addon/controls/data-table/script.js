@@ -17,6 +17,7 @@ document.addEventListener('cf7-recordset', function (evt) {
                     'paging'        : e.data('paging') || false,
                     'scrollX'       : e.data('scrollx') || false,
                     'scrollY'       : e.data('scrolly') || '',
+                    'searching'     : e.data('searching') || '',
                     'createdRow'    : function(row,data,dataIndex){
                         $(row).attr('data-record', dataIndex);
                     }

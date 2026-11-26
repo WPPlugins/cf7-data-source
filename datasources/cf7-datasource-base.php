@@ -4,6 +4,7 @@ if ( ! class_exists( 'CF7_DATASOURCE_BASE' ) ) {
 
 		private $constants;
 		private $manager;
+		protected $timeout = 3600; // Used with wp_remote_get, wp_remote_post, and wp_remote_request;
 
 		public function __construct( $manager ) {
 			global $wpdb;
@@ -57,23 +58,32 @@ if ( ! class_exists( 'CF7_DATASOURCE_BASE' ) ) {
 					}
 				}
 			} else {
-				$columns = $wpdb->get_results( 'SHOW COLUMNS FROM ' . $wpdb->posts, ARRAY_A );
+
+				$columns = array( 'id', 'post_author', 'post_date', 'post_date_gmt', 'post_content', 'post_title', 'post_category', 'post_excerpt', 'post_status', 'comment_status', 'ping_status', 'post_password', 'post_name', 'to_ping', 'pinged', 'post_modified', 'post_modified_gmt', 'post_content_filtered', 'post_parent', 'guid', 'menu_order', 'post_type', 'post_mime_type', 'comment_count' );
 				foreach ( $columns as $column ) {
-					$key                               = strtolower( $column['Field'] );
-					$this->constants[ 'post.' . $key ] = null;
+					$this->constants[ 'post.' . $column ] = null;
 				}
+
 			}
 		} // End __construct
 
 		protected function default_attributes() {
 			return array(
-				'id'    => '', // Required
-				'debug' => 0,  // If debug="1" the errors are registered in the error logs file.
-				'type'  => '', // database, csv, json, post, taxonomy, user
+				'id'       => '', // Required
+				'debug'    => 0,  // If debug="1" the errors are registered in the error logs file.
+				'debugging_email' => '', // Email address where receive the error logs.
+				'type'     => '', // database, csv, json, post, taxonomy, user
+				'callback' => '', // Callback function to preprocess the records
+
+				/* ATTRIBUTES SHARED BY CLIENT AND SERVER SIDE DATA SOURCES */
+
+				'function'  => '', // client and server side functions names
+				'parameters'=> '', // function parameters
 			);
 		} // End default_attributes
 
 		protected function replace_vars( $str, $variables ) {
+			$str = $this->replace_constants($str);
 			if (
 				! empty( $variables['fields'] ) &&
 				is_array( $variables['fields'] )

@@ -15,6 +15,7 @@ if ( ! function_exists( 'codepeople_add_promote_banner' ) ) {
 			return;
 		}
 
+		if( ! function_exists( 'get_current_screen' ) ) { return; }
 		$screen = get_current_screen();
 		if ( 'post' == $screen->post_type || 'page' == $screen->post_type ) {
 			return;
@@ -31,7 +32,7 @@ if ( ! function_exists( 'codepeople_add_promote_banner' ) ) {
 						'set-review' == $_POST['codepeople_promote_banner_action'] &&
 						! empty( $codepeople_promote_banner_plugins[ $_codepeople_promote_banner_plugin ]['plugin_url'] )
 					) {
-						print '<script>document.location.href="' . str_replace( '&amp;', '&', esc_js( $codepeople_promote_banner_plugins[ $_codepeople_promote_banner_plugin ]['plugin_url'] ) ) . '";</script>';
+						print '<script>document.location.href="' . str_replace( '&amp;', '&', esc_js( $codepeople_promote_banner_plugins[ $_codepeople_promote_banner_plugin ]['plugin_url'] ) ) . '";</script>'; // phpcs:ignore WordPress.Security.EscapeOutput
 					}
 				}
 			}

@@ -69,7 +69,7 @@ if ( ! class_exists( 'CF7_DATASOURCE_MANAGER' ) ) {
 				}
 			}
 			return $settings;
-		} // End admin_ds_options
+		} // End admin_ds_settings
 
 		public function replace_characters( $settings ) {
 			foreach ( $settings as $attr => $value ) {

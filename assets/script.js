@@ -1,13 +1,21 @@
 //
 (function($){
 	var recordsets = {},
-		links = {},
-		url = document.location.href,
-		current_form = null;
+		links 			= {},
+		url 			= document.location.href,
+		urlParams 		= {},
+		current_form 	= null;
+
+	// Reads the URL parameters.
+	if( 'URLSearchParams' in window ) { // URL parameters data-source
+		(new URLSearchParams( document.location.search )).forEach( function( value, key ) {
+			urlParams[key] = value;
+		});
+	}
 
 	function log(err)
 	{
-		if('console' in window && err != '') console.log(err);
+		if('cf7_debug' in window && 'console' in window && err != '') console.log(err);
 	}
 
     function delay(callback, ms)
@@ -65,6 +73,29 @@
 
     function populate_recordset(recordset)
 	{
+		function cf7_trigger_event(recordset)
+		{
+			if(typeof CustomEvent != 'undefine')
+			{
+				try
+				{
+					var evt = new CustomEvent(
+						'cf7-recordset',
+						{
+							detail:
+							{
+								'recordset-id': recordset,
+								'recordset-data': recordsets[recordset]['data']
+							}
+						}
+					);
+					document.dispatchEvent(evt);
+				}
+				catch(err){log(err);}
+			}
+			$(document).trigger('cf7-recordset', [recordset, recordsets[recordset]['data']]);
+		};
+
 		var settings = recordsets[recordset]['settings'],
 			data = {'cf7_recordset':recordset, 'cf7' : settings.cf7, 'cf7_ds_post' : recordsets[recordset]['post']},
 			v, f;
@@ -91,43 +122,87 @@
 			}
 		}
 
-		recordsets[recordset]['connection'] = $.ajax(
-			{
-				dataType : 'json',
-				url : url,
-				cache : false,
-				data : data,
-				success : (function( recordset ){
-					return function( response ){
-						if(!('error' in response))
-						{
-							recordsets[recordset]['data'] = response.data;
-							if(typeof CustomEvent != 'undefine')
-							{
-								try
-								{
-									var evt = new CustomEvent(
-										'cf7-recordset',
-										{
-											detail:
-											{
-												'recordset-id': recordset,
-												'recordset-data': response.data
-											}
-										}
-									);
-									document.dispatchEvent(evt);
-								}
-								catch(err){log(err);}
-							}
-							$(document).trigger('cf7-recordset', [recordset, response.data]);
-						}
-						else log('Populate Recordset: '+response['error']);
-					};
-				})(recordset)
-			}
-		);
+		if(
+			'type' in settings &&
+			(
+				settings['type'] == 'url-parameters' ||
+				settings['type'] == 'client'
+			)
+		) {
+			if(
+				settings['type'] == 'url-parameters'
+			) {
+				recordsets[recordset]['data'] = [$.extend({},urlParams)];
+			} else if( 'function' in settings ) { // Javascript function data-source
+				var function_name = String( settings['function'] ).trim(),
+					function_arguments = [];
 
+				if ( function_name.length && function_name in window && typeof window[ function_name] == 'function' ) {
+					if ( 'parameters' in settings ) {
+						let parameters = String( settings['parameters'] ).trim(),
+							_match;
+						if ( parameters.length ) {
+							// Get parameter values
+							while ( _match = /\{\s*([^\}]+)\s*\}/.exec( parameters ) ){
+								if ( /^field\./i.test( _match[1] ) ) {
+									_match[1] = _match[1].slice(6);
+									if( 'fields' in data && _match[1] in data['fields'] ) {
+										function_arguments.push( data['fields'][ _match[1] ] );
+									} else {
+										function_arguments.push(null);
+									}
+								} else if ( /^var\./i.test( _match[1] ) ) {
+									_match[1] = _match[1].slice(4);
+									if( 'variables' in data && _match[1] in data['variables'] ) {
+										function_arguments.push( data['variables'][ _match[1] ] );
+									} else {
+										function_arguments.push(null);
+									}
+								} else if( /^value\./i.test( _match[1] ) ) {
+									_match[1] = _match[1].slice(6);
+									if ( isNaN( parseFloat( _match[1] ) ) ) {
+										function_arguments.push( _match[1] );
+									} else {
+										function_arguments.push( parseFloat( _match[1] ) );
+									}
+								}
+								parameters = parameters.replace(_match[0], '');
+							}
+						}
+					}
+
+					// Eval function
+					recordsets[recordset]['data'] = window[ function_name ].apply(null, function_arguments);
+				}
+			}
+
+			if('callback' in settings && settings['callback'] in window && typeof window[settings['callback']] == 'function') recordsets[recordset]['data'] = window[settings['callback']]( recordsets[recordset]['data'] );
+			cf7_trigger_event(recordset);
+
+		} else { // Server-side data-sources (DB, CSV, JSON, SERVER-SIDE, ACF)
+			recordsets[recordset]['connection'] = $.ajax(
+				{
+					dataType : 'json',
+					url : url,
+					cache : false,
+					data : data,
+					success : (function( recordset ){
+						return function( response ){
+							if(!('error' in response))
+							{
+								var settings = recordsets[recordset]['settings'];
+								recordsets[recordset]['data'] = response.data;
+
+								if('callback' in settings && settings['callback'] in window && typeof window[settings['callback']] == 'function') recordsets[recordset]['data'] = window[settings['callback']]( recordsets[recordset]['data'] );
+
+								cf7_trigger_event(recordset);
+							}
+							else log('Populate Recordset: '+response['error']);
+						};
+					})(recordset)
+				}
+			);
+		}
 	}
 
 	function populate_field(recordset, field_name)
@@ -135,119 +210,198 @@
 		var field = get_field(field_name);
 		if(field)
 		{
-			var settings = links[recordset][field_name],
-				options  = ( 'options' in links[recordset][field_name] ) ? links[recordset][field_name]['options'] : false,
-				data 	 = recordsets[recordset]['data'],
-				type 	 = get_type(field);
+			let settings_list = links[recordset][field_name];
+			if ( ! Array.isArray( settings_list ) ) settings_list = [ settings_list ];
+			for (let k in settings_list ) {
+				var settings = settings_list[k],
+					options  = ( 'options' in settings ) ? settings['options'] : false,
+					data 	 = recordsets[recordset]['data'],
+					type 	 = get_type(field);
 
-			// Get valid data
-			var key, in_array = {},
-                records=[],
-				record,
-				t 	= ('text' in settings) ? $.trim( settings.text  ) : '',
-				v 	= ('value' in settings) ? $.trim( settings.value  ) : '',
-				c 	= ('condition' in settings) ? $.trim( settings.condition  ) : '',
-                l   = ('limit' in settings &&
-                        !isNaN(settings.limit) &&
-                        parseInt(settings.limit)
-                      ) ? parseInt(settings.limit) : Number.MAX_SAFE_INTEGER,
-                tmp;
+				// Get valid data
+				var key, in_array = {},
+					records=[],
+					record,
+					t 	= ('text' in settings) ? String( settings.text  ).trim() : '',
+					v 	= ('value' in settings) ? String( settings.value  ).trim() : '',
+					d 	= ('datalist' in settings) ? String( settings.datalist  ).trim() : '',
+					c 	= ('condition' in settings) ? String( settings.condition  ).trim() : '',
+					l   = ('limit' in settings &&
+							!isNaN(settings.limit) &&
+							parseInt(settings.limit)
+						  ) ? parseInt(settings.limit) : Number.MAX_SAFE_INTEGER,
+					tmp;
 
-			if( options ) {
-				records = records.concat( options );
-			}
+				if( options ) {
+					records = records.concat( options );
+				}
 
-			if( c != '' ) c = replace_variables(c);
+				if( c != '' ) c = replace_variables(c);
 
-			for( var i in data )
-			{
-				record = data[i];
-				try{
-					if((c == '' || eval(c)) && i < l)
-					{
-						var item = {}, from_tmp;
-						if(t != '')
-                        {
-                            if(is_template(t))
-                            {
-                                try
-                                {
-                                    from_tmp = template_replacement(t, record, settings);
-                                    item['text'] = from_tmp;
-                                }catch(tmp_err){log(tmp_err);}
-                            }
-                            else
-                            {
-                                try
-                                {
-                                    tmp = record[t] || eval(t);
-                                    if(tmp) item['text'] = tmp;
-                                }catch(err){}
-                            }
-                        }
-						if(v != '')
-                        {
-                            if(is_template(v))
-                            {
-                                try
-                                {
-                                    from_tmp = template_replacement(v, record, settings);
-                                    item['value'] = from_tmp;
-                                }catch(tmp_err){log(tmp_err);}
-                            }
-                            else
-                            {
-                                try
-                                {
-                                    tmp = record[v] || eval(v);
-                                    if(tmp) item['value'] = tmp;
-                                }catch(err){}
-                            }
-                        }
-
-						if(!$.isEmptyObject(item))
-                        {
-                            key = JSON.stringify(item);
-                            if(!(key in in_array)) records.push( item );
-                            in_array[key] = 1;
-                        }
+				if (
+					typeof data != 'undefined' &&
+					data != null
+				) {
+					if( ! Array.isArray( data ) ) {
+						data = [data];
 					}
-				}catch(err){log(err);}
-			}
+					for( var i in data )
+					{
+						record = data[i];
+						try{
+							if((c == '' || eval(c.replace('{record.index}', i))) && i < l)
+							{
+								var item = {}, from_tmp;
+								if(t != '')
+								{
+									if(is_template(t))
+									{
+										try
+										{
+											from_tmp = template_replacement(t, record, settings);
+											item['text'] = from_tmp;
+										}catch(tmp_err){log(tmp_err);}
+									}
+									else
+									{
+										try
+										{
+											tmp = record[t] || eval(t);
+											if(tmp) item['text'] = tmp;
+										}catch(err){}
+									}
+								}
+								if(v != '')
+								{
+									if(is_template(v))
+									{
+										try
+										{
+											from_tmp = template_replacement(v, record, settings);
+											item['value'] = from_tmp;
+										}catch(tmp_err){log(tmp_err);}
+									}
+									else
+									{
+										try
+										{
+											tmp = record[v] || eval(v);
+											if(tmp) item['value'] = tmp;
+										}catch(err){}
+									}
+								}
+								if(d != '')
+								{
+									if(is_template(d))
+									{
+										try
+										{
+											from_tmp = template_replacement(d, record, settings);
+											item['datalist'] = from_tmp;
+										}catch(tmp_err){log(tmp_err);}
+									}
+									else
+									{
+										try
+										{
+											tmp = record[d] || eval(d);
+											if(tmp) item['datalist'] = tmp;
+										}catch(err){}
+									}
+								}
+								if(!$.isEmptyObject(item))
+								{
+									key = JSON.stringify(item);
+									item['record'] = record;
+									if(!(key in in_array)) records.push( item );
+									in_array[key] = 1;
+								}
+							}
+						}catch(err){log(err);}
+					}
+				}
 
-			switch(type)
-			{
-				case 'plain'    : populate_plain(field, records, settings); break;
-				case 'simple'   : populate_simple(field, records, settings); break;
-				case 'checkbox' : populate_checkbox(field, records, settings); break;
-				case 'radio'    : populate_radio(field, records, settings); break;
-				case 'list'     : populate_list(field, records, settings); break;
-			}
+				// Remove duplicate records.
+				recordsJSON = records.map( JSON.stringify );
+				recordsSet = new Set( recordsJSON );
+				records = Array.from( recordsSet ).map( JSON.parse );
 
-			field = get_field(field_name);
-			if(field) field.trigger('change', ['cf7-ds-fill']);
+				if('callback' in settings && settings['callback'] in window && typeof window[settings['callback']] == 'function') records = window[settings['callback']]( records );
+
+				switch(type)
+				{
+					case 'plain'    : populate_plain(field, records, settings); break;
+					case 'simple'   : populate_simple(field, records, settings); break;
+					case 'checkbox' : populate_checkbox(field, records, settings); break;
+					case 'radio'    : populate_radio(field, records, settings); break;
+					case 'list'     : populate_list(field, records, settings); break;
+				}
+
+				field = get_field(field_name);
+				if(field) {
+					field.trigger('change', ['cf7-ds-fill']);
+					field.trigger('cf7-ds-fill');
+				}
+			}
 		}
 	}
 
 	function replace_variables(str)
 	{
-		var field_regexp = new RegExp('\{field\.([^\}]+)\}','i'),
-			var_regexp   = new RegExp('\{var\.([^\}]+)\}','i'),
+		var field_regexp = new RegExp('([\'"])?\{field\.([^\}]+)\}([\'"])?','i'),
+			var_regexp   = new RegExp('([\'"])?\{var\.([^\}]+)\}([\'"])?','i'),
 			match, field, value;
+
+		function _aux1( v, m ) {
+			if ( Array.isArray(v) )
+				for( let i in v ) {
+					v[i] = m + v[i].replace( new RegExp( m, 'g' ), '\\'+m );
+				}
+			else
+				v = m + v.replace( new RegExp( m, 'g' ), '\\'+m );
+			return v;
+		};
+
+		function _aux2( v, m ) {
+			if ( Array.isArray(v) )
+				for( let i in v ) {
+					v[i] += m ;
+				}
+			else
+				v += m;
+			return v;
+		};
 
 		while(match = field_regexp.exec(str))
 		{
 			value = '';
-			field = get_field(match[1]);
+			field = get_field(match[2]);
 			if(field) value = get_value(field);
+
+			if(match[1]) value = _aux1(value, match[1])
+			if(match[3]) value = _aux2(value, match[3]);
+
 			str = str.replace( match[0], value );
 		}
 
 		while(match = var_regexp.exec(str))
 		{
-			value = get_variable(match[1]);
+			value = get_variable(match[2]);
 			value = value || '';
+
+			if(match[1]) value = _aux1(value, match[1])
+			if(match[3]) value = _aux2(value, match[3]);
+
 			str = str.replace( match[0], value );
+		}
+
+		return str;
+	}
+
+	function replace_properties( str,  data ) {
+		let _match, _regexp = /\{([^\}]*)\}/;
+		while ( _match = _regexp.exec( str ) ) {
+			str = str.replace( _match[0], '"' + ( new String( ( 'record' in data && data['record'][ _match[1] ] ) || '' ) ).replace( /\"/g, '\\"' ) + '"' );
 		}
 
 		return str;
@@ -260,6 +414,7 @@
 		if(field.length == 0) field = $('[name="'+field_name+'[]"]', _p); // Checkbox and radio buttons.
 		if(field.length == 0) field = $('.'+field_name, _p); // Theh field's container.
 		if(field.length == 0) field = $('[id="'+field_name+'"]', _p);
+		if(field.length == 0) field = $('[data-name="'+field_name+'"]');
 		return (field.length) ? field : false;
 	}
 
@@ -288,19 +443,33 @@
 
 	function get_value(field)
 	{
-		var type = get_type(field);
+		let type = get_type(field);
 		switch(type)
 		{
-			case 'simple': return field.val();
-			case 'radio': return field.filter(':checked').val();
-			case 'checkbox':
-				var values = [];
-				field.filter(':checked').each(function(){values.push(this.value);});
+			case 'simple': {
+				let value = field.val();
+				return ( typeof value != 'undefined' ? value : '' );
+			}
+			case 'radio': {
+				let item = field.filter(':checked');
+				return item.length ? item.val() : '';
+			}
+			case 'checkbox': {
+				let values = [];
+				field.filter(':checked').each(function(){
+					let value = $(this).val();
+					values.push( typeof value != 'undefined' ? value : '' );
+				});
 				return values;
-			case 'list':
-				var values = [];
-				field.find(':selected').each(function(){values.push(this.value);});
+			}
+			case 'list': {
+				let values = [];
+				field.find(':selected').each(function(){
+					let value = $(this).val();
+					values.push( typeof value != 'undefined' ? value : '' );
+				});
 				return values;
+			}
 		}
 	}
 
@@ -330,6 +499,8 @@
 	function get_variable(variable)
 	{
 		if(variable in window) return window[variable];
+		let m = String(variable).match(/^url\.(.*)/i);
+		if ( m && m[1] != '' && m[1] in urlParams ) return urlParams[m[1]];
 		return undefined;
 	}
 
@@ -348,20 +519,59 @@
 
 	function populate_simple(field, data, settings)
 	{
-		var value = '';
-		if(data.length && 'value' in data[0])
-		{
-			value = data[0].value || '';
+		var t = field.attr('type');
+
+		if( data.length ) {
+
+			if ( 'value' in settings && settings['value'] !== '' && 'value' in data[0] ) {
+				let value = data[0].value;
+				if ( typeof t != 'undefined' && t.toLowerCase() == 'image' ) {
+					field.attr('src', value);
+				} else {
+					field.val(value);
+				}
+			}
+
+			if ( 'other-attributes' in settings && settings['other-attributes'] !== '' ) {
+				let attr_str   	= replace_properties(settings['other-attributes'], data[0]),
+					input_tmp  	= '<input '+attr_str+'>',
+					attributes 	= $(input_tmp)[0].attributes;
+
+				for( let i in attributes ) {
+					field.attr(attributes[i]['name'], attributes[i]['value']);
+				}
+			}
+
+			if ( 'datalist' in settings && settings['datalist'] !== '' ) {
+				let datalist = '';
+				for ( let i in data ) {
+					let d;
+					if ( 'datalist' in data[i] && ( d = String(data[i]['datalist']).trim() ) && d != '' ) {
+						const option = document.createElement('option');
+						option.value = d;
+						datalist += option.outerHTML;
+					}
+				}
+
+				if( field.attr('list') && $( 'datalist#'+ field.attr('list') ).length ) {
+					$( 'datalist#'+ field.attr('list') ).html(datalist);
+				} else {
+					let id = 'list-' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+					let datalist_element = $('<datalist>');
+					datalist_element.attr('id', id).html(datalist);
+					datalist_element.appendTo('body');
+					field.attr('list', id);
+				}
+			}
 		}
-		field.val(value);
 	}
 
 	function populate_radio(field, data, settings)
 	{
 		var checked_value = (field.attr('cf7-ds-filled') == undefined && settings['default'] !== '') ? settings['default'] : get_value(field),
-			name = field.attr('name') || $.trim(field.attr('class').replace(/wpcf7\-form\-control\-wrap/i, '')),
+			name = field.attr('name') || field.attr('data-name') || String(field.attr('class').replace(/wpcf7\-form\-control\-wrap/i, '')).trim(),
 			parent = (field.is('span') || field.hasClass('wpcf7-form-control-wrap')) ? field.find('.wpcf7-radio') : field.closest('.wpcf7-radio'),
-            label  = field.parent('label').length,
+            label  = (typeof settings == 'object' && 'use_label_element' in settings) ? settings['use_label_element'] : field.parent('label').length,
 			radio = '', value, position, checked,
 			h = data.length;
 
@@ -375,7 +585,7 @@
 				checked = (value == checked_value) ? 'CHECKED' : '';
 				radio += '<span class="wpcf7-list-item '+position+'">'+
                     (label ? '<label>' : '')+
-					'<input type="radio" name="'+name+'" value="'+value+'" '+checked+'>'+
+					'<input type="radio" name="'+name+'" value="'+value+'" '+checked+' '+replace_properties(settings['other-attributes'] || '', data[i])+'>'+
 					'<span class="wpcf7-list-item-label">'+(data[i]['text'] || '')+'</span>'+
                     (label ? '</label>' : '')+
                     '</span>';
@@ -389,9 +599,9 @@
 	function populate_checkbox(field, data, settings)
 	{
 		var checked_values = (field.attr('cf7-ds-filled') == undefined && settings['default'] !== '') ? settings['default'] : get_value(field),
-			name   = field.attr('name') || $.trim(field.attr('class').replace(/wpcf7\-form\-control\-wrap/i, '')),
+			name   = field.attr('name') || ( field.attr('data-name') || String(field.attr('class').replace(/wpcf7\-form\-control\-wrap/i, '')).trim() )+'[]',
 			parent = (field.is('span') || field.hasClass('wpcf7-form-control-wrap')) ? field.find('.wpcf7-checkbox') : field.closest('.wpcf7-checkbox'),
-            label  = field.parent('label').length,
+            label  = (typeof settings == 'object' && 'use_label_element' in settings) ? settings['use_label_element'] : field.parent('label').length,
 			checkbox = '', value, position, checked,
 			h = data.length;
 
@@ -405,7 +615,7 @@
 				checked = (checked_values.indexOf(value) != -1) ? 'CHECKED' : '';
 				checkbox += '<span class="wpcf7-list-item '+position+'">'+
                     (label ? '<label>' : '')+
-					'<input type="checkbox" name="'+name+'" value="'+value+'" '+checked+'>'+
+					'<input type="checkbox" name="'+name+'" value="'+value+'" '+checked+' '+replace_properties(settings['other-attributes'] || '', data[i])+'>'+
 					'<span class="wpcf7-list-item-label">'+(data[i]['text'] || '')+'</span>'+
                     (label ? '</label>' : '')+
                     '</span>';
@@ -425,7 +635,7 @@
 		{
 			value = (new String(data[i]['value'] || '')).replace(/\"/g, '\\"');
 			selected = (selected_values.indexOf(value) != -1) ? 'SELECTED' : '';
-			options += '<option value="'+value+'" '+selected+'>'+(data[i]['text'] || '')  +'</option>';
+			options += '<option value="'+value+'" '+selected+' '+replace_properties(settings['other-attributes'] || '', data[i])+'>'+(data[i]['text'] || '')  +'</option>';
 		}
 		field.attr('cf7-ds-filled', 1).html(options);
 	}
@@ -437,20 +647,29 @@
 			for(var i in settings.fields)
 			{
 				$(document).on(
-					'change',
+					'keyup change',
 					'[name="'+settings.fields[i]+'"]',
-					(
-						function(recordset)
-						{
-							return function(){
-								try {
-									current_form = this.form;
-								} catch (err) {
-									current_form = null;
+					(function(recordset) {
+						var timer = 0;
+						return function(evt){
+							try {
+								current_form = this.form;
+							} catch (err) {
+								current_form = null;
+							}
+
+							clearTimeout(timer);
+							timer = setTimeout( function(){
+								let tg = $(evt.target);
+								if( tg.length ) {
+									if ( tg.data('cf7-ds-previous') == undefined || tg.data('cf7-ds-previous') != tg.val() )
+									populate_recordset(recordset);
+									if(evt.type == 'change') tg.removeData('cf7-ds-previous');
+									else tg.data('cf7-ds-previous', tg.val());
 								}
-								populate_recordset(recordset);
-							};
-						})(recordset)
+							}, evt.type == 'keyup' ? 1000 : 0);
+						};
+					})(recordset)
 				);
 			}
 		}
@@ -512,28 +731,28 @@
 	{
 		var d = $('<div></div>');
 		if(typeof obj == 'object') for(var i in obj) obj[i] = unescape_settings(obj[i]);
-		else obj = d.html(obj).text();
+		else if( typeof obj == 'string' ) obj = d.html(obj).text();
 		return obj;
 	}
 
 	function process_recordsets_and_links()
 	{
 		var e;
-		if(typeof cf7_datasource_recordsets != 'undefined')
-			while(cf7_datasource_recordsets.length)
-			{
-				e = cf7_datasource_recordsets.shift();
-				try{
-					cf7_datasource_register_recordset(e['id'], e['settings'], e['post']);
-				} catch (err) {console.log(err); }
-			}
-
 		if(typeof cf7_datasource_links != 'undefined')
 			while(cf7_datasource_links.length)
 			{
 				e = cf7_datasource_links.shift();
 				try{
 					cf7_datasource_register_link(e['settings'], e['post']);
+				} catch (err) {console.log(err); }
+			}
+
+		if(typeof cf7_datasource_recordsets != 'undefined')
+			while(cf7_datasource_recordsets.length)
+			{
+				e = cf7_datasource_recordsets.shift();
+				try{
+					cf7_datasource_register_recordset(e['id'], e['settings'], e['post']);
 				} catch (err) {console.log(err); }
 			}
 	}
@@ -556,11 +775,12 @@
 				k  = ( 'keep-options' in settings && settings['keep-options'] * 1 ) ? 1 : 0;
 
 			if(!(rs in links)) links[rs] = {};
-			links[rs][f] = settings;
+			if(!(f in links[rs])) links[rs][f] = [];
             links[rs]['post'] = post;
 			if ( k ) {
-				links[rs][f]['options'] = get_options( f );
+				settings['options'] = get_options( f );
 			}
+			links[rs][f].push(settings);
 
 			recordset_to_field(rs, f);
 			field_to_field(f, settings['fields'], rs);
@@ -582,7 +802,55 @@
         return false;
     };
 
+	window['cf7_datasource_recordset_reload'] = function(id){
+        if(id in recordsets)
+        {
+            populate_recordset(id);
+            return true;
+        }
+        return false;
+    };
+
+	window['cf7_datasource_field_reload'] = function(field_name, recordset_id){
+		recordset_id = recordset_id || false;
+
+		if( ! recordset_id ){
+			for( let i in links ) {
+				if( field_name in links[i] ) {
+					recordset_id = i;
+					break;
+				}
+			}
+		}
+
+        if(
+			recordset_id &&
+			recordset_id in links &&
+			field_name in links[recordset_id]
+		)
+        {
+            populate_field(recordset_id, field_name)
+            return true;
+        }
+
+        return false;
+    };
+
 	// Main
-	process_recordsets_and_links();
-	$(window).on('load', function(){process_recordsets_and_links();});
+	function check_for_wpcf7_cached() {
+		if('wpcf7' in window && 'cached' && wpcf7 && wpcf7.cached) {
+			$(document).one('reset', function(){
+				setTimeout(
+					function(){
+						process_recordsets_and_links();
+					}, 50
+				);
+			});
+			return;
+		}
+		process_recordsets_and_links();
+	};
+
+	$(function(){ check_for_wpcf7_cached(); });
+	$(window).on('load', function(){ check_for_wpcf7_cached(); });
 })(jQuery)

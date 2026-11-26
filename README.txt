@@ -1,24 +1,28 @@
 === Data Source for Contact Form 7 ===
 Contributors: codepeople
 Donate link: http://cf7-datasource.dwbooster.com
-Tags: cf7, contact form 7, contact form 7 db, contact form db, contact form, contact form seven, contact form storage, wpcf7, database, data source
+Tags: cf7, contact form 7, database, data source, CSV
 Requires at least: 3.0.5
-Tested up to: 6.0
-Stable tag: 1.0.50
+Tested up to: 7.1
+Stable tag: 1.9.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, Advanced Custom Fields (ACF), and JSON objects.
+The Data Source for Contact Form 7 plugin populates fields with data from external sources like databases, CSVs, URL parameters, ACF, and others.
 
 == Description ==
 
-Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, Advanced Custom Fields (ACF), and JSON objects.
+Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, URL parameters, users information, post data, taxonomies, Advanced Custom Fields (ACF) - Secured Custom Fields, and JSON objects.
 
 Data Source for Contact Form 7 includes two new controls in the controls bar of Contact Form 7, recordset and recordset field link. The "recordset" control reads the information from the external data source (a database, a CSV file, or any other data source supported), and the "recordset field link" control for linking the recordsets and form fields to populate them with the recordset data.
 
 A form can include several "recordset" fields, and it is possible to link multiple "recordset field link" controls to the same recordset.
 
 [youtube https://www.youtube.com/watch?v=bcf1i6jvlYE]
+
+The new SQL-Generator module. It generates the database queries in a more conversational style. Just describe the information needed, and get the DB query without any prior database knowledge.
+
+[youtube https://www.youtube.com/watch?v=a-8AtsNJZ1A]
 
 How to create the simplest contact form from our practical examples.
 
@@ -30,23 +34,28 @@ The plugin includes other complementary controls in the controls bar in addition
 
 * Set the information of external data sources available for the Contact Form 7 fields.
 * Easy to use, includes two new controls in the controls bar to define the [recordsets](https://cf7-datasource.dwbooster.com/documentation#recordset-control) and the [link fields](https://cf7-datasource.dwbooster.com/documentation#link-control).
+* Includes the ["URL Parameters"](https://cf7-datasource.dwbooster.com/documentation#url-parameters) data source to populate the form's fields with the values of the URL parameters.
 * Includes the ["Users Information"](https://cf7-datasource.dwbooster.com/documentation#user-information) data source to populate the form's fields with the users' information.
 * Includes the ["Posts Information"](https://cf7-datasource.dwbooster.com/documentation#post-data) data source to populate the form's fields with the posts' data, pages, and custom post types (like the WooCommerce products).
 * Includes the ["Taxonomy"](https://cf7-datasource.dwbooster.com/documentation#taxonomy) data source to populate the form's fields with taxonomy terms, like categories, posts tags, or any other custom taxonomy.
 * Includes the ["Database"](https://cf7-datasource.dwbooster.com/documentation#database) data source to populate the form's fields with the information of a database. Allow defining even complex queries.
+* SQL Generator module. It generates the database queries in a more conversational style.
+* Includes the ["Javascript Function"](https://cf7-datasource.dwbooster.com/documentation#javascript-function) data source to populate the form's fields with the information returned from a Javascript function.
 * Allows using the fields' values for filtering the recordset records.
 * [Complementary Controls add-on](https://cf7-datasource.dwbooster.com/complementary-controls-addon). Includes additional controls and functionalities, such as the "Print Form" button, the addition of the search box to the drop-down menu, copy to clipboard functionality, and Data Table to display the data source records.
 
 = Features in Premium version: =
 
 * All features of the free version of the plugin.
-* Includes the ["Advanced Custom Fields (ACF)"](https://cf7-datasource.dwbooster.com/documentation#acf) data source to fill the form filds with data stored in the Advanced Custom Fields in post, users, comments, taxonomies, widgets, and options.
+* Includes the ["Advanced Custom Fields (ACF) - Secured Custom Fields"](https://cf7-datasource.dwbooster.com/documentation#acf) data source to fill the form filds with data stored in the Advanced Custom Fields or Secured Custom Fields in post, users, comments, taxonomies, widgets, and options.
 * Includes the ["CSV"](https://cf7-datasource.dwbooster.com/documentation#csv) data source to populate the form's fields with the data store into a CSV file.
 * Includes the ["JSON"](https://cf7-datasource.dwbooster.com/documentation#json) data source to populate the form's fields with the data store into a JSON file. There are hundreds of services whose outputs are JSON objects.
-* [PDF Generator add-on](https://cf7-datasource.dwbooster.com/pdf-generator-addon). It generates PDF files with the information collected by the form and attaches them to the notification emails.
+* [PDF Generator add-on](https://cf7-datasource.dwbooster.com/pdf-generator-addon). It generates PDF files with the information collected by the form and attaches them to the notification emails (Supports the "Conditional Fields for Contact Form 7" plugin tags in the PDF file content if the "Conditional Fields for Contact Form 7" plugin is installed on the website).
 * [Post Generator add-on](https://cf7-datasource.dwbooster.com/post-generator-addon). It generates new posts (posts, pages, or any custom post) with the information collected by the form.
 * [User Registration add-on](https://cf7-datasource.dwbooster.com/user-registration-addon) to convert contact forms into user registration forms.
 * [CSV Generator add-on](https://cf7-datasource.dwbooster.com/csv-generator-addon) to populate a CSV file with the information collected by the form.
+* [JSON Generator add-on](https://cf7-datasource.dwbooster.com/json-generator-addon) to populate a JSON file with the information collected by the form.
+* [Server Side add-on](https://cf7-datasource.dwbooster.com/server-side-addon) to implement server side functions to call from the Recordset controls and get the list of records.
 
 = Data Source Fields =
 
@@ -148,6 +157,10 @@ The recordset fields trigger the "cf7-recordset" event after receiving the infor
 
 [CSV Generator add-on](https://cf7-datasource.dwbooster.com/csv-generator-addon)
 
+[JSON Generator add-on](https://cf7-datasource.dwbooster.com/json-generator-addon)
+
+[Server Side add-on](https://cf7-datasource.dwbooster.com/server-side-addon)
+
 == Installation ==
 
 To install the Data Source for Contact Form 7 plugin, follow these steps:
@@ -194,17 +207,375 @@ A: The plugin encodes some characters because they are not supported by the shor
 2. Recordset Insertion Dialog
 3. Recordset Field Link Dialog
 4. Data Sources List
-5. User Information Data Source
-6. Posts Data Source
-7. Taxonomies Data Source
-8. Database Data Source
-9. Advanced Custom Fields (ACF) Data Source
-10. CSV Data Source
-11. JSON Data Source
-12. Extensions
-13. Complementary Controls
+5. URL Parameters Data Source
+6. User Information Data Source
+7. Posts Data Source
+8. Taxonomies Data Source
+9. Database Data Source
+10. Advanced Custom Fields (ACF) - Secured Custom Fields Data Source
+11. CSV Data Source
+12. JSON Data Source
+13. Javascript Function Data Source
+14. Server Side Code Data Source
+15. Extensions
+16. Complementary Controls
+17. Server Side Extension.
 
 == Changelog ==
+
+= 1.9.9 =
+
+* Makes the plugin compatible with the latest versions of CF7 and removes deprecated PHP and JS code.
+
+= 1.9.8 =
+= 1.9.7 =
+= 1.9.6 =
+
+* Updates the AI models to the latest available versions and remove deprecated ones.
+
+= 1.9.5 =
+= 1.9.4 =
+
+* Updates the AI models to the latest available versions.
+
+= 1.9.3 =
+
+* Updates the AI models to the latest available versions.
+* Implements integration with WordPress Native AI Connectors.
+
+= 1.9.2 =
+
+* Include support for other AI providers like DeepSeek, MiniMax, Kimi (Moonshot AI).
+
+= 1.9.1 =
+
+* Removes deprecated Anthropic models.
+
+= 1.9.0 =
+
+* The AI SQL Generator module now supports selecting cloud AI providers such as Gemini, OpenAI, and Anthropic, in addition to local browser-based AI inference, giving you access to more powerful and capable models.
+
+= 1.8.6 =
+
+* Adds a permission module to control which user roles can edit RecordSet and Field-Link fields, which may expose sensitive database data.
+
+= 1.8.5 =
+
+* Implement autocomplete for function names in the JavaScript function data source.
+
+= 1.8.4 =
+= 1.8.3 =
+
+* Enhances the plugin interface.
+* Includes new video tutorials.
+* Improves its documentation.
+
+= 1.8.2 =
+
+* Enhances the plugin interface.
+
+= 1.8.1 =
+
+* Improves access to the video tutorial directly within the plugin interface.
+
+= 1.8.0 =
+
+* Redesign the controls to guarantee full compatibility with the latest Contact Form 7 release.
+* Refactor the AI-powered SQL Generator so that all inference runs client-side in the browser, eliminating any reliance on Hugging Face's APIs.
+
+= 1.7.1 =
+
+* Includes new predefined queries that you can immediately integrate into your projects.
+
+= 1.7.0 =
+
+* Introduces a new attribute in the recordset-link-field control, enabling the association of a datalist with CF7 fields for enhanced functionality.
+
+= 1.6.4 =
+
+* Permits the use of special variables in the format {var.url.parameter_name}, simply replace 'parameter_name' with the corresponding URL parameter. This enables direct utilization of URL parameters in recordset conditions for filtering, as well as in recordset-field link conditions. E.g., record['ID']=={var.url.product} where product is a URL parameter with the product's ID.
+
+= 1.6.3 =
+
+* Fixes a minor issue where selecting unsupported data sources in the recordset control caused blur in the insertion of other controls.
+
+= 1.6.2 =
+
+* Enhances the AI SQL Generator module.
+
+= 1.6.1 =
+
+* Resolves conflicts between the plugin extensions and the latest version of CF7.
+* Updates radio button and checkbox generation to properly recognize the use_label_element attributes.
+* Updates the DOMPdf library in the PDF Generator extension (Commercial plugin distribution).
+
+= 1.6.0 =
+
+* Implements the SQL generator module. It generates the database queries in a more conversational style.
+
+= 1.5.5 =
+
+* Updates the edit datasource floating button to be less intrusive.
+
+= 1.5.4 =
+
+* Improves the user experience by optimizing the plugin settings interface.
+
+= 1.5.3 =
+
+* Resolves a notice related to the _load_textdomain_just_in_time function.
+
+= 1.5.2 =
+= 1.5.1 =
+
+* Improves the plugin interface.
+
+= 1.5.0 =
+
+* Implement the callback attribute in the cf7-link-field controls to allow passing a JavaScript function for preprocessing records before the fields are populated.
+
+= 1.4.1 =
+
+* Improves accessibility to the Recordset fields editor, significantly enhancing the overall user experience.
+
+= 1.4.0 =
+
+* Introduces a new control in the top-right corner of the form editor, designed to facilitate easier editing of previously inserted RecordSet fields.
+
+= 1.3.10 =
+
+* Includes new predefined DB queries to read the attached images, audio files, and videos.
+
+= 1.3.9 =
+
+* Resolves a compatibility issue with WordPress version previous to 5.5.
+
+= 1.3.8 =
+
+* Resolves a notice by ensuring the language files are properly loaded.
+
+= 1.3.7 =
+
+* Replaces the jQuery shorthand events.
+
+= 1.3.6 =
+
+* Fixes a conflict with Elementor's cache which is currently in Beta.
+
+= 1.3.5 =
+
+* Adjusts the record set settings to enhance access to plugin constants and minimize the spacing between attributes for improved readability and efficiency.
+
+= 1.3.4 =
+
+* Fixes a CSS conflict with the latest CF7 plugin update.
+
+= 1.3.3 =
+
+* Modifies the field insertion to enhance the user experience.
+* Includes a new predefined query for filtering this week events.
+
+= 1.3.2 =
+
+* Includes a new predefined query for filtering today events.
+
+= 1.3.1 =
+
+* Verifies the compatibility with Secured Custom Fields (Professional version) and modifies the settings.
+
+= 1.3.0 =
+
+* Modifies the controls to make the plugin compatible with CF7 v6.0.
+
+= 1.2.2 =
+
+* Fixes an issue using radio buttons for filtering with no choice ticked.
+
+= 1.2.1 =
+
+* Adds new predefined DB queries to retrieve posts and pages with specific text on titles or contents.
+
+= 1.2.0 =
+
+* Includes Order by attributes in the Taxonomy, Posts, and Users data sources to allow sorting records easily.
+
+= 1.1.25 =
+
+* Includes new predefined user-related queries.
+
+= 1.1.24 =
+
+* Includes a new predefined query for filtering the users' list by role.
+* Reimplement the load language process to ensure compatibility with WP6.7
+
+= 1.1.23 =
+
+* Includes predefined queries load the list of posts associated with a category or custom taxonomy term.
+
+= 1.1.22 =
+
+* Modifies the RecordSet control to display a new button in the insertion dialog to insert the RecordSet tag only beside the button that inserts the field tag and opens the recordset-field-link insertion popup.
+* Includes a new predefined query load the list of posts associated with a tag.
+* Fixes an issue opening the recordset-field-link settings.
+
+= 1.1.21 =
+
+* Fixes a minor issue identifying the RecordSet controls in the DataTable controls.
+* Includes new predefined queries.
+
+= 1.1.20 =
+
+* Set Database as the default data source because it covers other options like users, posts, and taxonomies.
+* Reimplement the predefined queries section to allow the list of queries to grow and be organized.
+
+= 1.1.19 =
+
+* Improves the user experience by including a video tutorial in the plugin interface.
+
+= 1.1.18 =
+
+* Enhances the recordset insertion dialog to improve the user experience.
+* Fixes a javascript warning.
+
+= 1.1.17 =
+
+* Allows selecting and populating HTML tags in the form that have assigned an ID attribute, not only fields' shortcodes.
+
+= 1.1.16 =
+
+* Improve the plugin performance by removing redundant and unnecessary queries.
+
+= 1.1.15 =
+
+* Increases the timeout of the processes that read the data sources.
+
+= 1.1.14 =
+
+* Fixes an issue escaping fields values for filtering records in the client-side.
+
+= 1.1.13 =
+
+* Allows entering an email address for debugging to receive the error messages via email.
+
+= 1.1.12 =
+
+* Fixes a warning message.
+
+= 1.1.11 =
+
+* Fixes an issue with wpcf7.cached
+
+= 1.1.10 =
+
+* Fixes a conflict with the latest CF7 update.
+
+= 1.1.9 =
+
+* Removes deprecated JS code.
+* Fixes an issue hiding the search box in data table controls.
+
+= 1.1.8 =
+
+* Removes deprecated JS code.
+
+= 1.1.7 =
+
+* Fixes a CSS conflict.
+
+= 1.1.6 =
+
+* Upgrades the Select2 library.
+
+= 1.1.5 =
+
+* Includes a new predefined query.
+
+= 1.1.4 =
+
+* Modifies the forms appearance.
+* Implements the JSON Generator extension.
+
+= 1.1.3 =
+= 1.1.2 =
+
+* Includes a new predefined query.
+
+= 1.1.1 =
+
+* Implements the new {record.index} constant to use with [cf7-link-field] shortcode.
+
+= 1.1.0 =
+
+* Includes buttons with predefined queries to improve the user experience.
+
+= 1.0.66 =
+
+* Allows to associate custom attributes to the fields like data-attr={property}.
+
+= 1.0.65 =
+
+* Modifies the notice banner.
+
+= 1.0.64 =
+
+* Implements the Javascript Function data source.
+* Loads the data in the onkeyup event on fields and not only onchange.
+* Implements the cf7_datasource_recordset_reload and cf7_datasource_field_reload to reload the recordset and field values by coding.
+
+= 1.0.63 =
+
+* Fixes a minor issue replacing constants.
+
+= 1.0.62 =
+
+* Modifies the recommended terms while configuring the RecordSet fields to improve the user experience.
+
+= 1.0.61 =
+
+* Modifies the Taxonomy data source to allow filtering by post ids to get terms associated with specific posts.
+* Removes duplicate entries from Radio Buttons, Checkbox, and DropDown menu fields.
+
+= 1.0.60 =
+
+* Modifies the data sources filtering process to prevent warnings and notices from third-party plugins from affecting the results.
+
+= 1.0.59 =
+
+* Modifies the add-ons and data sources lists.
+
+= 1.0.58 =
+
+* Implement the callback attribute in the Recordset controls to allow preprocessing of records before assigning them to the controls.
+
+= 1.0.57 =
+
+* Improves the plugin feedback module.
+
+= 1.0.56 =
+
+* Improves the plugin security.
+
+= 1.0.55 =
+
+* Modifies the radio buttons and checkboxes integration.
+
+= 1.0.54 =
+
+* Modifies the Select2 control.
+
+= 1.0.53 =
+
+* Integrates a SQL editor with syntax highlighting to improve the user experience creating their database queries in Database Data Source.
+* Modifies the default data source selected in the recordset popup to the user information (The most used option in a contact form).
+* Increase the relevance of the plugin controls.
+
+= 1.0.52 =
+
+* Implement the URL Parameters data source.
+
+= 1.0.51 =
+
+* Improves the plugin code and its performance.
 
 = 1.0.50 =
 

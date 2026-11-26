@@ -13,21 +13,22 @@ if ( ! class_exists( 'CF7_ADDONS_COMPLEMENTARY_CONTROLS' ) ) {
 		private $settings;
 		private $controls;
 		public function __construct() {
-			 $this->controls = array(
-				 'print-form-button'      => array( 'file' => 'print-form-button.php' ),
-				 'select2-drop-down-menu' => array( 'file' => 'select2-drop-down-menu.php' ),
-				 'copy-to-clipboard'      => array( 'file' => 'copy-to-clipboard.php' ),
-				 'data-table'             => array( 'file' => 'data-table.php' ),
-			 );
-
-			 $container_obj = $this;
-			 foreach ( $this->controls as $control_key => $control ) {
-				 $slug = $control_key;
-				 $path = dirname( __FILE__ ) . '/complementary-controls.addon/controls/' . $control['file'];
-				 if ( file_exists( $path ) ) {
-					 include $path;
-				 }
-			 }
+			add_action( 'init', function() {
+				$this->controls = array(
+					'print-form-button'      => array( 'file' => 'print-form-button.php' ),
+					'select2-drop-down-menu' => array( 'file' => 'select2-drop-down-menu.php' ),
+					'copy-to-clipboard'      => array( 'file' => 'copy-to-clipboard.php' ),
+					'data-table'             => array( 'file' => 'data-table.php' ),
+				);
+				$container_obj = $this;
+				foreach ( $this->controls as $control_key => $control ) {
+					$slug = $control_key;
+					$path = dirname( __FILE__ ) . '/complementary-controls.addon/controls/' . $control['file'];
+					if ( file_exists( $path ) ) {
+						include $path;
+					}
+				}
+			}, 1);
 			 // add_action('wpcf7_contact_form', [$this, 'wpcf7_contact_form']);
 		} // End __construct
 
@@ -117,7 +118,8 @@ if ( ! class_exists( 'CF7_ADDONS_COMPLEMENTARY_CONTROLS' ) ) {
 				}
 
 				$image_url = $control_obj->get_image_url();
-				print ( $control_enabled ? '<input type="hidden" name="' . esc_attr( $control_key ) . '" value="1" />' : '' ) . '
+				print ( $control_enabled ? '<input type="hidden" name="' . esc_attr( $control_key ) . '" value="1" />' : '' ) // phpcs:ignore WordPress.Security.EscapeOutput
+				. '
                     <li class="cf7-complementary-control">
                         <div class="cf7-complementary-control-details">
                             <div class="cf7-complementary-control-description">

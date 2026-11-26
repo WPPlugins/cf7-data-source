@@ -43,7 +43,7 @@ class CF7_CTRL_PRINT_FORM_BUTTON extends CF7_COMPLEMENTARY_CTRL {
 
 		$atts = wpcf7_format_atts( $atts );
 
-		$html = sprintf( '<input %1$s onclick="cf7_ds_print_form(this);" />', $atts );
+		$html = sprintf( '<input %s onclick="cf7_ds_print_form(this);" />', $atts );
 
 		// Enqueue resources
 		wp_enqueue_script( 'jquery' );
@@ -59,48 +59,70 @@ class CF7_CTRL_PRINT_FORM_BUTTON extends CF7_COMPLEMENTARY_CTRL {
 			'printform',
 			__( 'print form button', 'cf7-datasource' ),
 			array( $this, 'wpcf7_tag_generator_printform' ),
-			array( 'nameless' => 1 )
+			array( 'version' => 2 )
 		);
 	} // End wpcf7_add_tag_generator_printform
 
 	public function wpcf7_tag_generator_printform( $contact_form, $args = '' ) {
 		$args = wp_parse_args( $args, array() );
 
-		$description = __( 'Generate a form-tag for a print form button. For more details, see %s.', 'cf7-datasource' );
+		$description = __( 'Generate a form-tag for a print form button. For more details, see', 'cf7-datasource' );
 
 		$desc_link = '<a href="https://cf7-datasource.dwbooster.com/complementary-controls-addon#print-form" target="_blank">' . __( 'Print form button', 'cf7-datasource' ) . '</a>';
-
+		add_action('admin_footer', function() use ( $args ){
+		?>
+		<script>
+			jQuery(document).on('focus', '[name="printform"].tag.code', function(){ this.select(); });
+		</script>
+		<style>
+.tag-generator-dialog#tag-generator-panel-printform fieldset{margin-inline-start:0 !important;}
+.tag-generator-dialog#tag-generator-panel-printform fieldset legend{margin-inline-start:0 !important;}
+.tag-generator-dialog .tag-generator-panel[data-id="printform"]{height:100%;}
+.tag-generator-dialog#tag-generator-panel-printform{min-height:auto;}
+.tag-generator-dialog#tag-generator-panel-printform:has(.close-button) .tag-generator-panel {
+    margin-top: 20px;
+	max-height: calc( 100% - 20px );
+}
+.tag-generator-dialog#tag-generator-panel-printform .control-box{
+	/* overflow:initial !important; */
+}
+.tag-generator-dialog#tag-generator-panel-printform .insert-box [name="printform"]{flex-grow:1;}
+.tag-generator-dialog#tag-generator-panel-printform fieldset{margin-inline-start:0 !important;}
+.tag-generator-dialog #tag-generator-panel-printform fieldset legend{margin-inline-start:0 !important;}
+		</style>
+		<?php
+		}); // End admin_footer.
 		?>
 		<div class="control-box">
 			<fieldset>
-				<legend><?php echo esc_html( sprintf( $description, $desc_link ) ); ?></legend>
-
+				<legend><?php echo sprintf( $description . ' %s.', $desc_link ); // phpcs:ignore WordPress.Security.EscapeOutput ?></legend>
+				<input type="hidden" data-tag-part="basetype" value="printform">
 				<table class="form-table">
 					<tbody>
 						<tr>
 							<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-values' ); ?>"><?php echo esc_html( __( 'Label', 'contact-form-7' ) ); ?></label></th>
-							<td><input type="text" name="values" class="oneline" id="<?php echo esc_attr( $args['content'] . '-values' ); ?>" /></td>
+							<td><input type="text" data-tag-part="value" name="values" class="oneline" id="<?php echo esc_attr( $args['content'] . '-values' ); ?>" /></td>
 						</tr>
 
 						<tr>
 							<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-id' ); ?>"><?php echo esc_html( __( 'Id attribute', 'contact-form-7' ) ); ?></label></th>
-							<td><input type="text" name="id" class="idvalue oneline option" id="<?php echo esc_attr( $args['content'] . '-id' ); ?>" /></td>
+							<td><input type="text" data-tag-part="name" pattern="[A-Za-z][A-Za-z0-9_\-]*" name="id" class="idvalue oneline option" id="<?php echo esc_attr( $args['content'] . '-id' ); ?>" /></td>
 						</tr>
 
 						<tr>
 							<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-class' ); ?>"><?php echo esc_html( __( 'Class attribute', 'contact-form-7' ) ); ?></label></th>
-							<td><input type="text" name="class" class="classvalue oneline option" id="<?php echo esc_attr( $args['content'] . '-class' ); ?>" /></td>
+							<td><input type="text" data-tag-part="option" data-tag-option="class:" name="class" class="classvalue oneline option" id="<?php echo esc_attr( $args['content'] . '-class' ); ?>" /></td>
 						</tr>
 					</tbody>
 				</table>
 			</fieldset>
 		</div>
 
-		<div class="insert-box">
-			<input type="text" name="printform" class="tag code" readonly="readonly" onfocus="this.select()" />
+		<div class="insert-box"  style="display:flex;overflow:hidden;box-sizing:border-box;min-height:40px;">
+			<input type="text" data-tag-part="tag" name="printform" class="tag code" readonly="readonly" onfocus="this.select();" style="margin-right:5px;" />
 
 			<div class="submitbox">
-				<input type="button" class="button button-primary insert-tag" value="<?php echo esc_attr( __( 'Insert Tag', 'contact-form-7' ) ); ?>" />
+				<input type="button" data-taggen="insert-tag" class="button button-primary insert-tag" value="<?php echo esc_attr( __( 'Insert Tag', 'contact-form-7' ) ); ?>" />
 			</div>
 		</div>
 		<?php

@@ -3,7 +3,7 @@
 Plugin Name: Data Source for Contact Form 7
 Plugin URI: https://cf7-datasource.dwbooster.com/
 Description: Data Source for Contact Form 7 plugin allows populating the "Contact Form 7" fields (text, email, URL, drop-down menu, ...) with data stored in external data sources, like a database, CSV file, users information, post data, taxonomies, and JSON objects.
-Version: 1.0.50
+Version: 1.9.9
 Author: CodePeople.net
 Author URI: https://cf7-datasource.dwbooster.com/about-us
 License: GPL
@@ -17,24 +17,38 @@ $codepeople_promote_banner_plugins['cf7-datasource'] = array(
 
 // Feedback system
 require_once 'feedback/cp-feedback.php';
-new CP_FEEDBACK( basename( dirname( __FILE__ ) ), __FILE__, 'https://cf7-datasource.dwbooster.com/contact-us' );
-
+new CF7DS_FEEDBACK( basename( dirname( __FILE__ ) ), __FILE__, 'https://cf7-datasource.dwbooster.com/contact-us' );
+add_action( 'init', function(){
+	add_filter( 'get_post_metadata', function( $v, $object_id, $meta_key, $single, $meta_type = '' ){
+		if ( '_elementor_element_cache' == $meta_key ) {
+			global $wpdb;
+			if ( $wpdb->get_var( $wpdb->prepare('SELECT COUNT(*) FROM ' . $wpdb->postmeta . ' WHERE post_id=%d AND meta_key="_elementor_element_cache" AND meta_value LIKE "%wpcf7-form%";', $object_id ) ) ) return false;
+		}
+		return $v;
+	}, 10, 5 );
+} );
 if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 	class CF7_DATASOURCE {
 
 		// Properties
 		public static $plugin     = 'cf7-datasource';
 		private static $plugin_id = 639;
-		public static $version    = '1.0.50';
+		public static $version    = '1.9.9';
 		private static $obj;
 
 		private $debug = true;
+		private $debugging_email = '';
 		private $errors;
 		private $cf7;    // CF7 id
 		private $prefix; // Prefix for fields
 		private $ds_manager;
 		private $form_tags;
 		private $test_shortcode = false;
+
+        private $capabilities = [
+				'manage_options' => 'Administrator',
+				'delete_pages' => 'Editor'
+            ];
 
 		// Class methods
 		public static function install( $networkwide ) {
@@ -48,7 +62,6 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 					foreach ( $blogids as $blog_id ) {
 						switch_to_blog( $blog_id );
 						$obj->validL();
-						$this->_install();
 					}
 					switch_to_blog( $old_blog );
 					return;
@@ -63,7 +76,11 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		}
 
 		public static function init() {
-			 // Check if it is calling data
+			// This patch allows loading dynamic data in dropdown and checkbox fields.
+			remove_action(	'wpcf7_swv_create_schema',	'wpcf7_swv_add_select_enum_rules', 20 );
+			remove_action(	'wpcf7_swv_create_schema',	'wpcf7_swv_add_checkbox_enum_rules', 20 );
+
+			// Check if it is calling data
 			if ( ! empty( $_REQUEST['cf7_recordset'] ) ) {
 				$data = self::sanitize_deep( $_REQUEST );
 				self::$obj->get_data( $data );
@@ -116,11 +133,14 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 				delete_option( self::$plugin . '_LICENSE' );
 				delete_option( self::$plugin . '_last' );
 
-				if ( $this->user_can() ) {
+                // Shortcode protection
+                require_once plugin_dir_path(__FILE__) . 'admin/cf7-shortcode-protection.php';
+
+                if ( $this->user_can() ) {
 					$path = dirname( __FILE__ ) . '/admin/cf7-datasource-editor.php';
 					if ( file_exists( $path ) ) {
 						require_once $path;
-						$cf7_datasource_editor = new CF7_DATASOURCE_EDITOR( $this->ds_manager );}
+						$cf7_datasource_editor = new CF7_DATASOURCE_EDITOR( $this->ds_manager, $this );}
 				}
 				if ( current_user_can( get_option( 'cf7-datasource-capability', 'manage_options' ) ) ) {
 					add_action( 'admin_menu', array( $this, 'admin_menu' ), 10, 0 );
@@ -173,7 +193,8 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		} // End sanitize_deep
 
 		public function get_data( $data ) {
-			 $this->generate_prefix( isset( $data['cf7'] ) ? @intval( $data['cf7'] ) : 0 );
+			error_reporting( E_ERROR | E_PARSE );
+			$this->generate_prefix( isset( $data['cf7'] ) ? @intval( $data['cf7'] ) : 0 );
 			$recordset = sanitize_key( $data['cf7_recordset'] );
 			$attrs     = get_transient( $this->prefix . $recordset );
 
@@ -186,6 +207,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 					}
 				);
 				$this->debug = ! empty( $attrs['debug'] ) ? true : false;
+				$this->debugging_email = ! empty( $attrs['debugging_email'] ) && '' != ( $email_address = sanitize_email( $attrs['debugging_email'] ) ) ? $email_address : '';
 				$records     = $this->ds_manager->ds( $attrs, $data );
 			} else {
 				$this->error_log( 'The recordset settings return false' );
@@ -195,7 +217,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 			$errors = $this->error_message();
 
 			if ( ! empty( $errors ) ) {
-				$result->error = $errors;
+				$result->error = ( $this->debug || current_user_can( get_option( 'cf7-datasource-capability', 'manage_options' ) ) ) ? $errors :  __( 'An error occurred while processing the request.', 'cf7-datasource' );
 			} else {
 				$result->data = $records;
 			}
@@ -205,6 +227,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		} // End get_data
 
 		public function test_recordset( $recordset, $cf7 ) {
+			error_reporting( E_ERROR | E_PARSE );
 			$this->test_shortcode = true;
 			if ( empty( $recordset ) ) {
 				print '{data:[]}';
@@ -227,12 +250,20 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		} // End test_recordset
 
 		public function cf7_recordset( $attrs, $content = '' ) {
+            // Check if we're inside a Contact Form 7 form
+            if ( ! $this->is_contact_form() && ! $this->test_shortcode ) {
+                return '';
+            }
+
 			if ( ! $this->test_shortcode ) {
 				$this->css();
 			}
 
 			$attrs       = $this->prefill_recordset( $attrs );
+
 			$this->debug = isset( $attrs['debug'] ) ? @intval( $attrs['debug'] ) : 0;
+			$this->debugging_email = ! empty( $attrs['debugging_email'] ) && '' != ( $email_address = sanitize_email( $attrs['debugging_email'] ) ) ? $email_address : '';
+
 			$attrs['id'] = trim( $attrs['id'] );
 
 			if ( ! empty( $attrs['id'] ) ) {
@@ -253,7 +284,12 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 		} // End cf7_recordset
 
 		public function cf7_link( $attrs, $content = '' ) {
-			$this->css();
+            // Check if we're inside a Contact Form 7 form
+            if ( ! $this->is_contact_form() ) {
+                return '';
+            }
+
+            $this->css();
 			$attrs       = $this->prefill_link( $attrs );
 			$this->debug = isset( $attrs['debug'] ) ? @intval( $attrs['debug'] ) : 0;
 
@@ -262,6 +298,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 
 			if ( ! empty( $attrs['recordset'] ) && ! empty( $attrs['field'] ) ) {
 				$attrs['default'] = $this->get_default( $attrs['field'] );
+				$attrs['use_label_element'] = $this->use_label_element( $attrs['field'] );
 
 				// encode script output code
 				$this->js_link( $attrs );
@@ -273,24 +310,59 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 
 		public function error_log( $mssg ) {
 			$this->errors[] = $mssg;
-			if (
-				$this->debug &&
-				! empty( $mssg )
-			) {
-				error_log( 'Data Source for Contact Form 7: ' . $mssg );
-			}
-		} // End error_log
+			if ( ! empty( $mssg ) ) {
+				if ( $this->debug ) {
+					error_log( 'Data Source for Contact Form 7: ' . $mssg );
+				}
 
+				if ( ! empty( $this->debugging_email ) ) {
+					try {
+						$headers = [
+							"Content-Type: text/plain; charset=utf-8",
+							"X-Mailer: PHP/" . phpversion()
+						];
+
+						$from = get_option( 'admin_email', '' );
+						if ( ! empty( $from ) ) {
+							$headers[] = "From: " . $from;
+						}
+
+						$subject = __( 'Data Source for Contact Form 7 - Debugging Email', 'cf7-datasource' );
+						$blog_name = get_option( 'blogname', '' );
+						if ( ! empty( $blog_name ) ) {
+							$subject .= ' (' . $blog_name . ')';
+						}
+						wp_mail(
+							$this->debugging_email,
+							$subject,
+							$mssg,
+							$headers
+						);
+					} catch( Exception $err ) {
+						error_log( $err->getMessage() );
+					}
+				}
+			}
+
+		} // End error_log
 
 		public function admin_menu() {
 			add_submenu_page(
-				'wpcf7',
+				'wpcf7-dashboard',
 				__( 'Extensions', 'cf7-datasource' ),
 				__( 'Extensions', 'cf7-datasource' ),
 				'manage_options',
 				'cf7-datasource-addons',
 				array( $this, 'addons_page' )
 			);
+            add_submenu_page(
+				'wpcf7-dashboard',
+                __('Data Source for CF7 Permissions', 'cf7-datasource'),
+                __('Data Source for CF7 Permissions', 'cf7-datasource'),
+                'manage_options',
+                'cf7-datasource-permissions',
+                array($this, 'permissions_page' )
+            );
 		} // End admin_menu
 
 		public function addons_page() {
@@ -317,20 +389,71 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 			<?php
 		} // End addons_page
 
+		public function permissions_page() {
+            if ( isset( $_POST['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'cf7-datasource-permissions' ) ) {
+                if ( isset( $_POST['cf7-datasource-role'] ) && array_key_exists( sanitize_text_field( wp_unslash( $_POST['cf7-datasource-role'] ) ), $this->capabilities ) ) {
+                    update_option( 'cf7-datasource-capability', sanitize_text_field( wp_unslash( $_POST['cf7-datasource-role'] ) ) );
+                }
+            }
+			?>
+			<div class="wrap">
+				<h1 style="margin-bottom:20px;">CF7 Data Source  -  <?php esc_html_e( 'Permissions', 'cf7-datasource' ); ?></h1>
+				<div class="postbox" style="padding:20px;">
+                    <div class="inside">
+                        <h2 class="hndle"><span><?php esc_html_e( 'User Permissions', 'cf7-datasource' ); ?></span></h2>
+                        <form method="post" action="admin.php?page=cf7-datasource-permissions">
+                            <?php
+                            settings_fields( 'cf7-datasource-settings-group' );
+                            do_settings_sections( 'cf7-datasource-settings-group' );
+                            ?>
+                            <label for="cf7-datasource-role"><?php esc_html_e( 'Role required to manage Recordset and Link fields:', 'cf7-datasource' ); ?></label>
+                            <select name="cf7-datasource-role" id="cf7-datasource-role">
+                                <?php
+                                $selected_capability = $this->_get_capability();
+                                foreach ( $this->capabilities as $capability => $role ) {
+                                    $selected = ( $selected_capability === $capability ) ? 'selected' : '';
+                                    echo '<option value="' . esc_attr( $capability ) . '" ' . $selected . '>' . esc_html( $role ) . '</option>';
+                                }
+                                ?>
+                            </select>
+                            <p class="submit">
+                                <input type="submit" class="button-primary" value="<?php esc_html_e( 'Save Changes', 'cf7-datasource' ); ?>">
+                            </p>
+                            <?php wp_nonce_field( 'cf7-datasource-permissions', '_wpnonce' ); ?>
+                        </form>
+                    </div>
+                </div>
+			</div>
+			<?php
+		} // End permissions_page
+
 		/*************************** PRIVATE METHODS ***************************/
 
 		private function error_message() {
 			return implode( ' ', $this->errors );
 		} // End error_message
 
-		private function get_default( $name ) {
+        private function is_contact_form() {
+            if ( class_exists( 'WPCF7_ContactForm' ) ) {
+                $contact_form = WPCF7_ContactForm::get_current();
+                return $contact_form !== null;
+            }
+            return false;
+        } // End is_contact_form
+
+		private function get_form_tags() {
 			if ( empty( $this->form_tags ) ) {
 				$wcf7 = WPCF7_ContactForm::get_current();
 				if ( ! empty( $wcf7 ) ) {
 					$this->form_tags = $wcf7->scan_form_tags();
+				} else {
+					$this->form_tags = [];
 				}
 			}
+		} // End get_form_tags
 
+		private function get_default( $name ) {
+			$this->get_form_tags();
 			foreach ( $this->form_tags as $tag_obj ) {
 				if ( $tag_obj->name == $name && method_exists( $tag_obj, 'get_default_option' ) ) {
 					return $tag_obj->get_default_option( null, array( 'multiple' => true ) );
@@ -340,14 +463,26 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 			return '';
 		} // End get_default
 
-		private function user_can() {
-			/**
-				 create_sites    // Super admin role
-				 manage_options  // Administrator role
-				 delete_pages    // Editor role
-			 */
+		private function use_label_element( $name ) {
+			$this->get_form_tags();
+			foreach ( $this->form_tags as $tag_obj ) {
+				if ( $tag_obj->name == $name ) {
+					return (
+						property_exists( $tag_obj, 'options' ) &&
+						in_array( 'use_label_element', $tag_obj->options )
+					);
+				}
+			}
 
-			return current_user_can( get_option( 'cf7-datasource-capability', 'delete_pages' ) );
+			return false;
+		} // End use_label_element
+
+        private function _get_capability() {
+            return get_option( 'cf7-datasource-capability', 'delete_pages' );
+        } // End _get_capability
+
+		public function user_can() {
+			return current_user_can( $this->_get_capability() );
 		} // End user_can
 
 		private function prefill_recordset( $settings ) {
@@ -374,8 +509,11 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 					'field'     => '', // Namem of the field to populate
 					'value'     => '', // Column name for values
 					'text'      => '', // Column name for texts
+					'datalist'  => '', // Column name for datalist items
+					'other-attributes' => '', // Additional attributes
 					'condition' => '', // Condition for filtering the rows
 					'limit'     => '',  // Number of records
+					'callback'  => '', // callback function
 					'keep-options' => 0, // Keep options in radio buttons, checkboxes and drop-down menu
 				),
 				$settings
@@ -406,13 +544,35 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 					isset( $attrs['query'] ) ? $attrs['query'] : '',
 					isset( $attrs['condition'] ) ? $attrs['condition'] : '',
 					isset( $attrs['variable'] ) ? $attrs['variable'] : '',
+					isset( $attrs['url'] ) ? $attrs['url'] : '',
+					isset( $attrs['parameters'] ) ? $attrs['parameters'] : '',
+					isset( $attrs['in'] ) ? $attrs['in'] : '',
 				)
 			);
 
 			$js_settings        = $this->extract_vars( $str );
 			$js_settings['cf7'] = $this->cf7;
 
-			wp_add_inline_script( 'cf7_datasource_script', 'if(typeof cf7_datasource_recordsets == "undefined") cf7_datasource_recordsets=[]; cf7_datasource_recordsets.push({"id":"' . esc_js( $attrs['id'] ) . '", "settings":' . json_encode( $js_settings ) . ', "post":' . ( get_the_ID() * 1 ) . '});', 'before' );
+			if ( ! empty( $attrs['callback'] ) ) {
+				$js_settings['callback'] = esc_js( $attrs['callback'] );
+			}
+
+			if ( ! empty( $attrs['type'] ) ) {
+				$js_settings['type'] = esc_js( $attrs['type'] );
+
+				if ( $attrs['type'] == 'client' ) {
+					if ( ! empty( $attrs['function'] ) ) {
+						$js_settings['function'] = esc_js( $attrs['function'] );
+					}
+
+					if ( ! empty( $attrs['parameters'] ) ) {
+						$js_settings['parameters'] = esc_js( $attrs['parameters'] );
+					}
+				}
+			}
+
+			$flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+			wp_add_inline_script( 'cf7_datasource_script', 'if(typeof cf7_datasource_recordsets == "undefined") cf7_datasource_recordsets=[]; cf7_datasource_recordsets.push({"id":"' . esc_js( $attrs['id'] ) . '", "settings":' . wp_json_encode( $js_settings, $flags ) . ', "post":' . ( get_the_ID() * 1 ) . '});', 'before' );
 		} // End js_recordset
 
 		private function js_link( $attrs ) {
@@ -421,7 +581,9 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 			$str         = $attrs['condition'];
 			$js_settings = $this->extract_vars( $str );
 			$attrs       = array_merge( $attrs, $js_settings );
-			wp_add_inline_script( 'cf7_datasource_script', 'if(typeof cf7_datasource_links == "undefined") cf7_datasource_links=[]; cf7_datasource_links.push({"settings":' . json_encode( $attrs ) . ', "post":' . ( get_the_ID() * 1 ) . '});', 'before' );
+
+			$flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+			wp_add_inline_script( 'cf7_datasource_script', 'if(typeof cf7_datasource_links == "undefined") cf7_datasource_links=[]; cf7_datasource_links.push({"settings":' . wp_json_encode( $attrs, $flags ) . ', "post":' . ( get_the_ID() * 1 ) . '});', 'before' );
 		} // End js_link
 
 		private function extract_vars( $str ) {
@@ -446,7 +608,7 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 				$v = 'https://wordpress.dwbooster.com/licensesystem/code/v.php?id=' . self::$plugin_id . '&l=' . $l . '&w=' . ( isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '' ) . '&a=info';
 				try {
 					$contents = wp_remote_get( $v );
-					if ( strpos( $contents['body'], 'not valid' ) ) {
+					if ( is_array( $contents ) && ! empty( $contents['body'] ) && false !== stripos( $contents['body'], 'not valid' ) ) {
 						update_option( self::$plugin . '_LICENSE', '' ); } else {
 						return true;
 						}
@@ -462,8 +624,8 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 			$val  = '';
 			if ( ! empty( $_GET[ $key ] ) ) {
 				$val = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
-			} elseif ( ! empty( $_POST[ $key ] ) ) {
-				$val = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
+			} elseif ( ! empty( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+				$val = sanitize_text_field( wp_unslash( $_POST[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 			}
 
 			if ( ! empty( $val ) && get_option( self::$plugin . '_LICENSE', '' ) == $val ) {
@@ -472,8 +634,8 @@ if ( ! class_exists( 'CF7_DATASOURCE' ) ) {
 				$val = '';
 				if ( ! empty( $_GET[ $key ] ) ) {
 					$val = sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
-				} elseif ( ! empty( $_POST[ $key ] ) ) {
-					$val = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
+				} elseif ( ! empty( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+					$val = sanitize_text_field( wp_unslash( $_POST[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 				}
 
 				if ( 'ok' == $val ) {

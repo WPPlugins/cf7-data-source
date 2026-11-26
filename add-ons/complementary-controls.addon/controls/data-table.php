@@ -40,7 +40,7 @@ class CF7_CTRL_DATA_TABLE extends CF7_COMPLEMENTARY_CTRL {
 			$recordset = $tag->get_option( 'recordset', 'id', true );
 		}
 
-		if ( $recordset && ( $recordset = sanitize_key( $recordset ) ) != '' ) {
+		if ( $recordset && ( $recordset = sanitize_key( $recordset ) ) != '' ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 			$atts['data-recordset'] = $recordset;
 		}
 
@@ -54,7 +54,7 @@ class CF7_CTRL_DATA_TABLE extends CF7_COMPLEMENTARY_CTRL {
 
 		if ( $tag->has_option( 'scrolly' ) ) {
 			$scrolly = $tag->get_option( 'scrolly', 'int', true );
-			if ( is_numeric( $scrolly ) && ( $scrolly = intval( $scrolly ) ) != 0 ) {
+			if ( is_numeric( $scrolly ) && ( $scrolly = intval( $scrolly ) ) != 0 ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 				$atts['data-scrolly'] = $scrolly;
 			}
 		}
@@ -105,118 +105,148 @@ class CF7_CTRL_DATA_TABLE extends CF7_COMPLEMENTARY_CTRL {
 			'datatable',
 			__( 'Data Table', 'cf7-datasource' ),
 			array( $this, 'wpcf7_tag_generator_datatable' ),
-			array( 'nameless' => 1 )
+			array( 'version' => 2 )
 		);
 	} // End wpcf7_add_tag_generator_datatable
 
 	public function wpcf7_tag_generator_datatable( $contact_form, $args = '' ) {
 		$args        = wp_parse_args( $args, array() );
-		$description = __( 'Generate a data-table with record-set records. For more details, see %s.', 'cf7-datasource' );
+		$description = __( 'Generate a data-table with record-set records. For more details, see', 'cf7-datasource' );
 
 		$desc_link = '<a href="https://cf7-datasource.dwbooster.com/complementary-controls-addon#data-table" target="_blank">' . esc_html__( 'Data table', 'cf7-datasource' ) . '</a>';
 
+		add_action('admin_footer', function() use ( $args ){
 		?>
 		<script>
 		jQuery(function(){
-			var $ = jQuery,
-				form_editor = $('textarea[id="wpcf7-form"]');
-			if(form_editor.length)
-			{
-				var form_structure = form_editor.val(),
-					result = Array.from(form_structure.matchAll(new RegExp('\\[\\s*([^\\]]+)\\]', 'g'))),
-					components,
-					type,
-					name,
-					datalist_recordsets = $('datalist[id="<?php echo esc_attr( $args['content'] . '-recordset-fields' ); ?>"]');
 
-				datalist_recordsets.html('');
+			var $ = jQuery;
 
-				for(var i in result)
+			function populate_datalists() {
+				let form_editor = $('textarea[id="wpcf7-form"]');
+				if(form_editor.length)
 				{
-					try
+					let form_structure = form_editor.val(),
+						result = Array.from(form_structure.matchAll(new RegExp('\\[\\s*([^\\]]+)\\]', 'g'))),
+						components,
+						type,
+						name,
+						datalist_recordsets = $('datalist[id="<?php echo esc_attr( $args['content'] . '-recordset-fields' ); ?>"]');
+
+					datalist_recordsets.html('');
+
+					for(let i in result)
 					{
-						components = result[i][1].replace(/\s+/g, ' ').split(/\s/);
-						type = components[0].replace(/\*/g, '').toLowerCase();
-						name = components[1].replace(/"/g, '');
-						if(type == 'cf7-recordset')
+						try
 						{
-							components = result[i][1].match(/\sid\s*=\s*['"]([^'"]+)['"]/);
-							if(components)
-								$('<option />').attr('value', components[1]).appendTo(datalist_recordsets);
-						}
-					}catch(err){continue;}
+							components = result[i][1].replace(/\s+/g, ' ').split(/\s/);
+							type = components[0].replace(/\*/g, '').toLowerCase();
+							name = components[1].replace(/"/g, '');
+							if(type == 'cf7-recordset')
+							{
+								components = result[i][1].match(/\sid\s*=\s*['"]([^'"]+)['"]/);
+								if(components)
+									$('<option />').attr('value', components[1]).appendTo(datalist_recordsets);
+							}
+						}catch(err){continue;}
+					}
 				}
 			}
+			populate_datalists();
+			$(document).on('mousedown', '[href*="datatable"],button[data-target="tag-generator-panel-datatable"]', function(){ populate_datalists(); });
+			$(document).on('focus', '[name="datatable"].tag.code', function(){ this.select(); });
 		});
 		</script>
+		<style>
+.tag-generator-dialog#tag-generator-panel-datatable fieldset{margin-inline-start:0 !important;}
+.tag-generator-dialog#tag-generator-panel-datatable fieldset legend{margin-inline-start:0 !important;}
+.tag-generator-dialog .tag-generator-panel[data-id="datatable"]{height:auto;}
+.tag-generator-dialog#tag-generator-panel-datatable{min-height:auto;}
+.tag-generator-dialog#tag-generator-panel-datatable:has(.close-button) .tag-generator-panel {
+    margin-top: 20px;
+	max-height: calc( 100% - 20px );
+}
+.tag-generator-dialog#tag-generator-panel-datatable .control-box{
+	/*overflow:initial !important;*/
+}
+.tag-generator-dialog#tag-generator-panel-datatable .insert-box [name="datatable"]{flex-grow:1;}
+.tag-generator-dialog#tag-generator-panel-datatable fieldset{margin-inline-start:0 !important;}
+.tag-generator-dialog#tag-generator-panel-datatable fieldset legend{margin-inline-start:0 !important;}
+		</style>
+		<?php
+		}); // End admin_footer.
+		?>
 		<div class="control-box">
-			<fieldset>
-				<legend><?php echo esc_html( sprintf( $description, $desc_link ) ); ?></legend>
-				<table class="form-table">
-					<tbody>
-						<tr>
-							<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-name' ); ?>"><?php echo esc_html( __( 'Id', 'contact-form-7' ) ); ?></label></th>
-							<td><input type="text" name="name" class="tg-name oneline" id="<?php echo esc_attr( $args['content'] . '-name' ); ?>" /></td>
-						</tr>
+			<div class="control-box">
+				<input type="hidden" data-tag-part="basetype" value="datatable">
+				<fieldset>
+					<legend><?php echo sprintf( $description . ' %s.', $desc_link ); // phpcs:ignore WordPress.Security.EscapeOutput ?></legend>
+					<table class="form-table">
+						<tbody>
+							<tr>
+								<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-name' ); ?>"><?php echo esc_html( __( 'Id', 'contact-form-7' ) ); ?></label></th>
+								<td><input type="text" data-tag-part="name" pattern="[A-Za-z][A-Za-z0-9_\-]*" name="name" class="tg-name oneline" id="<?php echo esc_attr( $args['content'] . '-name' ); ?>" /></td>
+							</tr>
 
-						<tr>
-							<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-recordset' ); ?>"><?php echo esc_html( __( 'Recordset field', 'cf7-datasource' ) ); ?></label></th>
-							<td>
-							<input type="text" name="recordset" class="oneline option" id="<?php echo esc_attr( $args['content'] . '-recordset' ); ?>" list="<?php echo esc_attr( $args['content'] . '-recordset-fields' ); ?>" />
-							<datalist id="<?php echo esc_attr( $args['content'] . '-recordset-fields' ); ?>"></datalist>
-							</td>
-						</tr>
+							<tr>
+								<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-recordset' ); ?>"><?php echo esc_html( __( 'Recordset field', 'cf7-datasource' ) ); ?></label></th>
+								<td>
+								<input type="text" name="recordset" data-tag-part="option" data-tag-option="recordset:" class="oneline option" id="<?php echo esc_attr( $args['content'] . '-recordset' ); ?>" list="<?php echo esc_attr( $args['content'] . '-recordset-fields' ); ?>" />
+								<datalist id="<?php echo esc_attr( $args['content'] . '-recordset-fields' ); ?>"></datalist>
+								</td>
+							</tr>
 
-						<tr>
-							<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-columns' ); ?>"><?php echo esc_html( __( 'Data table columns', 'cf7-datasource' ) ); ?></label></th>
-							<td>
-								<fieldset>
-									<legend class="screen-reader-text"><?php echo esc_html( __( 'column title|record attribute', 'cf7-datasource' ) ); ?></legend>
-									<span style="font-weight:bold;"><?php esc_html_e( 'column title|record attribute', 'cf7-datasource' ); ?></span><br>
-									<textarea name="values" class="values" id="<?php echo esc_attr( $args['content'] . '-values' ); ?>"></textarea><br>
-									<label for="<?php echo esc_attr( $args['content'] . '-values' ); ?>">
-										<span class="description"><?php echo __( 'One pair <b>column title|record attribute</b> per line.<br>Use <b>| symbol</b> as separartor between column title and record attribute.', 'cf7-datasource' ); ?></span>
-									</label><br />
+							<tr>
+								<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-columns' ); ?>"><?php echo esc_html( __( 'Data table columns', 'cf7-datasource' ) ); ?></label></th>
+								<td>
+									<fieldset>
+										<legend class="screen-reader-text"><?php echo esc_html( __( 'column title|record attribute', 'cf7-datasource' ) ); ?></legend>
+										<span style="font-weight:bold;"><?php esc_html_e( 'column title|record attribute', 'cf7-datasource' ); ?></span><br>
+										<textarea name="values" data-tag-part="value" class="values" id="<?php echo esc_attr( $args['content'] . '-values' ); ?>"></textarea><br>
+										<label for="<?php echo esc_attr( $args['content'] . '-values' ); ?>">
+											<span class="description"><?php echo __( 'One pair <b>column title|record attribute</b> per line.<br>Use <b>| symbol</b> as separartor between column title and record attribute.', 'cf7-datasource' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+										</label><br />
 
-									<label><input type="checkbox" name="autowidth" class="option" /> <?php echo esc_html( __( 'Auto width columns', 'cf7-datasource' ) ); ?></label><br />
+										<label><input type="checkbox" data-tag-part="option" data-tag-option="autowidth" name="autowidth" class="option" /> <?php echo esc_html( __( 'Auto width columns', 'cf7-datasource' ) ); ?></label><br />
 
-									<label><input type="checkbox" name="paging" class="option" /> <?php echo esc_html( __( 'Multipage table', 'cf7-datasource' ) ); ?></label>
+										<label><input type="checkbox" data-tag-part="option" data-tag-option="paging" name="paging" class="option" /> <?php echo esc_html( __( 'Multipage table', 'cf7-datasource' ) ); ?></label>
 
-									<label><input type="checkbox" name="lengthchange" class="option" /> <?php echo esc_html( __( 'When pagination is enabled, display option to change the number of records per page', 'cf7-datasource' ) ); ?></label>
+										<label><input type="checkbox" data-tag-part="option" data-tag-option="lengthchange" name="lengthchange" class="option" /> <?php echo esc_html( __( 'When pagination is enabled, display option to change the number of records per page', 'cf7-datasource' ) ); ?></label>
 
-									<label><input type="checkbox" name="ordering" class="option" /> <?php echo esc_html( __( 'Enable ordering of columns', 'cf7-datasource' ) ); ?></label>
+										<label><input type="checkbox" data-tag-part="option" data-tag-option="ordering" name="ordering" class="option" /> <?php echo esc_html( __( 'Enable ordering of columns', 'cf7-datasource' ) ); ?></label>
 
-									<label><input type="checkbox" name="scrollx" class="option" /> <?php echo esc_html( __( 'Show horizontal scrolling in too wide tables', 'cf7-datasource' ) ); ?></label>
+										<label><input type="checkbox" data-tag-part="option" data-tag-option="scrollx" name="scrollx" class="option" /> <?php echo esc_html( __( 'Show horizontal scrolling in too wide tables', 'cf7-datasource' ) ); ?></label>
 
-									<label><?php echo esc_html( __( 'Table height, numbers only (optional)', 'cf7-datasource' ) ); ?><br>
-									<input type="text" name="scrolly" class="option" id="<?php echo esc_attr( $args['content'] . '-scrolly' ); ?>" /></label>
+										<label><?php echo esc_html( __( 'Table height, numbers only (optional)', 'cf7-datasource' ) ); ?><br>
+										<input type="text" data-tag-part="option" data-tag-option="scrolly:" pattern="[0-9]*" name="scrolly" class="option" id="<?php echo esc_attr( $args['content'] . '-scrolly' ); ?>" /></label>
 
-									<label><input type="checkbox" name="searching" class="option" /> <?php echo esc_html( __( 'Include search box control in the table', 'cf7-datasource' ) ); ?></label>
+										<label><input type="checkbox" data-tag-part="option" data-tag-option="searching" name="searching" class="option" /> <?php echo esc_html( __( 'Include search box control in the table', 'cf7-datasource' ) ); ?></label>
 
-									<label>
-										<?php echo esc_html( __( 'URL to a JSON language file (optional)', 'cf7-datasource' ) ); ?><br>
-										<input type="text" name="language" class="option" id="<?php echo esc_attr( $args['content'] . '-language' ); ?>" /><br>
-										<a href="https://datatables.net/plug-ins/i18n/" target="_blank"><?php esc_html_e( 'Language files', 'cf7-datasource' ); ?></a>
-									</label>
+										<label>
+											<?php echo esc_html( __( 'URL to a JSON language file (optional)', 'cf7-datasource' ) ); ?><br>
+											<input type="text" data-tag-part="option" data-tag-option="language:" name="language" class="option" id="<?php echo esc_attr( $args['content'] . '-language' ); ?>" /><br>
+											<a href="https://datatables.net/plug-ins/i18n/" target="_blank"><?php esc_html_e( 'Language files', 'cf7-datasource' ); ?></a>
+										</label>
 
-								</fieldset>
-							</td>
-						</tr>
+									</fieldset>
+								</td>
+							</tr>
 
-						<tr>
-							<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-class' ); ?>"><?php echo esc_html( __( 'Class attribute', 'contact-form-7' ) ); ?></label></th>
-							<td><input type="text" name="class" class="classvalue oneline option" id="<?php echo esc_attr( $args['content'] . '-class' ); ?>" /></td>
-						</tr>
-					</tbody>
-				</table>
-			</fieldset>
+							<tr>
+								<th scope="row"><label for="<?php echo esc_attr( $args['content'] . '-class' ); ?>"><?php echo esc_html( __( 'Class attribute', 'contact-form-7' ) ); ?></label></th>
+								<td><input type="text" data-tag-part="option" data-tag-option="class:" name="class" class="classvalue oneline option" id="<?php echo esc_attr( $args['content'] . '-class' ); ?>" /></td>
+							</tr>
+						</tbody>
+					</table>
+				</fieldset>
+			</div>
 		</div>
 
-		<div class="insert-box">
-			<input type="text" name="datatable" class="tag code" readonly="readonly" onfocus="this.select()" />
+		<div class="insert-box" style="display:flex;overflow:hidden;box-sizing:border-box;min-height:40px;">
+			<input type="text" data-tag-part="tag" name="datatable" class="tag code" readonly="readonly" onfocus="this.select();" style="margin-right:5px;" />
 
 			<div class="submitbox">
-				<input type="button" class="button button-primary insert-tag" value="<?php echo esc_attr( __( 'Insert Tag', 'contact-form-7' ) ); ?>" />
+				<input type="button" data-taggen="insert-tag" class="button button-primary insert-tag" value="<?php echo esc_attr( __( 'Insert Tag', 'contact-form-7' ) ); ?>" />
 			</div>
 		</div>
 		<?php

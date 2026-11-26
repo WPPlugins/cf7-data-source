@@ -65,7 +65,8 @@ if ( ! class_exists( 'CF7_DATASOURCE_ADDONS' ) ) {
 									? '<a href="admin.php?page=cf7-datasource-addons&cf7-data-source-addon=' . urlencode( $addon_obj->get_slug() ) . '" class="button-primary" style="margin-right:10px;">' . esc_html( __( "Let's go!", 'cf7-datasource' ) ) . '</a>'
 									: '<a href="https://cf7-datasource.dwbooster.com/download" class="button-primary" style="margin-right:10px;" target="_blank">' . esc_html( __( 'Upgrade', 'cf7-datasource' ) ) . '</a>'
 								) .
-								( ( $add_on_help = $addon_obj->get_help_url() ) != '' ? '<a target="_blank" href="' . esc_attr( $add_on_help ) . '" class="button-secondary" style="margin-right:10px;">' . esc_html( __( 'View details', 'cf7-datasource' ) ) . '</a>' : '' ) . '
+								( ( $add_on_help = $addon_obj->get_help_url() ) != '' ? '<a target="_blank" href="' . esc_attr( $add_on_help ) . '" class="button-secondary" style="margin-right:10px;">' . esc_html( __( 'View details', 'cf7-datasource' ) ) . '</a>' : '' ) // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
+								. '
                             </div>
                         </div>
                     </li>
@@ -74,12 +75,13 @@ if ( ! class_exists( 'CF7_DATASOURCE_ADDONS' ) ) {
 			$free       .= '</ul>';
 			$commercial .= '<li class="cf7-addon" style="text-align:center;font-size:1.5em;line-height:120px;">Upcoming add-ons...</li></ul>';
 
-			print $free . '
+			print $free // phpcs:ignore WordPress.Security.EscapeOutput
+				. '
                 <div style="margin:20px 0;padding:20px; background-color:#fef8ee;border:1px solid #c3c4c7;border-left: 3px solid #f0b849;">
                     The add-ons listed below are available with the <a href="https://cf7-datasource.dwbooster.com/download" target="_blank"><b>Professional version of the plugin</b></a>. <a href="https://cf7-datasource.dwbooster.com/download" target="_blank"><b>CLICK HERE</b></a>.&nbsp;
                     To try the premium version, visit the links: <a href="https://demos.dwbooster.com/cf7-datasource/wp-login.php" target="_blank">WordPress area</a>, and <a href="https://demos.dwbooster.com/cf7-datasource/" target="_blank">public website</a>
                 </div>
-                ' . $commercial;
+                ' . $commercial; // phpcs:ignore WordPress.Security.EscapeOutput
 		} // End list
 
 		public static function settings( $addon_slug ) {

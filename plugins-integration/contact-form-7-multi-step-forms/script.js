@@ -14,7 +14,7 @@ jQuery(document).on('change', 'form.wpcf7-form :input', function(evt, attr){
         {
             $('[name="'+n+'"]').val(cf7msm_posted_data[m])
                 .data('ms_ini', 1)
-                .change();
+                .trigger('change');
         }
     }
 });

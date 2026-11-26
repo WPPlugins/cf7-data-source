@@ -13,7 +13,7 @@ class CF7_CTRL_SELECT2 extends CF7_COMPLEMENTARY_CTRL {
 		parent::__construct( $container_obj, $slug );
 
 		if ( $this->container_obj->is_control_active( $slug ) ) {
-			add_action( 'init', array( $this, 'init' ), 0 );
+			add_action( 'init', array( $this, 'init' ), 2 );
 		}
 	} // End __construct
 
@@ -21,7 +21,7 @@ class CF7_CTRL_SELECT2 extends CF7_COMPLEMENTARY_CTRL {
 		remove_action( 'wpcf7_init', 'wpcf7_add_form_tag_select', 10 );
 		remove_action( 'wpcf7_admin_init', 'wpcf7_add_tag_generator_menu', 25 );
 
-		add_action( 'wpcf7_init', array( $this, 'wpcf7_init' ), 10 );
+		add_action( 'wpcf7_init', array( $this, 'wpcf7_init' ), 11 );
 		add_action( 'wpcf7_admin_init', array( $this, 'wpcf7_add_tag_generator_menu' ), 25, 0 );
 	} // End init
 
@@ -38,7 +38,7 @@ class CF7_CTRL_SELECT2 extends CF7_COMPLEMENTARY_CTRL {
 
 	public function wpcf7_select_form_tag_handler( $tag ) {
 		 $html = wpcf7_select_form_tag_handler( $tag );
-		if ( $html != '' ) {
+		if ( '' != $html ) {
 			$select2 = $tag->has_option( 'select2' );
 			if ( $select2 ) {
 				$html = preg_replace( '/<select/i', '<select data-cf7-ds-select2="1" ', $html );
@@ -61,21 +61,22 @@ class CF7_CTRL_SELECT2 extends CF7_COMPLEMENTARY_CTRL {
 		$tag_generator->add(
 			'menu',
 			__( 'drop-down menu', 'contact-form-7' ),
-			array( $this, 'wpcf7_tag_generator_menu' )
+			array( $this, 'wpcf7_tag_generator_menu' ),
+			array( 'version' => 2 )
 		);
 	} // End wpcf7_add_tag_generator_menu
 
 	public function wpcf7_tag_generator_menu( $contact_form, $args = '' ) {
-		 ob_start(); // Turn on output buffering
+		ob_start(); // Turn on output buffering
 		wpcf7_tag_generator_menu( $contact_form, $args );
 		$buffered_contents = ob_get_contents();
 		ob_end_clean(); // Clean the output buffer and turn off output buffering
 		$args = wp_parse_args( $args, array() );
 
-		$pos               = strpos( $buffered_contents, 'include_blank' );
-		$pos               = stripos( $buffered_contents, 'label>', $pos );
-		$buffered_contents = substr_replace( $buffered_contents, '<br><label><input type="checkbox" name="select2" class="option" /> ' . esc_html__( 'DropDown menu with search box', 'cf7-datasource' ) . '<br><span style="display:inline-block;margin-left:24px;"></span>' . esc_html__( 'For more details, see', 'cf7-datasource' ) . ' <a href="https://cf7-datasource.dwbooster.com/complementary-controls-addon#dropdown-menu-with-search-box" target="_blank">DropDown menu with search box</a>.</label>', $pos + 6, 0 );
-		print $buffered_contents;
+		$pos               = stripos( $buffered_contents, 'include_blank' );
+		$pos               = stripos( $buffered_contents, '/label>', $pos );
+		$buffered_contents = substr_replace( $buffered_contents, '<br><label><input type="checkbox" data-tag-part="option" data-tag-option="select2" name="select2" class="option" /> ' . esc_html__( 'DropDown menu with search box', 'cf7-datasource' ) . '</label><br><span style="display:inline-block;margin-left:24px;"></span>' . esc_html__( 'For more details, see', 'cf7-datasource' ) . ' <a href="https://cf7-datasource.dwbooster.com/complementary-controls-addon#dropdown-menu-with-search-box" target="_blank">DropDown menu with search box</a>.<br>', $pos + 7, 0 );
+		print $buffered_contents; // phpcs:ignore WordPress.Security.EscapeOutput
 	} // End wpcf7_tag_generator_menu
 }
 

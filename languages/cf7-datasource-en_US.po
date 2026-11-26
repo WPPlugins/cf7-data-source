@@ -1,17 +1,17 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: cf7-datasource\n"
-"POT-Creation-Date: 2022-08-02 17:06+0200\n"
-"PO-Revision-Date: 2022-08-02 17:06+0200\n"
+"POT-Creation-Date: 2026-11-21 11:11+0100\n"
+"PO-Revision-Date: 2026-11-21 11:11+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: CodePeople\n"
 "Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.1.1\n"
-"X-Poedit-KeywordsList: __;gettext;gettext_noop;_e;esc_attr_e;esc_attr_;"
-"esc_attr__\n"
+"X-Generator: Poedit 3.10\n"
+"X-Poedit-KeywordsList: "
+"__;gettext;gettext_noop;_e;esc_attr_e;esc_attr_;esc_attr__;esc_html__;esc_html_e\n"
 "X-Poedit-Basepath: .\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: ..\n"
@@ -28,19 +28,41 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: ../add-ons/base/cf7-addons.parent.php:164
+#: ../add-ons/base/cf7-addons.parent.php:146
+msgid "Empty list"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:153
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:187
+#: ../admin/cf7-datasource-editor.php:190
+msgid "Id"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:154
+msgid "Form title"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:155
+msgid "Actions"
+msgstr ""
+
+#: ../add-ons/base/cf7-addons.parent.php:166
 msgid "Add Integration"
 msgstr ""
 
-#: ../add-ons/base/cf7-addons.parent.php:179
+#: ../add-ons/base/cf7-addons.parent.php:181
 msgid "Are you sure to delete the integration?"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon.php:112
+#: ../add-ons/complementary-controls.addon.php:96
+msgid "Additional details"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon.php:113
 msgid "Enable Control"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon.php:116
+#: ../add-ons/complementary-controls.addon.php:117
 msgid "Disable Control"
 msgstr ""
 
@@ -65,77 +87,79 @@ msgid "Data Table"
 msgstr ""
 
 #: ../add-ons/complementary-controls.addon/controls/data-table.php:114
-#, php-format
-msgid ""
-"Generate a data-table with record-set records. For more details, see %s."
+msgid "Generate a data-table with record-set records. For more details, see"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:158
-#: ../admin/cf7-datasource-editor.php:87
-msgid "Id"
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:116
+msgid "Data table"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:163
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:192
 msgid "Recordset field"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:171
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:200
 msgid "Data table columns"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:174
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:203
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:204
 msgid "column title|record attribute"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:178
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:207
 msgid ""
 "One pair <b>column title|record attribute</b> per line.<br>Use <b>| symbol</"
 "b> as separartor between column title and record attribute."
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:181
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:210
 msgid "Auto width columns"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:183
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:212
 msgid "Multipage table"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:185
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:214
 msgid ""
 "When pagination is enabled, display option to change the number of records "
 "per page"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:187
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:216
 msgid "Enable ordering of columns"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:189
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:218
 msgid "Show horizontal scrolling in too wide tables"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:191
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:220
 msgid "Table height, numbers only (optional)"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:194
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:223
 msgid "Include search box control in the table"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:197
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:226
 msgid "URL to a JSON language file (optional)"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:207
-#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:91
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:228
+msgid "Language files"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:236
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:113
 msgid "Class attribute"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/data-table.php:219
-#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:103
-#: ../admin/cf7-datasource-editor.php:137
-#: ../admin/cf7-datasource-editor.php:233
+#: ../add-ons/complementary-controls.addon/controls/data-table.php:249
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:125
+#: ../admin/cf7-datasource-editor.php:372
+#: ../admin/cf7-datasource-editor.php:502
 msgid "Insert Tag"
 msgstr ""
 
@@ -153,19 +177,18 @@ msgid "print form button"
 msgstr ""
 
 #: ../add-ons/complementary-controls.addon/controls/print-form-button.php:69
-#, php-format
-msgid "Generate a form-tag for a print form button. For more details, see %s."
+msgid "Generate a form-tag for a print form button. For more details, see"
 msgstr ""
 
 #: ../add-ons/complementary-controls.addon/controls/print-form-button.php:71
 msgid "Print form button"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:81
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:103
 msgid "Label"
 msgstr ""
 
-#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:86
+#: ../add-ons/complementary-controls.addon/controls/print-form-button.php:108
 msgid "Id attribute"
 msgstr ""
 
@@ -179,262 +202,1338 @@ msgstr ""
 msgid "drop-down menu"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:32
+#: ../add-ons/complementary-controls.addon/controls/select2-drop-down-menu.php:78
+msgid "DropDown menu with search box"
+msgstr ""
+
+#: ../add-ons/complementary-controls.addon/controls/select2-drop-down-menu.php:78
+msgid "For more details, see"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:44
+#, php-format
+msgid "Get your API Key from %s."
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:48
 msgid ""
-"<p>The <b>recordset</b> and <b>recordset field link</b> controls allow "
-"filling the form fields with data store in external data sources (user "
-"information, post data, taxonomies, Advanced Custom Fields (ACF), database, "
-"CSV file, JSON). Learn their use with <b><a href=\"https://cf7-datasource."
-"dwbooster.com/examples\" target=\"_blank\">Practical Examples</a></b>."
+"Running AI inference in the browser can cause slow performance and high "
+"memory usage, especially on low-end devices or with large models. Using "
+"cloud-based inference provides faster, more reliable results with access to "
+"more powerful and scalable resources."
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:46
-msgid "recordset"
+#: ../admin/cf7-datasource-ai-provider.php:55
+msgid "GPT-6.2 Sol (Recommended)"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:52
-msgid "recordset field link"
+#: ../admin/cf7-datasource-ai-provider.php:56
+msgid "GPT-6.2 Astra (Most Capable)"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:64
-msgid ""
-"Generate a form-tag for a Recordset Field to read data from data-sources, "
-"like users data, posts information, taxonomies and databases<b><i>(Advanced "
-"Custom Fields (ACF), CSV files, and JSON files are supported by the "
-"Professional version of the plugin)</i></b>"
+#: ../admin/cf7-datasource-ai-provider.php:57
+msgid "GPT-6 Astra"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:75
-msgid ""
-"Upgrade to the <a href=\"https://cf7-datasource.dwbooster.com/download\" "
-"target=\"_blank\"><b>Professional version of the plugin</b></a> to get "
-"access to advanced data sources. <a href=\"https://cf7-datasource.dwbooster."
-"com/download\" target=\"_blank\"><b>CLICK HERE</b></a>."
+#: ../admin/cf7-datasource-ai-provider.php:58
+msgid "GPT-6.1 Sol"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:59
+msgid "GPT-6.1 Terra (Fast and Efficient)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:60
+msgid "GPT-6 Sol (Coding and Agentic)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:61
+msgid "GPT-6 Luna (Efficient)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:62
+msgid "GPT-5.6 Sol"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:63
+msgid "GPT-5.6 Terra (Balanced)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:64
+msgid "GPT-5.6 Luna (Fast and Cheap)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:65
+msgid "GPT-5.5"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:66
+msgid "GPT-5.4"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:67
+msgid "GPT-5.4 Mini"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:74
+msgid "Claude Fable 5.2 (Most Powerful)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:75
+msgid "Claude Opus 5.5 (Most Capable)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:76
+msgid "Claude Sonnet 5.5 (Recommended)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:77
+msgid "Claude Haiku 5.5 (Fast)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:78
+msgid "Claude Fable 5.1 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:79
+msgid "Claude Fable 5 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:80
+msgid "Claude Opus 5 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:81
+msgid "Claude Sonnet 5 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:82
+msgid "Claude Opus 4.8 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:83
+msgid "Claude Opus 4.7 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:84
+msgid "Claude Opus 4.6 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:85
+msgid "Claude Sonnet 4.6 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:86
+msgid "Claude Opus 4.5 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:87
+msgid "Claude Haiku 4.5 (Legacy)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:94
+msgid "Gemini 4 Carbon (Most Powerful)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:95
+msgid "Gemini 4 Neon"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:96
+msgid "Gemini 4 Argon (Advanced Reasoning)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:97
+msgid "Gemini 4 Hydrogen (Balanced)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:98
+msgid "Gemini 3.8 Flash (Previous Generation)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:99
+msgid "Gemini 3.6 Flash (Balanced)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:100
+msgid "Gemini 3.5 Flash-Lite (Ultra Fast)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:101
+msgid "Gemini 3.1 Flash-Lite (Fast & Efficient)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:102
+msgid "Gemini 3.1 Pro (Preview)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:109
+msgid "MiniMax M3.1 Flash (Advanced Coding)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:110
+msgid "MiniMax M3"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:117
+msgid "Kimi K3.1 Pro (Most Capable)"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:118
+msgid "Kimi K3.1 Pro Highspeed"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:119
+msgid "Kimi K3"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:126
+msgid "DeepSeek V4 Pro"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:127
+msgid "DeepSeek V4.1 Flash"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:137
+msgid "WordPress AI Connector"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:138
+msgid "Use the WordPress AI Connector to generate responses."
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:249
+msgid "Invalid database connection parameters"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:267
+msgid "Database engine is required"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:271
+msgid "Only MySQL/MySQLi databases are supported for external connections"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:278
+msgid "Could not connect to database"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:286
+msgid "Could not retrieve database tables"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:314
+msgid "No tables found in the external database"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:343
+#: ../admin/cf7-datasource-ai-provider.php:379
+#: ../admin/cf7-datasource-ai-provider.php:470
+msgid "Permission denied"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:347
+msgid "Provider is required"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:352
+msgid "Unknown provider"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:359
+msgid "Model is required for cloud providers"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:362
+msgid "API key is required for cloud providers"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:388
+msgid "Please select a model and enter a valid API key"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:398
+#: ../admin/cf7-datasource-editor.php:99
+msgid "Settings saved successfully"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:477
+msgid "Query description is required"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:485
+msgid "Local provider does not use server-side inference"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:489
+msgid "API key not configured"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:541
+msgid "Unknown AI provider"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:602
+msgid "Invalid response from OpenAI"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:648
+msgid "Invalid response from Anthropic"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:691
+msgid "Invalid response from Gemini"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:735
+msgid "Invalid response from MiniMax"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:779
+msgid "Invalid response from Kimi"
+msgstr ""
+
+#: ../admin/cf7-datasource-ai-provider.php:823
+msgid "Invalid response from DeepSeek"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:77
+msgid "Insert & open dialog"
 msgstr ""
 
 #: ../admin/cf7-datasource-editor.php:78
+msgid "Insert the recordset tag and open the field-link dialog"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:79
+msgid "Insert only"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:80
+msgid "Insert the recordset tag"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:81
+msgid "Update recordset"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:82
+msgid "Update recordset tag"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:83
 msgid ""
-"To try the premium data sources, visit the links: <a href=\"https://demos."
-"dwbooster.com/cf7-datasource/wp-login.php\" target=\"_blank\">WordPress "
-"area</a>, and <a href=\"https://demos.dwbooster.com/cf7-datasource/\" target="
-"\"_blank\">public website</a>"
+"The RecordSet field could not be processed. This may be due to an "
+"unsupported data source in your plugin version or manual edits to the "
+"RecordSet fields. If neither applies, please report the issue on the "
+"plugin's website"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:88 ../admin/cf7-datasource-editor.php:354
+msgid "Generated SQL Query"
 msgstr ""
 
 #: ../admin/cf7-datasource-editor.php:89
+msgid "Generating..."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:92
+msgid "A query generation is already in progress"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:93
+msgid "Hugging Face API token is required"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:94
+msgid "The query description is required"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:95
+msgid "Invalid response format from the model"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:96
+msgid "Could not extract valid SQL from model response"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:97
+msgid "Please select a model"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:98
+msgid "Please enter a valid API key"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:100
+msgid "Error saving settings"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:101
+msgid "Connection error. Please check your API key and try again."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:102
+#: ../admin/cf7-datasource-editor.php:274
+msgid "Select a model..."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:103
+msgid ""
+"GPU error: The model ran out of memory. Please try a smaller model or switch "
+"to a cloud provider."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:104
+msgid "GPU device lost. Please refresh the page and try again."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:105
+msgid ""
+"Failed to initialize the local AI model. Please try again or use a cloud "
+"provider."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:128
+msgid ""
+"The <b>recordset</b> and <b>recordset field link</b> controls allow filling "
+"the form fields with data store in external data sources (user information, "
+"post data, taxonomies, Advanced Custom Fields (ACF) and Secured Custom "
+"Fields, database, CSV file, JSON, Server Side functions). Learn their use "
+"with <b><a href=\"https://cf7-datasource.dwbooster.com/examples\" "
+"target=\"_blank\">Practical Examples</a></b>."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:145
+msgid "recordset"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:152
+msgid "recordset field link"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:164
+#: ../admin/cf7-datasource-editor.php:166
+msgid "Video Tutorial"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:166
+msgid ""
+"Generate a form-tag for a Recordset Field to read data from sources like "
+"user data, posts, taxonomies, and databases. <b><i>(Pro version supports "
+"ACF, CSV, server-side functions, and JSON files)</i></b>"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:169
+#: ../admin/cf7-datasource-editor.php:407
+msgid "Do you have a question?"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:178
+msgid ""
+"Upgrade to the <a href=\"https://cf7-datasource.dwbooster.com/download\" "
+"target=\"_blank\"><b>Professional version of the plugin</b></a> to get "
+"access to advanced data sources. <a href=\"https://cf7-"
+"datasource.dwbooster.com/download\" target=\"_blank\"><b>CLICK HERE</b></a>."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:181
+msgid ""
+"To try the premium data sources, visit the links: <a href=\"https://"
+"demos.dwbooster.com/cf7-datasource/wp-login.php\" "
+"target=\"_blank\">WordPress area</a>, and <a href=\"https://"
+"demos.dwbooster.com/cf7-datasource/\" target=\"_blank\">public website</a>"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:192
 msgid "Field id"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:93 ../admin/cf7-datasource-editor.php:95
+#: ../admin/cf7-datasource-editor.php:196
+#: ../admin/cf7-datasource-editor.php:198
 msgid "Data source"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:99
+#: ../admin/cf7-datasource-editor.php:202
 msgid "Professional version"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:114
+#: ../admin/cf7-datasource-editor.php:203
+msgid "Google Sheets, Excel (or any other CSV file)"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:204
+msgid "Advanced Custom Fields (ACF) - Secured Custom Fields"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:205
+msgid "Server Side functions"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:206
+msgid "Load JSON file"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:216
+#: ../admin/cf7-datasource-editor.php:218
+#: ../admin/cf7-datasource-editor.php:475
+#: ../admin/cf7-datasource-editor.php:477
+msgid "Callback"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:220
+msgid ""
+"Name of javascript function to call after receiving the data source data. "
+"The resulting records are assigned to the Recordset."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:225
+#: ../admin/cf7-datasource-editor.php:227
 msgid "Debugging"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:170
+#: ../admin/cf7-datasource-editor.php:229
+msgid ""
+"If the checkbox is ticked the plugin registers the errors in the error_logs "
+"file"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:239
+msgid "I want to receive the error logs via email"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:240
+msgid "debugging email"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:260
+msgid "Experimental"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:260
+msgid "Close"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:263
+msgid "AI Provider Settings"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:266
+msgid "Provider"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:267
+msgid "AI Provider"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:272
+msgid "Model"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:273
+msgid "AI Model"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:286
+#: ../admin/cf7-datasource-editor.php:287
+msgid "API Key"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:289
+msgid "Save Settings"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:295
+msgid "AI SQL Generator"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:299
+msgid ""
+"Please wait while the AI downloads. This may take a moment depending on your "
+"network speed."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:306
+msgid "WebGPU is not supported in your browser"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:307
+msgid ""
+"WebGPU is a modern graphics API for the web. To use this application, you'll "
+"need a browser with WebGPU support."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:309
+msgid "Recommended browsers with WebGPU support:"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:311
+msgid "Chrome 113 or later"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:312
+msgid "Edge 113 or later"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:313
+msgid "Firefox 121 or later (with the 'dom.webgpu.enabled' flag enabled)"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:314
+msgid "Safari 17.4 or later"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:317
+msgid "How to enable WebGPU:"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:318
+msgid "In Chrome/Edge:"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:320
+msgid "Ensure your browser is updated to version 113 or later"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:321
+#: ../admin/cf7-datasource-editor.php:336
+msgid "WebGPU should be enabled by default"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:324
+msgid "In Firefox:"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:326
+msgid "Ensure you have Firefox 121 or later"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:327
+msgid "Type \"about:config\" in the URL bar"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:328
+msgid "Search for \"dom.webgpu.enabled\""
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:329
+msgid "Set it to \"true\" by clicking the toggle button"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:330
+msgid "Restart the browser"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:333
+msgid "In Safari:"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:335
+msgid "Ensure you have Safari 17.4 or later"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:341
+msgid "Cache API not available!"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:342
+msgid ""
+"Your browser may be using HTTP instead of HTTPS, or it may not support the "
+"Cache API."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:343
+msgid "For full functionality, please:"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:345
+msgid "Open this website using HTTPS (e.g., https://example.com)"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:346
+msgid "Use a modern browser that supports the Cache API"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:351
+msgid "Describe what your SQL query should do"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:352
+msgid ""
+"Example: Find all published posts with more than 10 comments, sorted by "
+"comment count"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:353
+msgid "Generate SQL Query"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:359
+#: ../datasources/cf7-datasource-basic.php:380
+msgid "Use It"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:360
+msgid "Test Query"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:390
+msgid "Your SQL query will appear here..."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:404
+msgid ""
+"Generate a form-tag to link a Recordset field with another field in the form "
+"to populate it with data read from a data source, like the users data, posts "
+"information, taxonomies, databases, CSV files, Advanced Custom Fields (ACF) "
+"- Secured Custom Fields, Server Side functions, and JSON files"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:414
+#: ../admin/cf7-datasource-editor.php:416
 msgid "Id of recordset field"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:179
+#: ../admin/cf7-datasource-editor.php:419
+msgid "Enter the id of a recordset field in the form"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:423
+#: ../admin/cf7-datasource-editor.php:425
 msgid "Field name"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:183
+#: ../admin/cf7-datasource-editor.php:428
+msgid "Enter the name of the field to populate"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:429
 msgid ""
 "For drop-down menus, checkboxes, and radio buttons keep existing options"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:189
-msgid "Attribute for value"
+#: ../admin/cf7-datasource-editor.php:433
+#: ../admin/cf7-datasource-editor.php:435
+msgid "Property for value"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:196
-msgid "Attribute for text"
+#: ../admin/cf7-datasource-editor.php:436
+msgid "Ex. post_title for post title, or user_email for the email of the user"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:203
-#: ../datasources/cf7-datasource-basic.php:111
-#: ../datasources/cf7-datasource-basic.php:113
+#: ../admin/cf7-datasource-editor.php:440
+#: ../admin/cf7-datasource-editor.php:442
+msgid "Property for text"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:443
+msgid ""
+"Use it with drop-down menu fields, checkbox and radio buttons. Ex. post_title"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:447
+#: ../admin/cf7-datasource-editor.php:449
+msgid "Property for datalist"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:450
+msgid "The datalist suggests values to the user as they type. Ex. post_title"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:454
+#: ../admin/cf7-datasource-editor.php:456
+msgid "Other attributes"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:457
+msgid "attribute_name={record_property}"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:461
+#: ../admin/cf7-datasource-editor.php:463
+#: ../datasources/cf7-datasource-basic.php:136
 #: ../datasources/cf7-datasource-basic.php:138
-#: ../datasources/cf7-datasource-basic.php:140
-#: ../datasources/cf7-datasource-basic.php:178
-#: ../datasources/cf7-datasource-basic.php:180
+#: ../datasources/cf7-datasource-basic.php:171
+#: ../datasources/cf7-datasource-basic.php:173
+#: ../datasources/cf7-datasource-basic.php:219
+#: ../datasources/cf7-datasource-basic.php:221
 msgid "Condition for filtering"
 msgstr ""
 
-#: ../admin/cf7-datasource-editor.php:210
+#: ../admin/cf7-datasource-editor.php:464
+msgid ""
+"Condition for filtering the record to use to populate the field from the "
+"recordset field. Ex. record['user_email']=='{field.user-email}'"
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:468
+#: ../admin/cf7-datasource-editor.php:470
 msgid "Limit"
 msgstr ""
 
-#: ../cf7-datasource.php:288 ../cf7-datasource.php:289
+#: ../admin/cf7-datasource-editor.php:471
+msgid ""
+"Number of records. According to the linked field, the default value can be "
+"one record or any record."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:479
+msgid ""
+"Name of javascript function to call before assigning the values to the "
+"field. It receives the records that satisfy the conditions, and the "
+"returning records would be assigned to the field."
+msgstr ""
+
+#: ../admin/cf7-datasource-editor.php:488
+msgid "Recordset-field link HELP"
+msgstr ""
+
+#: ../admin/cf7-shortcode-protection.php:166
+msgid ""
+"Note: Protected shortcodes were removed. You do not have permission to add "
+"these shortcodes."
+msgstr ""
+
+#: ../admin/cf7-shortcode-protection.php:168
+msgid ""
+"Note: Protected shortcodes were restored to their original state. You do not "
+"have permission to modify these shortcodes."
+msgstr ""
+
+#: ../cf7-datasource.php:221
+msgid "An error occurred while processing the request."
+msgstr ""
+
+#: ../cf7-datasource.php:331
+msgid "Data Source for Contact Form 7 - Debugging Email"
+msgstr ""
+
+#: ../cf7-datasource.php:353 ../cf7-datasource.php:354
+#: ../cf7-datasource.php:373
 msgid "Extensions"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:59
-msgid "Users information"
+#: ../cf7-datasource.php:361 ../cf7-datasource.php:362
+msgid "Data Source for CF7 Permissions"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:60
-msgid "Posts data (posts, pages, products, custom post types)"
+#: ../cf7-datasource.php:385
+msgid "<< Returns to the add-ons list"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:61
-msgid "Taxonomies (categories, posts tags, custom taxonomies)"
+#: ../cf7-datasource.php:401
+msgid "Permissions"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:62
+#: ../cf7-datasource.php:404
+msgid "User Permissions"
+msgstr ""
+
+#: ../cf7-datasource.php:410
+msgid "Role required to manage Recordset and Link fields:"
+msgstr ""
+
+#: ../cf7-datasource.php:421
+msgid "Save Changes"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:66
 msgid "Read data from database"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:95
-msgid "User data separated by comma"
+#: ../datasources/cf7-datasource-basic.php:67
+msgid "URL Parameters"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:97
-msgid "User data"
+#: ../datasources/cf7-datasource-basic.php:68
+msgid "Users information"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:105
-msgid "Get data of logged user"
+#: ../datasources/cf7-datasource-basic.php:69
+msgid "Posts data (posts, pages, products, custom post types)"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:107
-msgid "For logged user"
+#: ../datasources/cf7-datasource-basic.php:70
+msgid "Taxonomies (categories, posts tags, custom taxonomies)"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:120
-#: ../datasources/cf7-datasource-basic.php:142
-#: ../datasources/cf7-datasource-basic.php:187
-#: ../datasources/cf7-datasource-basic.php:255
-msgid "Constants"
+#: ../datasources/cf7-datasource-basic.php:71
+msgid "Javascript function"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:121
-#: ../datasources/cf7-datasource-basic.php:154
-#: ../datasources/cf7-datasource-basic.php:188
-#: ../datasources/cf7-datasource-basic.php:256
-msgid "Test data source"
+#: ../datasources/cf7-datasource-basic.php:113
+msgid "Creates a record with the URL parameters as its properties."
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:122
+#: ../datasources/cf7-datasource-basic.php:114
 #: ../datasources/cf7-datasource-basic.php:155
-#: ../datasources/cf7-datasource-basic.php:189
-#: ../datasources/cf7-datasource-basic.php:257
+#: ../datasources/cf7-datasource-basic.php:196
+#: ../datasources/cf7-datasource-basic.php:247
+#: ../datasources/cf7-datasource-basic.php:391
 msgid "Data surce HELP"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:128
-msgid "Post data separated by comma"
+#: ../datasources/cf7-datasource-basic.php:120
+msgid "User data separated by comma"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:122
+msgid "User data"
 msgstr ""
 
 #: ../datasources/cf7-datasource-basic.php:130
-msgid "Post data"
+msgid "Get data of the logged-in user"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:148
-msgid "Current post"
+#: ../datasources/cf7-datasource-basic.php:132
+msgid "For logged-in user"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:148
-msgid "Current post/page (where the form is inserted)"
+#: ../datasources/cf7-datasource-basic.php:143
+#: ../datasources/cf7-datasource-basic.php:145
+#: ../datasources/cf7-datasource-basic.php:178
+#: ../datasources/cf7-datasource-basic.php:180
+#: ../datasources/cf7-datasource-basic.php:226
+#: ../datasources/cf7-datasource-basic.php:228
+msgid "Order by"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:153
+#: ../datasources/cf7-datasource-basic.php:194
+#: ../datasources/cf7-datasource-basic.php:245
+#: ../datasources/cf7-datasource-basic.php:389
+msgid "Plugin constants"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:154
+#: ../datasources/cf7-datasource-basic.php:195
+#: ../datasources/cf7-datasource-basic.php:246
+#: ../datasources/cf7-datasource-basic.php:390
+msgid "Test data source"
 msgstr ""
 
 #: ../datasources/cf7-datasource-basic.php:161
+msgid "Post data separated by comma"
+msgstr ""
+
 #: ../datasources/cf7-datasource-basic.php:163
+msgid "Post data"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:188
+msgid "Current post"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:188
+msgid "Current post/page (where the form is inserted)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:202
+#: ../datasources/cf7-datasource-basic.php:204
 msgid "Taxonomy name"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:171
+#: ../datasources/cf7-datasource-basic.php:212
 msgid "Terms data separated by comma"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:173
+#: ../datasources/cf7-datasource-basic.php:214
 msgid "Terms data"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:195
+#: ../datasources/cf7-datasource-basic.php:236
+#: ../datasources/cf7-datasource-basic.php:238
+msgid "In pages/posts"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:253
 msgid "Database connection"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:197
+#: ../datasources/cf7-datasource-basic.php:255
 msgid "Current website database"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:198
+#: ../datasources/cf7-datasource-basic.php:256
 msgid "Connection components"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:199
-#: ../datasources/cf7-datasource-basic.php:210
-#: ../datasources/cf7-datasource-basic.php:212
+#: ../datasources/cf7-datasource-basic.php:257
+#: ../datasources/cf7-datasource-basic.php:268
+#: ../datasources/cf7-datasource-basic.php:270
 msgid "DNS"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:200
+#: ../datasources/cf7-datasource-basic.php:258
 msgid "Get demos +"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:206
+#: ../datasources/cf7-datasource-basic.php:264
 msgid ""
 "To read data from the current website database, leave the connection data "
 "blank"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:216
-#: ../datasources/cf7-datasource-basic.php:218
+#: ../datasources/cf7-datasource-basic.php:274
+#: ../datasources/cf7-datasource-basic.php:276
 msgid "Engine"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:222
-#: ../datasources/cf7-datasource-basic.php:224
+#: ../datasources/cf7-datasource-basic.php:280
+#: ../datasources/cf7-datasource-basic.php:282
 msgid "Hostname"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:228
-#: ../datasources/cf7-datasource-basic.php:230
+#: ../datasources/cf7-datasource-basic.php:286
+#: ../datasources/cf7-datasource-basic.php:288
 msgid "Database name"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:234
-#: ../datasources/cf7-datasource-basic.php:236
+#: ../datasources/cf7-datasource-basic.php:292
+#: ../datasources/cf7-datasource-basic.php:294
 msgid "Database username"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:240
-#: ../datasources/cf7-datasource-basic.php:242
+#: ../datasources/cf7-datasource-basic.php:298
+#: ../datasources/cf7-datasource-basic.php:300
 msgid "Database password"
 msgstr ""
 
-#: ../datasources/cf7-datasource-basic.php:246
-#: ../datasources/cf7-datasource-basic.php:248
+#: ../datasources/cf7-datasource-basic.php:305
+msgid "Enter Query"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:306
+msgid "- or - select a predefined one"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:310
 msgid "Query"
 msgstr ""
 
-#: ../includes/cf7-datasource-addons.inc.php:44
+#: ../datasources/cf7-datasource-basic.php:311
+msgid "AI Assistance"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:317
+msgid "Predefined queries"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:321
+msgid "User-related queries"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:322
+msgid ""
+"Returns the list of users records with five properties (id, username, email, "
+"first_name, last_name)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:322
+msgid "Users Names and Emails"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:324
+msgid ""
+"Returns the list of users records with four properties (id, username, email, "
+"display_name). Replace the the-role text in the query with the role name for "
+"filtering"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:324
+msgid "User by Role"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:326
+msgid ""
+"Returns the list of user's metadata based on user's ID. Returns a list of "
+"records with two properties (metadata, value). Replace the \"the-user-id\" "
+"in the query with user's ID for filtering"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:326
+msgid "User metadata by ID"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:328
+msgid ""
+"Returns the list of published posts by the author ID. Each record contains "
+"four properties (post_id, post_title, post_excerpt, post_url). Replace the "
+"\"the-user-id\" in the query with user's ID for filtering"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:328
+msgid "Published posts by author ID"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:330
+msgid ""
+"Retrieves a list of published posts authored by the currently logged-in "
+"user. Each record contains four properties (post_id, post_title, "
+"post_excerpt, post_url)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:330
+msgid "Published posts for the current user ID"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:332
+msgid ""
+"Returns the list of approved comments by the author name. Each record "
+"contains five properties (comment_content, comment_date, post_id, "
+"post_title, post_url). Replace the \"author-name\" in the query with "
+"corresponding author name for filtering the comments"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:332
+msgid "Approved comments by author name"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:335
+msgid "Posts and comments related queries"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:336
+msgid ""
+"Returns the list of published posts and their authors records with six "
+"properties (post_id, post_title, post_excerpt, post_url, author_id, "
+"author_name)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:336
+msgid "Posts and Authors"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:338
+msgid ""
+"Returns the list of scheduled posts sorted by date. Records with six "
+"properties (post_id, post_title, post_type, post_excerpt, post_url, "
+"post_date)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:338
+msgid "Scheduled Posts"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:340
+msgid ""
+"Retrieves a list of published posts and pages that contain specific text in "
+"their titles. Records with four properties (post_id, post_title, "
+"post_excerpt, post_url). Replace the search-term text in the query with the "
+"text to search in the titles of posts and pages."
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:340
+msgid "List of published pages and posts with specific text in their titles"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:342
+msgid ""
+"Retrieves a list of published posts and pages that contain specific text in "
+"their contents. Records with four properties (post_id, post_title, "
+"post_excerpt, post_url). Replace the search-term text in the query with the "
+"text to search in the contents of posts and pages."
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:342
+msgid "List of published pages and posts with specific text in their contents"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:344
+msgid ""
+"Returns the list of approved comments and their authors. The records "
+"contains six properties (comment_content, comment_author, comment_date, "
+"post_id, post_title, post_url)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:344
+msgid "Comments and Authors"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:346
+msgid ""
+"Returns the list of posts associated with a tag. Replace the \"your-tag-"
+"slug\" text in the query with the tag slug"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:346
+msgid "Posts by Tag"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:348
+msgid ""
+"Returns the list of posts associated with a category. Replace the \"your-tag-"
+"slug\" text in the query with the category term slug"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:348
+msgid "Posts by Category"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:350
+msgid ""
+"Returns the list of posts associated with a custom taxonomy terms. Replace "
+"the \"your-taxonomy-name\" and \"your-term-slug\" texts in the query with "
+"the taxonomy name and its term slug"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:350
+msgid "Posts by Custom Taxonomy Term"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:352
+msgid ""
+"Returns the list of attached images. Each record contains three properties, "
+"file_id, file_name, and file_url"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:352
+msgid "Attached Images"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:354
+msgid ""
+"Returns the list of attached audio files. Each record contains three "
+"properties, file_id, file_name, and file_url"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:354
+msgid "Attached Audio Files"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:356
+msgid ""
+"Returns the list of attached video files. Each record contains three "
+"properties, file_id, file_name, and file_url"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:356
+msgid "Attached Videos"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:360
+msgid "WooCommerce-related queries"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:361
+msgid "Returns the list of products records with two properties (id, title)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:361
+msgid "WooCommerce Products"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:363
+msgid ""
+"Returns the list of products purchased by the registered user (id, url, "
+"title, excerpt, content)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:363
+msgid "WC Purchases By Registered User"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:365
+msgid ""
+"Returns the list of products purchased with total revenue per product "
+"(product_id, product_name, revenue)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:365
+msgid "WC Purchased Products and Total Revenue per Product"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:367
+msgid ""
+"Returns the list of billing address components (billing_first_name, "
+"billing_last_name, billing_company, billing_address_1, billing_address_2, "
+"billing_city, billing_state, billing_postcode, billing_country)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:367
+msgid "WC Billing Addresses"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:370
+msgid "Easy Digital Downloads-related queries"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:371
+msgid "Returns the list of downloads records with two properties (id, title)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:371
+msgid "EDD Downloads"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:374
+msgid "The Events Calendar-related queries"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:375
+msgid ""
+"Returns the list of today active events. Each record contains nine "
+"properties (event_id, event_title, event_description, event_url, "
+"event_start_date, event_end_date, event_cost, event_currency_code, "
+"event_currency_symbol)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:375
+msgid "Today Active Events"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:377
+msgid ""
+"Returns the list of current week events. Each record contains nine "
+"properties (event_id, event_title, event_description, event_url, "
+"event_start_date, event_end_date, event_cost, event_currency_code, "
+"event_currency_symbol)"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:377
+msgid "This Week Events"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:397
+msgid "Javascript function name"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:400
+msgid "Function name"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:406
+#: ../datasources/cf7-datasource-basic.php:408
+msgid "Parameters"
+msgstr ""
+
+#: ../datasources/cf7-datasource-basic.php:409
+msgid ""
+"direct values as parameters, like texts or numbers, use the structure "
+"{value.text or number}"
+msgstr ""
+
+#: ../includes/cf7-datasource-addons.inc.php:39
 msgid "Free add-ons"
 msgstr ""
 
-#: ../includes/cf7-datasource-addons.inc.php:45
+#: ../includes/cf7-datasource-addons.inc.php:40
 msgid "Commercial add-ons"
 msgstr ""
 
-#: ../includes/cf7-datasource-addons.inc.php:60
+#: ../includes/cf7-datasource-addons.inc.php:57
 msgid "Only available with the Professional version of the plugin"
 msgstr ""
 
-#: ../includes/cf7-datasource-addons.inc.php:68
+#: ../includes/cf7-datasource-addons.inc.php:65
 msgid "Let's go!"
 msgstr ""
 
-#: ../includes/cf7-datasource-addons.inc.php:69
+#: ../includes/cf7-datasource-addons.inc.php:66
 msgid "Upgrade"
 msgstr ""
 
-#: ../includes/cf7-datasource-addons.inc.php:71
+#: ../includes/cf7-datasource-addons.inc.php:68
 msgid "View details"
 msgstr ""

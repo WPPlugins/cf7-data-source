@@ -9,6 +9,9 @@ if ( ! class_exists( 'CF7_ADDONS_PARENT' ) ) {
 		protected $description = '';
 		protected $help_url    = '';
 
+		protected $form_tags;
+		protected $form_tags_list;
+
 		public function __construct() {
 			 // Deletes the settings when the form is deleted
 			add_action(
@@ -72,7 +75,7 @@ if ( ! class_exists( 'CF7_ADDONS_PARENT' ) ) {
 
 		protected function get_form_fields( $cf7_id, $as_list = false ) {
 			if ( empty( $this->form_tags ) ) {
-				if ( ( $cf7_obj = $this->get_cf7( $cf7_id ) ) === false ) {
+				if ( ( $cf7_obj = $this->get_cf7( $cf7_id ) ) === false ) { // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 					return false;
 				}
 
@@ -156,11 +159,13 @@ if ( ! class_exists( 'CF7_ADDONS_PARENT' ) ) {
                     </tr>
                 </thead>
                 <tbody>
-                    ' . $rows . '
+                    ' . $rows // phpcs:ignore WordPress.Security.EscapeOutput
+					. '
                 </tbody>
             </table>
             <p>
-                <select name="cf7-id">' . $options . '</select>
+                <select name="cf7-id">' . $options // phpcs:ignore WordPress.Security.EscapeOutput
+				. '</select>
                 <input type="button" class="button-primary" value="' . esc_attr__( 'Add Integration', 'cf7-datasource' ) . '" onclick="cf7_datasource_addon_settings_add();" />
             </p>
             <script>
